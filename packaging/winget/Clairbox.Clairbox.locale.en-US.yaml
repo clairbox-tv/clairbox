@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
 PackageIdentifier: Clairbox.Clairbox
-PackageVersion: 0.9.0
+PackageVersion: 1.0.0
 PackageLocale: en-US
 Publisher: Clairbox contributors
 PublisherUrl: https://github.com/clairbox-tv
@@ -9,11 +9,19 @@ PackageUrl: https://github.com/clairbox-tv/clairbox
 License: MIT
 LicenseUrl: https://github.com/clairbox-tv/clairbox/blob/main/LICENSE
 ShortDescription: Remove home-screen ads and bloat from Android TV, Google TV and Fire TV boxes, without the command line. Fully reversible.
+Description: |-
+  Clairbox sets up an Android TV, Google TV or Fire TV box over the home network: it turns off ad and tracking apps listed
+  for the exact model (lists tested by the CleanYourTV community), opens the apps you choose in the box's store, and can
+  set an encrypted DNS. No root, nothing uninstalled, every change written to a journal first and undone in one click.
+ReleaseNotesUrl: https://github.com/clairbox-tv/clairbox/releases/tag/v1.0.0
+PrivacyUrl: https://github.com/clairbox-tv/clairbox#what-it-does
 Tags:
   - android-tv
   - google-tv
   - fire-tv
   - adb
   - debloat
+  - privacy
+  - ads
 ManifestType: defaultLocale
 ManifestVersion: 1.9.0

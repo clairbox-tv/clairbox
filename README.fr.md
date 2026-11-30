@@ -1,11 +1,33 @@
 <p align="center"><img src="docs/images/clairbox-logo.png" width="360" alt="Clairbox"></p>
 
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/clairbox-tv/clairbox?label=release"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-informational">
+  <img alt="8 languages" src="https://img.shields.io/badge/languages-8-success">
+  <a href="../../actions/workflows/ci.yml"><img alt="CI" src="https://github.com/clairbox-tv/clairbox/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
+<h3 align="center">Moins de pubs sur l'accueil de votre TV. Gratuit, open source, et tout se défait.</h3>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Télécharger pour Windows, macOS ou Linux</b></a> ·
+  <a href="#2-préparer-votre-box-une-seule-fois">Préparer votre box</a> ·
+  <a href="#appareils-testés-ajouter-le-vôtre">Ajouter votre modèle de TV</a> ·
+  <a href="README.md">English</a>
+</p>
+
+<p align="center"><img src="docs/images/clairbox-demo.gif" width="860" alt="Clairbox : trouver la box, autoriser l'ordinateur, choisir, vérifier et lancer"></p>
+
 # Clairbox
 
 Configurez une box Android TV, Google TV ou Fire TV depuis votre ordinateur (Windows, macOS ou Linux), sans ligne de commande : moins de pubs
 sur l'accueil, les applis de votre choix, et tout se défait.
 
-[English](README.md)
+- **Sans root, rien n'est désinstallé** : les applis sont seulement désactivées, et **Tout annuler** remet la box comme avant.
+- **Des listes testées par la communauté pour 456 modèles de TV et de box** (issues de [CleanYourTV](https://github.com/Gathin23/cleanyourtv)).
+- **Aucune télémétrie, aucun compte**, un catalogue signé par le mainteneur, et aussi une **ligne de commande**.
+- En **English, Français, Español, Deutsch, العربية, 简体中文, Português (Brasil), Русский**.
 
 > **Version 1.0.** Windows, macOS et Linux. Testée sur émulateurs (Android TV 9, Google TV 14, Android TV 16), une Xiaomi
 > Mi Box 3 et un Fire TV Stick 4K Max 2e génération. Le catalogue est signé par le mainteneur : l'appli refuse un
@@ -286,6 +308,15 @@ SHA-256 peut quand même différer de celle publiée (la compilation n'est pas i
 
 Pour les contributeurs : `dotnet test` lance tous les tests (Windows, macOS et Linux). Voir
 [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DEVICE_TESTS.md](docs/DEVICE_TESTS.md) et [docs/RELEASE.md](docs/RELEASE.md).
+
+## Confiance et vie privée
+
+- Clairbox n'a ni télémétrie, ni compte, ni statistiques. Il télécharge seulement `adb` de Google sur `dl.google.com` et
+  les applis que vous choisissez, et parle à la box que vous avez choisie sur votre réseau. Le journal d'annulation
+  reste sur votre ordinateur.
+- Les fichiers de release ne sont pas signés. Pour vérifier ce que vous lancez : comparez l'empreinte SHA-256 avec
+  `SHA256SUMS.txt`, vérifiez la provenance (`gh attestation verify <fichier> --repo clairbox-tv/clairbox`), ou
+  [compilez Clairbox vous-même](#compiler-et-lancer-clairbox-vous-même).
 
 ## Licence
 
