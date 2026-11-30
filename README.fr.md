@@ -155,22 +155,22 @@ Xiaomi Mi Box 3, Mi Box S (1re génération) et la plupart des box Android TV so
    pas, tapez son adresse IP (Fire TV : Ma Fire TV > À propos > Réseau ; Android TV : Paramètres > Réseau et Internet,
    puis votre réseau). Le guide « Préparer votre box » de la partie 2 est aussi sur cet écran.
 
-   ![Étape 1 : trouver la box, avec le guide Fire TV](docs/images/app-1-find-box-guide.png)
+   ![Étape 1 : trouver la box, avec le guide Fire TV](docs/images/app-1-find-box-fr.png)
 
 3. **Autoriser ce PC** : cliquez **Se connecter**, puis regardez la TV. Sur « **Autoriser le débogage USB ?** »,
    cochez **Toujours autoriser sur cet ordinateur**, puis **OK**.
 
-   ![Étape 2 : autoriser cet ordinateur](docs/images/app-2-allow.png)
+   ![Étape 2 : autoriser cet ordinateur](docs/images/app-2-allow-fr.png)
 
 4. **Choisir un pack**, puis **un lecteur** (ou aucun). Rien n'est modifié sur la box avant la dernière étape.
 
-   ![Étape 3 : les packs](docs/images/app-3-pack.png)
-   ![Étape 3 : écran d'accueil et DNS chiffré](docs/images/app-3-home-dns.png)
+   ![Étape 3 : pack, écran d'accueil et DNS chiffré](docs/images/app-3-choose-fr.png)
+   ![Étape 4 : comparaison des lecteurs](docs/images/app-4-player-fr.png)
 
 5. **Vérifier et lancer** : le résumé liste chaque changement. Pour une appli du store, Clairbox ouvre sa page sur la
    TV et vous l'installez avec la télécommande, puis vous confirmez dans Clairbox.
 
-   ![Étape 5 : vérifier et lancer](docs/images/app-5-summary.png)
+   ![Étape 5 : vérifier et lancer](docs/images/app-5-check-and-run-fr.png)
 
 6. **Terminer et fermer l'accès** : laissez cochée **Désactiver aussi le débogage sur la TV (recommandé)**. Clairbox ferme l'accès
    réseau à la box et vérifie depuis le PC qu'il est bien fermé.

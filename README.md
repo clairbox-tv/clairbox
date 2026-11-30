@@ -149,22 +149,22 @@ Xiaomi Mi Box 3, Mi Box S (1st gen) and most Android TV boxes on Android 9, 10 o
    (Fire TV: My Fire TV > About > Network; Android TV: Settings > Network & Internet, then your network). The
    "Prepare your box" guide from part 2 is on this screen too.
 
-   ![Step 1: find the box, with the Fire TV guide (French UI)](docs/images/app-1-find-box-guide.png)
+   ![Step 1: find the box, with the Fire TV guide](docs/images/app-1-find-box-en.png)
 
 3. **Allow this computer**: click **Connect**, then look at the TV. On "**Allow USB debugging?**", tick **Always
    allow from this computer**, then **OK**.
 
-   ![Step 2: allow this computer (French UI)](docs/images/app-2-allow.png)
+   ![Step 2: allow this computer](docs/images/app-2-allow-en.png)
 
 4. **Choose a pack**, then **a player** (or none). Nothing changes on the box before the last step.
 
-   ![Step 3: packs (French UI)](docs/images/app-3-pack.png)
-   ![Step 3: home screen and encrypted DNS (French UI)](docs/images/app-3-home-dns.png)
+   ![Step 3: pack, home screen and encrypted DNS](docs/images/app-3-choose-en.png)
+   ![Step 4: player comparison](docs/images/app-4-player-en.png)
 
 5. **Check and run**: the summary lists every change. For a store app, Clairbox opens its page on the TV, you install
    it with the remote, then confirm in Clairbox.
 
-   ![Step 5: check and run (French UI)](docs/images/app-5-summary.png)
+   ![Step 5: check and run](docs/images/app-5-check-and-run-en.png)
 
 6. **Finish and close access**: leave **Also switch debugging off on the TV (recommended)** ticked. Clairbox closes network access to the
    box and checks from the PC that it is really closed.

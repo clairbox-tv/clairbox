@@ -26,7 +26,23 @@ public class CaptureTests
         window.Close();
     }
 
+    /// <summary>The README pictures: step 1 with the Fire TV guide open.</summary>
     [AvaloniaTheory]
+    [InlineData("en")]
+    [InlineData("fr")]
+    public void Step1_with_the_fire_tv_guide(string code)
+    {
+        Harness.UseCulture(code);
+        var (adb, _) = Harness.NewBox();
+        var window = Harness.OpenMain(adb, Harness.TempData());
+        ((RadioButton)window.GuideChoices.Children[0]).IsChecked = true;
+        Harness.Settle();
+        Harness.Save(window, $"step1-guide-{code}");
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData("en")]
     [InlineData("fr")]
     [InlineData("ar")]
     public async Task Steps_2_to_5_with_a_connected_box(string code)

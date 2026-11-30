@@ -95,7 +95,7 @@ public partial class MainWindow : Window
         LoadCatalog();
         if (adb is not null)
         {
-            UseAdb(adb, "test");
+            UseAdb(adb, "37.0.3"); // Test windows show a real-looking adb revision (README pictures).
         }
         else if (_installer.FindInstalled() is { } installed)
         {
