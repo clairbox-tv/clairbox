@@ -84,6 +84,7 @@ Sur la page [Releases](../../releases), téléchargez le fichier de votre systè
   `./Clairbox`. L'appli n'est pas notarisée par Apple : sans la ligne `xattr`, macOS refuse de l'ouvrir. La compiler
   vous-même (plus bas) évite cette étape.
 - **Linux** : `tar -xzf Clairbox-*.tar.gz`, puis `./Clairbox/Clairbox`. Pour le chinois et l'arabe, installez les polices Noto si elles manquent.
+- **Ligne de commande avec Homebrew** (macOS et Linux) : `brew install clairbox-tv/tap/clairbox`, puis `clairbox --help`.
 
 ## 2. Préparer votre box (une seule fois)
 
