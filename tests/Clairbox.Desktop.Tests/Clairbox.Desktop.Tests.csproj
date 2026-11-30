@@ -17,7 +17,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <!-- Same version as Avalonia in Clairbox.Desktop. Skia draws real pixels, so CaptureRenderedFrame gives real images. -->
-    <PackageReference Include="Avalonia.Headless.XUnit" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.0" />
     <PackageReference Include="Avalonia.Skia" Version="11.3.23" />
   </ItemGroup>
 
