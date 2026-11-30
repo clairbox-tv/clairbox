@@ -18,10 +18,9 @@ Next versions: `wingetcreate update Clairbox.Clairbox --version <v> --urls <url 
 
 The formula is `packaging/homebrew/clairbox.rb` (macOS Apple silicon and Intel, Linux x86-64).
 
-1. Create the public repository `clairbox-tv/homebrew-tap` (the name must start with `homebrew-`).
-2. Put the formula there as `Formula/clairbox.rb`.
-3. Anyone installs the command line with `brew install clairbox-tv/tap/clairbox`. Add that line to the README then.
+The tap is [clairbox-tv/homebrew-tap](https://github.com/clairbox-tv/homebrew-tap), formula `Formula/clairbox.rb`.
+Anyone installs the command line with `brew install clairbox-tv/tap/clairbox` (in the README).
 
-Each release: update `version`, the three `url` and `sha256` lines from `SHA256SUMS.txt`.
+Each release: update `version`, the three `url` and `sha256` lines from `SHA256SUMS.txt`, here and in the tap.
 
 The desktop app is not in Homebrew: it is not a notarized `.app` bundle yet.

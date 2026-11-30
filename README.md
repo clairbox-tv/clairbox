@@ -83,6 +83,7 @@ From the [Releases](../../releases) page, get the file for your system and `SHA2
   `./Clairbox`. The app is not notarized by Apple: without the `xattr` line, macOS refuses to open it. Building it
   yourself (below) avoids this.
 - **Linux**: `tar -xzf Clairbox-*.tar.gz`, then `./Clairbox/Clairbox`. For Chinese and Arabic, install the Noto fonts if they are missing.
+- **Command line with Homebrew** (macOS and Linux): `brew install clairbox-tv/tap/clairbox`, then `clairbox --help`.
 
 ## 2. Prepare your box (only once)
 
