@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- Same version as Avalonia in Clairbox.Desktop. Skia draws real pixels, so CaptureRenderedFrame gives real images. -->
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.23" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Clairbox.Core\Clairbox.Core.csproj" />
+    <ProjectReference Include="..\..\src\Clairbox.Desktop\Clairbox.Desktop.csproj" />
+  </ItemGroup>
+
+  <!-- The fake box of the Core tests, shared as is. -->
+  <ItemGroup>
+    <Compile Include="..\Clairbox.Core.Tests\Fakes\FakeBox.cs" Link="Fakes\FakeBox.cs" />
+    <Compile Include="..\Clairbox.Core.Tests\Fakes\FakePortProbe.cs" Link="Fakes\FakePortProbe.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Clairbox</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Fewer ads, a cleaner TV box. No command line.</value></data>
+  <data name="ToolsNotice" xml:space="preserve"><value>Clairbox uses adb, Google's official tool, downloaded from Google (dl.google.com) and checked before use.</value></data>
+  <data name="ToolsPrepare" xml:space="preserve"><value>Prepare</value></data>
+  <data name="ToolsReady" xml:space="preserve"><value>Tools ready (adb {0}).</value></data>
+  <data name="ToolsDownloading" xml:space="preserve"><value>Downloading the tools from Google…</value></data>
+  <data name="ToolsError" xml:space="preserve"><value>The tools could not be prepared ({0}). Check your Internet connection, then try again.</value></data>
+  <data name="FindHelp" xml:space="preserve"><value>Prepare your box once (guide on the left), then search. The computer and the box must be on the same network.</value></data>
+  <data name="FindScan" xml:space="preserve"><value>Search the network</value></data>
+  <data name="FindScanning" xml:space="preserve"><value>Searching your network…</value></data>
+  <data name="FindNone" xml:space="preserve"><value>No box found. Check that debugging is on, or type the address shown on the TV.</value></data>
+  <data name="FindFoundCount" xml:space="preserve"><value>{0} box(es) found. Choose yours.</value></data>
+  <data name="ManualAddress" xml:space="preserve"><value>Address shown on the TV (for example 192.168.1.20 or 192.168.1.20:37099)</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>6-digit pairing code shown on the TV</value></data>
+  <data name="Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connecting… Look at your TV: on "Allow USB debugging?", tick "Always allow from this computer", then OK.</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>This address is not valid.</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>The pairing code has 6 digits.</value></data>
+  <data name="ConnectFailed" xml:space="preserve"><value>Connection refused: {0}</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>The TV did not allow this computer yet. Choose "Allow" on the TV, then connect again.</value></data>
+  <data name="SourcePortScan" xml:space="preserve"><value>network debugging</value></data>
+  <data name="SourceWireless" xml:space="preserve"><value>wireless debugging</value></data>
+  <data name="SourcePairing" xml:space="preserve"><value>pairing code requested</value></data>
+  <data name="DeviceSummary" xml:space="preserve"><value>{0}, {1} {2}. Free space: {3}.</value></data>
+  <data name="FamilyGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="FamilyAndroidTv" xml:space="preserve"><value>Android TV</value></data>
+  <data name="FamilyFireOs" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="FamilyOther" xml:space="preserve"><value>Android</value></data>
+  <data name="Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="SuspicionTitle" xml:space="preserve"><value>Worth checking: this box shows signs that it may not be a certified device.</value></data>
+  <data name="SuspicionTestKeys" xml:space="preserve"><value>It is built with public test keys.</value></data>
+  <data name="SuspicionAdbSecure" xml:space="preserve"><value>It accepts debugging without asking for permission.</value></data>
+  <data name="SuspicionNoPlayStore" xml:space="preserve"><value>It has no Google Play Store.</value></data>
+  <data name="SuspicionAdbOpen" xml:space="preserve"><value>Network debugging was already open before Clairbox.</value></data>
+  <data name="TurnOffDebugging" xml:space="preserve"><value>Also switch debugging off on the TV (recommended)</value></data>
+  <data name="Finish" xml:space="preserve"><value>Finish and close access</value></data>
+  <data name="Closing" xml:space="preserve"><value>Closing access to the box…</value></data>
+  <data name="Closed" xml:space="preserve"><value>Access closed ✓ Nobody can control your box over the network any more.</value></data>
+  <data name="StillOpen" xml:space="preserve"><value>Access is still open (port {0}). On the TV, open the developer options and switch debugging off.</value></data>
+  <data name="ClosingOnExit" xml:space="preserve"><value>Closing access to the box before quitting…</value></data>
+  <data name="GigabytesFormat" xml:space="preserve"><value>{0:0.0} GB</value></data>
+  <data name="PreviewBanner" xml:space="preserve"><value>Preview build: this catalog is not signed. Use it only for testing.</value></data>
+  <data name="CatalogRefused" xml:space="preserve"><value>The catalog was refused ({0}). Nothing will be changed on the box.</value></data>
+  <data name="ConfirmInstall" xml:space="preserve"><value>I've installed it</value></data>
+  <data name="NotInstalledYet" xml:space="preserve"><value>Not installed yet. Finish the install on the TV, then try again.</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>Undo everything ({0})</value></data>
+  <data name="Undoing" xml:space="preserve"><value>Putting everything back…</value></data>
+  <data name="UndoDone" xml:space="preserve"><value>Everything was put back as it was.</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>Some changes could not be undone: {0}</value></data>
+  <data name="StepIndicator" xml:space="preserve"><value>Step {0} of 5</value></data>
+  <data name="PageFind" xml:space="preserve"><value>Find your box</value></data>
+  <data name="PageAllow" xml:space="preserve"><value>Allow this computer</value></data>
+  <data name="PagePack" xml:space="preserve"><value>Choose what to set up</value></data>
+  <data name="PagePlayer" xml:space="preserve"><value>Choose a video player</value></data>
+  <data name="PageRun" xml:space="preserve"><value>Check and run</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="AllowHelp" xml:space="preserve"><value>1. Click Connect.
+2. Look at your TV: a window "Allow USB debugging?" opens.
+3. Tick "Always allow from this computer", then choose OK.
+4. If Clairbox says the TV has not allowed it yet, click Connect again.</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connected ✓</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Your box</value></data>
+  <data name="PackHelp" xml:space="preserve"><value>Pick a pack, or choose items one by one. Nothing is changed on the box before the last step.</value></data>
+  <data name="PackCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="PackCustomDescription" xml:space="preserve"><value>Choose each item yourself, or none.</value></data>
+  <data name="PlayerHelp" xml:space="preserve"><value>Choose the player you want, or none. Clairbox installs it from your box's store. It never adds channels, playlists or add-ons.</value></data>
+  <data name="PlayerNone" xml:space="preserve"><value>No player</value></data>
+  <data name="PlayerNoneDescription" xml:space="preserve"><value>Do not install a player.</value></data>
+  <data name="OurAppBadge" xml:space="preserve"><value>our app</value></data>
+  <data name="PublisherFormat" xml:space="preserve"><value>by {0}</value></data>
+  <data name="PlayerLegend" xml:space="preserve"><value>✓ = stated on the app's official page (checked on {0}). — = not stated, which does not mean "no". Point at a player or a column for details. Nothing is chosen in advance.</value></data>
+  <data name="FeatureFree" xml:space="preserve"><value>Free</value></data>
+  <data name="FeaturePaidOptions" xml:space="preserve"><value>Paid options</value></data>
+  <data name="FeatureTvGuide" xml:space="preserve"><value>TV guide</value></data>
+  <data name="FeatureAmazonAppstore" xml:space="preserve"><value>On the Amazon Appstore (Fire TV)</value></data>
+  <data name="FeatureFrench" xml:space="preserve"><value>In French</value></data>
+  <data name="FeatureLgSamsung" xml:space="preserve"><value>Also on LG and Samsung TVs</value></data>
+  <data name="FeatureResume" xml:space="preserve"><value>Resume on another device</value></data>
+  <data name="FeatureOnlineSubtitles" xml:space="preserve"><value>Online subtitles</value></data>
+  <data name="FeatureNextEpisode" xml:space="preserve"><value>Next episode</value></data>
+  <data name="UnavailableStore" xml:space="preserve"><value>Not in this box's store.</value></data>
+  <data name="UnavailableNoStore" xml:space="preserve"><value>This box has no Google Play Store.</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>What Clairbox will do</value></data>
+  <data name="SummaryEmpty" xml:space="preserve"><value>Nothing to do. Go back to choose a pack or a player.</value></data>
+  <data name="PlanInstallStore" xml:space="preserve"><value>Open {0} in the box's store (you install it with the remote)</value></data>
+  <data name="PlanInstallApk" xml:space="preserve"><value>Download {0} from its publisher, check it, install it</value></data>
+  <data name="PlanDisable" xml:space="preserve"><value>Disable {0} (can be turned back on)</value></data>
+  <data name="PlanSetting" xml:space="preserve"><value>Set {0} to {1}</value></data>
+  <data name="WarningLowStorage" xml:space="preserve"><value>Less than 500 MB free on the box: installs may fail. Free some space first.</value></data>
+  <data name="WarningLeftOut" xml:space="preserve"><value>Some items do not apply to this box and were left out.</value></data>
+  <data name="Run" xml:space="preserve"><value>Start</value></data>
+  <data name="Running" xml:space="preserve"><value>Working on the box…</value></data>
+  <data name="ResultApplied" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="ResultSkipped" xml:space="preserve"><value>– {0}: already in place</value></data>
+  <data name="ResultUnavailable" xml:space="preserve"><value>– {0}: not available on this box</value></data>
+  <data name="ResultFailed" xml:space="preserve"><value>✗ {0}: {1}</value></data>
+  <data name="ResultPassed" xml:space="preserve"><value>– {0}: skipped</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>✓ {0} installed</value></data>
+  <data name="WaitingStore" xml:space="preserve"><value>{0} is open in the store on your TV. Install it with the remote, then click "I've installed it".</value></data>
+  <data name="SkipInstall" xml:space="preserve"><value>Skip</value></data>
+  <data name="RunDone" xml:space="preserve"><value>Done ✓ Everything you chose is in place.</value></data>
+  <data name="RunDonePartial" xml:space="preserve"><value>Done. Some items are not available on this box.</value></data>
+  <data name="RunStopped" xml:space="preserve"><value>Stopped at the first problem. You can keep what was done or undo everything.</value></data>
+  <data name="FailFileNotVerified" xml:space="preserve"><value>the downloaded file is not the expected one, nothing was installed. Try again later.</value></data>
+  <data name="FailDownload" xml:space="preserve"><value>the download failed. Check the Internet connection, then try again.</value></data>
+  <data name="FailRefused" xml:space="preserve"><value>the box refused ({0}).</value></data>
+  <data name="FailProtected" xml:space="preserve"><value>this app is protected and is never disabled.</value></data>
+  <data name="FailNotAllowed" xml:space="preserve"><value>this setting is not allowed.</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>Finish and close access</value></data>
+  <data name="About" xml:space="preserve"><value>Free and open source (MIT). Made by the creator of NovaFast IPTV.</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Home screen</value></data>
+  <data name="HomeKeep" xml:space="preserve"><value>Keep the original home</value></data>
+  <data name="HomeKeepDescription" xml:space="preserve"><value>Nothing changes on the home screen.</value></data>
+  <data name="DnsTitle" xml:space="preserve"><value>Encrypted DNS (optional)</value></data>
+  <data name="DnsNone" xml:space="preserve"><value>No change</value></data>
+  <data name="DnsNoneDescription" xml:space="preserve"><value>The box keeps its current DNS.</value></data>
+  <data name="DnsNotOnBox" xml:space="preserve"><value>Not offered on this box (Fire TV model not tested yet, or Android older than 9).</value></data>
+  <data name="DnsFireTvNote" xml:space="preserve"><value>Offered on this Fire TV, which passed our tests. An Amazon update may turn it off: check it again after an update.</value></data>
+  <data name="DnsCustom" xml:space="preserve"><value>Custom DNS</value></data>
+  <data name="DnsCustomDescription" xml:space="preserve"><value>Type the DNS-over-TLS host name of your provider, for example dns.quad9.net.</value></data>
+  <data name="DnsCustomLabel" xml:space="preserve"><value>Host name of the private DNS provider</value></data>
+  <data name="DnsCustomTrust" xml:space="preserve"><value>Choose a provider you trust: it sees the names of the sites the box visits.</value></data>
+  <data name="DnsHostIp" xml:space="preserve"><value>Type your provider's DNS-over-TLS host name, not an IP address.</value></data>
+  <data name="DnsHostNotJustName" xml:space="preserve"><value>Type only the host name: no spaces, https://, path or port.</value></data>
+  <data name="DnsHostBadCharacters" xml:space="preserve"><value>A host name only has letters, digits, hyphens and dots.</value></data>
+  <data name="DnsHostBadShape" xml:space="preserve"><value>Not a valid host name: it needs at least one dot, and each part must have 1 to 63 characters, with no hyphen at either end.</value></data>
+  <data name="HintDnsCustom" xml:space="preserve"><value>Type a valid host name for the custom DNS, or choose another DNS option, to continue.</value></data>
+  <data name="ModelListFound" xml:space="preserve"><value>Tested list for your model: {0} ({1} items). Lists come from the CleanYourTV community (MIT).</value></data>
+  <data name="ModelListMissing" xml:space="preserve"><value>No tested list for this model yet: no service will be turned off, only the apps will be added.</value></data>
+  <data name="PlanDisableMany" xml:space="preserve"><value>Turn off {0} ad, tracking or pre-installed services (all can be turned back on)</value></data>
+  <data name="ResultDisabled" xml:space="preserve"><value>✓ {0} turned off, {1} kept (needed by this box, already off or absent)</value></data>
+  <data name="PlanCheckInternet" xml:space="preserve"><value>Check that the box still reaches the Internet</value></data>
+  <data name="DnsUndone" xml:space="preserve"><value>The box lost the Internet with this DNS: the previous setting was put back.</value></data>
+  <data name="WarningNoModelList" xml:space="preserve"><value>No tested list for this model: no service will be turned off.</value></data>
+  <data name="PlanDnsHost" xml:space="preserve"><value>Turn on the encrypted DNS {0} (private DNS)</value></data>
+  <data name="PlanDnsMode" xml:space="preserve"><value>Turn on encrypted DNS (private DNS)</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Open a help profile…</value></data>
+  <data name="ProfileHelp" xml:space="preserve"><value>Someone you trust can prepare these choices in Clairbox and send you the file. You check every choice before anything is done. Never open a profile sent by someone you do not know.</value></data>
+  <data name="ProfileLoaded" xml:space="preserve"><value>Profile opened. Check each choice below and on the next pages: nothing is done until you press Start on the last page.</value></data>
+  <data name="ProfileInvalid" xml:space="preserve"><value>This file is not a Clairbox help profile, or it is damaged.</value></data>
+  <data name="ProfileUnknown" xml:space="preserve"><value>This profile names something this version of Clairbox does not offer. Ask for a new one.</value></data>
+  <data name="ProfileNewer" xml:space="preserve"><value>This profile comes from a newer Clairbox. Update Clairbox, then open it again.</value></data>
+  <data name="ProfileSave" xml:space="preserve"><value>Save these choices as a help profile…</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>Saved. The person you help opens this file in Clairbox and checks it before running it.</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>The profile could not be saved here. Choose another folder.</value></data>
+  <data name="ProfileFilter" xml:space="preserve"><value>Clairbox help profile (*.clairbox)|*.clairbox</value></data>
+  <data name="ProfileFileName" xml:space="preserve"><value>my-choices</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>Prepare your box (only once)</value></data>
+  <data name="GuidePick" xml:space="preserve"><value>Choose your device to see the exact path in the TV menus:</value></data>
+  <data name="GuideKindFireTv" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="GuideKindGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="GuideKindAndroidTv12" xml:space="preserve"><value>Android TV 12 or later</value></data>
+  <data name="GuideKindAndroidTv9" xml:space="preserve"><value>Android TV 9 to 11</value></data>
+  <data name="GuideFireTv" xml:space="preserve"><value>Fire TV Stick, Fire TV Cube, Fire TV smart TVs (Fire OS 7 and 8).
+
+1. Hold the Home button, then choose Settings.
+2. Open My Fire TV, then About.
+3. Select the first line (Fire TV on Fire OS 8, the device name on Fire OS 7) and press OK 7 times, until the TV says you are now a developer.
+4. Press Back: Developer options now appears in My Fire TV. Open it.
+5. Select ADB debugging so that it shows ON, and confirm.
+
+If a Prime Video PIN is asked when you open My Fire TV, type your parental control PIN.</value></data>
+  <data name="GuideGoogleTv" xml:space="preserve"><value>Chromecast with Google TV, Google TV Streamer, Google TV smart TVs.
+
+1. On the home screen, select the gear icon at the top right, then System.
+2. Open About, select Android TV OS build and press OK 7 times, until the TV says "You are now a developer!".
+3. Press Back: in System, open Developer options.
+4. Turn on USB debugging (it also allows the network connection).
+   Wireless debugging also works: Clairbox then asks for the 6-digit pairing code shown on the TV.</value></data>
+  <data name="GuideAndroidTv12" xml:space="preserve"><value>Android TV boxes and TVs on Android 12 or later (without the Google TV home).
+
+1. Open Settings, then Device Preferences.
+2. Open About, select Android TV OS build and press OK 7 times, until the TV says "You are now a developer!".
+3. Press Back: in Device Preferences, open Developer options.
+4. Turn on USB debugging. If your box offers Wireless debugging, it works too (6-digit pairing code).</value></data>
+  <data name="GuideAndroidTv9" xml:space="preserve"><value>Xiaomi Mi Box 3, Mi Box S (1st gen) and most Android TV boxes on Android 9, 10 or 11.
+
+1. Open Settings, then Device Preferences.
+2. Open About, select Build and press OK 7 times, until the TV says "You are now a developer!".
+3. Press Back: in Device Preferences, open Developer options (near the bottom).
+4. Turn on USB debugging. On some boxes it is called Network debugging or ADB debugging.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>done</value></data>
+  <data name="StepCurrent" xml:space="preserve"><value>current step</value></data>
+  <data name="StepUpcoming" xml:space="preserve"><value>to do</value></data>
+  <data name="HintTools" xml:space="preserve"><value>First prepare the tools with the Prepare button.</value></data>
+  <data name="HintFind" xml:space="preserve"><value>Choose your box in the list, or type its address.</value></data>
+  <data name="HintAllow" xml:space="preserve"><value>Click Connect and accept on the TV to continue.</value></data>
+  <data name="HintPack" xml:space="preserve"><value>Choose a pack (or Custom) to continue.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>Choose a player, or No player, to continue.</value></data>
+  <data name="ToolsTitle" xml:space="preserve"><value>Connection tool</value></data>
+  <data name="FindTitle" xml:space="preserve"><value>Find your box</value></data>
+  <data name="AllowTitle" xml:space="preserve"><value>Connect to the box</value></data>
+  <data name="AllowTarget" xml:space="preserve"><value>Chosen box: {0}</value></data>
+  <data name="DevicePending" xml:space="preserve"><value>The details of your box show here once you are connected.</value></data>
+  <data name="PackTitle" xml:space="preserve"><value>Pack</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>Is someone helping you?</value></data>
+  <data name="FinishHelp" xml:space="preserve"><value>When you are done, close access: nobody can then control your box over the network.</value></data>
+  <data name="HelperTitle" xml:space="preserve"><value>Helping someone?</value></data>
+  <data name="HelperHelp" xml:space="preserve"><value>Save these choices in a file. The person you help opens it in Clairbox and checks it before running it.</value></data>
+  <data name="StepAccessibleName" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="PlayerColumn" xml:space="preserve"><value>Player</value></data>
+  <data name="PlayerRowDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="PlayerFeaturesStated" xml:space="preserve"><value>Stated on its page: {0}</value></data>
+  <data name="FeatureShortFree" xml:space="preserve"><value>Free</value></data>
+  <data name="FeatureShortPaidOptions" xml:space="preserve"><value>Paid options</value></data>
+  <data name="FeatureShortTvGuide" xml:space="preserve"><value>TV guide</value></data>
+  <data name="FeatureShortAmazonAppstore" xml:space="preserve"><value>Amazon Appstore</value></data>
+  <data name="FeatureShortFrench" xml:space="preserve"><value>French</value></data>
+  <data name="FeatureShortLgSamsung" xml:space="preserve"><value>LG / Samsung</value></data>
+  <data name="FeatureShortResume" xml:space="preserve"><value>Resume</value></data>
+  <data name="FeatureShortOnlineSubtitles" xml:space="preserve"><value>Subtitles</value></data>
+  <data name="FeatureShortNextEpisode" xml:space="preserve"><value>Next episode</value></data>
+  <data name="SwitchClosing" xml:space="preserve"><value>Closing access to the previous box…</value></data>
+  <data name="SwitchClosed" xml:space="preserve"><value>Access to the previous box is closed. Now connect to the new box.</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>Choose your language</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>You can change it later at the bottom of the left-hand bar.</value></data>
+  <data name="LanguageContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>Language: {0}</value></data>
+  <data name="LanguageTip" xml:space="preserve"><value>Change the language. Clairbox restarts to apply it.</value></data>
+  <data name="LanguageBusyTip" xml:space="preserve"><value>To change the language, first finish or cancel what is running and close access to the box (Finish and close access).</value></data>
+  <data name="LanguageRestartFailed" xml:space="preserve"><value>The language could not be changed. Close Clairbox and open it again.</value></data>
+  <data name="MenuPathSeparator" xml:space="preserve"><value> &gt; </value></data>
+  <data name="HomePreview" xml:space="preserve"><value>Preview</value></data>
+  <data name="HomeScreenshots" xml:space="preserve"><value>See screenshots</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>{0}: preview</value></data>
+  <data name="PreviewPrevious" xml:space="preserve"><value>Previous</value></data>
+  <data name="PreviewNext" xml:space="preserve"><value>Next</value></data>
+  <data name="PreviewClose" xml:space="preserve"><value>Close</value></data>
+  <data name="PreviewCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>Left and Right arrow keys change the picture. Esc closes.</value></data>
+  <data name="PreviewImageName" xml:space="preserve"><value>{0}, screenshot {1} of {2}</value></data>
+  <data name="OpenLinkFailed" xml:space="preserve"><value>The page could not be opened in your browser.</value></data>
+  <data name="PlanOpenApp" xml:space="preserve"><value>Clairbox opens {0} on the TV: follow its steps so it becomes your home (Home button). The original home stays as a fallback.</value></data>
+  <data name="ResultOpened" xml:space="preserve"><value>✓ Clairbox opens {0} on the TV: follow its steps so it becomes your home (Home button). The original home stays as a fallback.</value></data>
+  <data name="ResultOpenFailed" xml:space="preserve"><value>– {0} could not be opened. Open it from the TV's app list to finish.</value></data>
+</root>

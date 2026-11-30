@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Clairbox.Desktop</RootNamespace>
+    <AssemblyName>Clairbox</AssemblyName>
+    <SatelliteResourceLanguages>en;fr;es;de;ar;zh-Hans;pt-BR;ru</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NeutralLanguage>en</NeutralLanguage>
+    <ApplicationIcon>Assets/clairbox.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <!-- Preview builds accept an unsigned catalog and say so on screen. Release builds pass -p:ClairboxPreview=false. -->
+  <PropertyGroup>
+    <ClairboxPreview Condition="'$(ClairboxPreview)' == ''">true</ClairboxPreview>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ClairboxPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);CLAIRBOX_PREVIEW</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+  </ItemGroup>
+
+  <!-- Logo shown at the top of the sidebar; screenshots of our own home screen (NovaUI) for the preview window,
+       named <appId>-<n>.png. They are read through avares://Clairbox/Assets/... -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\clairbox-logo.png" />
+    <AvaloniaResource Include="Assets\previews\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Clairbox.Core\Clairbox.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Clairbox.Desktop.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Clairbox.Desktop.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

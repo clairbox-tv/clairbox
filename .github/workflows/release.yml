@@ -1,0 +1,128 @@
+name: Release
+
+# Builds a draft GitHub release from a version tag (v0.9.0): the desktop app and the command line for Windows,
+# macOS (Apple silicon and Intel) and Linux, and their SHA-256. The maintainer reviews the draft, then publishes it. Signing (SignPath)
+# and winget come after: docs/RELEASE.md.
+on:
+  push:
+    tags: ['v*']
+
+# Read only by default; only the job that signs the provenance and drafts the release gets write access.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build-${{ matrix.rid }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: macos-latest
+            rid: osx-arm64
+          # Intel Macs: cross-published from the Arm runner (.NET publishes osx-x64 from any Mac).
+          - os: macos-latest
+            rid: osx-x64
+          - os: ubuntu-latest
+            rid: linux-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          global-json-file: global.json
+      - name: Check the tag matches the version
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version
+          if ("v$version" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} does not match version $version" }
+      # One command per step: on Windows the default shell (pwsh) only reports the exit code of the last command.
+      - name: Test Core
+        run: dotnet test tests/Clairbox.Core.Tests -c Release
+      - name: Test CLI
+        run: dotnet test tests/Clairbox.Cli.Tests -c Release
+      - name: Publish
+        shell: pwsh
+        run: |
+          # Until the catalog is signed, only a preview build can start: it says so on screen.
+          $preview = if (Test-Path catalog/catalog.json.minisig) { 'false' } else { 'true' }
+          "PREVIEW=$preview" >> $env:GITHUB_ENV
+          New-Item -ItemType Directory -Force out | Out-Null
+          dotnet publish src/Clairbox.Cli -c Release -r ${{ matrix.rid }} --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:ClairboxPreview=$preview -o publish/cli
+          if ($LASTEXITCODE -ne 0) { throw "CLI publish failed" }
+          $cli = "clairbox-cli-${{ github.ref_name }}-${{ matrix.rid }}"
+          if ($IsWindows) {
+            Compress-Archive -Path publish/cli/clairbox.exe -DestinationPath "out/$cli.zip"
+            dotnet publish src/Clairbox.Desktop/Clairbox.Desktop.csproj -c Release -r win-x64 --self-contained true `
+              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:ClairboxPreview=$preview -o publish/desktop
+            if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed" }
+            Move-Item publish/desktop/Clairbox.exe "out/Clairbox-${{ github.ref_name }}-win-x64.exe"
+          } else {
+            # tar keeps the executable bit of the published file.
+            tar -czf "out/$cli.tar.gz" -C publish/cli clairbox
+            if ($LASTEXITCODE -ne 0) { throw "tar failed" }
+            # The desktop app as one executable file (not signed or notarized: see the README for macOS).
+            # On macOS the native libraries (Skia, HarfBuzz, Avalonia) stay next to the executable: ship the folder.
+            dotnet publish src/Clairbox.Desktop/Clairbox.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true `
+              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:ClairboxPreview=$preview -o publish/app/Clairbox
+            if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed" }
+            Remove-Item publish/app/Clairbox/*.pdb
+            tar -czf "out/Clairbox-${{ github.ref_name }}-${{ matrix.rid }}.tar.gz" -C publish/app Clairbox
+            if ($LASTEXITCODE -ne 0) { throw "tar failed" }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-${{ matrix.rid }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    timeout-minutes: 15
+    steps:
+      # Only the catalog folder: its signature file tells whether this is a preview build, as in the build jobs.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: catalog
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: release-*
+          path: publish
+          merge-multiple: true
+      - name: Checksums
+        shell: bash
+        run: |
+          cd publish
+          sha256sum Clairbox-* clairbox-cli-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          if [ -f ../catalog/catalog.json.minisig ]; then echo "PREVIEW=false" >> "$GITHUB_ENV"; else echo "PREVIEW=true" >> "$GITHUB_ENV"; fi
+      - name: Build provenance
+        # Signed statement that these files were built by this workflow from this commit (`gh attestation verify`).
+        # GitHub offers it on public repositories only.
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            publish/Clairbox-*
+            publish/clairbox-cli-*
+      - name: Draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=(--draft --generate-notes --title "Clairbox ${{ github.ref_name }}")
+          if [ "$PREVIEW" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "${{ github.ref_name }}" publish/Clairbox-* publish/clairbox-cli-* publish/SHA256SUMS.txt "${flags[@]}" --repo "${{ github.repository }}"

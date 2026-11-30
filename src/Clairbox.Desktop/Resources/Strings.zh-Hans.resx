@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Clairbox</value></data>
+  <data name="Tagline" xml:space="preserve"><value>少广告，让电视盒子更清爽。无需命令行。</value></data>
+  <data name="ToolsNotice" xml:space="preserve"><value>Clairbox 使用 Google 官方工具 adb。该工具从 Google（dl.google.com）下载，并在使用前经过校验。</value></data>
+  <data name="ToolsPrepare" xml:space="preserve"><value>准备</value></data>
+  <data name="ToolsReady" xml:space="preserve"><value>工具已就绪（adb {0}）。</value></data>
+  <data name="ToolsDownloading" xml:space="preserve"><value>正在从 Google 下载工具…</value></data>
+  <data name="ToolsError" xml:space="preserve"><value>无法准备工具（{0}）。请检查互联网连接，然后重试。</value></data>
+  <data name="FindHelp" xml:space="preserve"><value>请先准备好盒子（只需一次，见左侧的指南），然后开始搜索。电脑和盒子必须连接到同一网络。</value></data>
+  <data name="FindScan" xml:space="preserve"><value>搜索网络</value></data>
+  <data name="FindScanning" xml:space="preserve"><value>正在搜索网络…</value></data>
+  <data name="FindNone" xml:space="preserve"><value>未找到盒子。请确认调试已开启，或输入电视上显示的地址。</value></data>
+  <data name="FindFoundCount" xml:space="preserve"><value>找到 {0} 个盒子。请选择您的盒子。</value></data>
+  <data name="ManualAddress" xml:space="preserve"><value>电视上显示的地址（例如 192.168.1.20 或 192.168.1.20:37099）</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>电视上显示的 6 位配对码</value></data>
+  <data name="Connect" xml:space="preserve"><value>连接</value></data>
+  <data name="Connecting" xml:space="preserve"><value>正在连接…请看电视：在“允许 USB 调试吗？”窗口中，勾选“一律允许使用这台计算机进行调试”，然后选择“确定”。</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>此地址无效。</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>配对码为 6 位数字。</value></data>
+  <data name="ConnectFailed" xml:space="preserve"><value>连接被拒绝：{0}</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>电视尚未允许这台电脑连接。请在电视上选择“允许”，然后重新连接。</value></data>
+  <data name="SourcePortScan" xml:space="preserve"><value>网络调试</value></data>
+  <data name="SourceWireless" xml:space="preserve"><value>无线调试</value></data>
+  <data name="SourcePairing" xml:space="preserve"><value>已请求配对码</value></data>
+  <data name="DeviceSummary" xml:space="preserve"><value>{0}，{1} {2}。可用空间：{3}。</value></data>
+  <data name="FamilyGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="FamilyAndroidTv" xml:space="preserve"><value>Android TV</value></data>
+  <data name="FamilyFireOs" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="FamilyOther" xml:space="preserve"><value>Android</value></data>
+  <data name="Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="SuspicionTitle" xml:space="preserve"><value>值得留意：有迹象表明，此盒子可能不是经过认证的设备。</value></data>
+  <data name="SuspicionTestKeys" xml:space="preserve"><value>其系统使用公开的测试密钥签名。</value></data>
+  <data name="SuspicionAdbSecure" xml:space="preserve"><value>它无需授权即可接受调试。</value></data>
+  <data name="SuspicionNoPlayStore" xml:space="preserve"><value>它没有 Google Play 商店。</value></data>
+  <data name="SuspicionAdbOpen" xml:space="preserve"><value>在使用 Clairbox 之前，网络调试就已处于开启状态。</value></data>
+  <data name="TurnOffDebugging" xml:space="preserve"><value>同时关闭电视上的调试功能（推荐）</value></data>
+  <data name="Finish" xml:space="preserve"><value>完成并关闭访问</value></data>
+  <data name="Closing" xml:space="preserve"><value>正在关闭对盒子的访问…</value></data>
+  <data name="Closed" xml:space="preserve"><value>访问已关闭 ✓ 现在任何人都无法再通过网络控制您的盒子。</value></data>
+  <data name="StillOpen" xml:space="preserve"><value>访问仍处于开启状态（端口 {0}）。请在电视上打开开发者选项，并关闭调试。</value></data>
+  <data name="ClosingOnExit" xml:space="preserve"><value>退出前正在关闭对盒子的访问…</value></data>
+  <data name="GigabytesFormat" xml:space="preserve"><value>{0:0.0} GB</value></data>
+  <data name="PreviewBanner" xml:space="preserve"><value>预览版：此目录未经签名，仅供测试使用。</value></data>
+  <data name="CatalogRefused" xml:space="preserve"><value>目录被拒绝（{0}）。不会对盒子做任何更改。</value></data>
+  <data name="ConfirmInstall" xml:space="preserve"><value>我已安装</value></data>
+  <data name="NotInstalledYet" xml:space="preserve"><value>尚未安装。请先在电视上完成安装，然后重试。</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>全部撤销（{0}）</value></data>
+  <data name="Undoing" xml:space="preserve"><value>正在还原…</value></data>
+  <data name="UndoDone" xml:space="preserve"><value>所有更改都已恢复原状。</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>部分更改无法撤销：{0}</value></data>
+  <data name="StepIndicator" xml:space="preserve"><value>第 {0} 步，共 5 步</value></data>
+  <data name="PageFind" xml:space="preserve"><value>查找盒子</value></data>
+  <data name="PageAllow" xml:space="preserve"><value>允许这台电脑</value></data>
+  <data name="PagePack" xml:space="preserve"><value>选择要设置的内容</value></data>
+  <data name="PagePlayer" xml:space="preserve"><value>选择视频播放器</value></data>
+  <data name="PageRun" xml:space="preserve"><value>检查并运行</value></data>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="AllowHelp" xml:space="preserve"><value>1. 单击“连接”。
+2. 请看电视：会弹出“允许 USB 调试吗？”窗口。
+3. 勾选“一律允许使用这台计算机进行调试”，然后选择“确定”。
+4. 如果 Clairbox 提示电视尚未允许，请再次单击“连接”。</value></data>
+  <data name="Connected" xml:space="preserve"><value>已连接 ✓</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>您的盒子</value></data>
+  <data name="PackHelp" xml:space="preserve"><value>选择一个套装，或逐项挑选。在最后一步之前，不会对盒子做任何更改。</value></data>
+  <data name="PackCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="PackCustomDescription" xml:space="preserve"><value>自己选择每一项，也可以一项都不选。</value></data>
+  <data name="PlayerHelp" xml:space="preserve"><value>选择您想要的播放器，也可以不选。Clairbox 会从您盒子的应用商店安装它，绝不会添加频道、播放列表或附加组件。</value></data>
+  <data name="PlayerNone" xml:space="preserve"><value>无播放器</value></data>
+  <data name="PlayerNoneDescription" xml:space="preserve"><value>不安装播放器。</value></data>
+  <data name="OurAppBadge" xml:space="preserve"><value>我们的应用</value></data>
+  <data name="PublisherFormat" xml:space="preserve"><value>发布者：{0}</value></data>
+  <data name="PlayerLegend" xml:space="preserve"><value>✓ = 应用官方页面上有说明（核实日期：{0}）。— = 未说明，并不代表“没有”。将鼠标指向某个播放器或某一列，可查看详情。默认不预选任何选项。</value></data>
+  <data name="FeatureFree" xml:space="preserve"><value>免费</value></data>
+  <data name="FeaturePaidOptions" xml:space="preserve"><value>含付费选项</value></data>
+  <data name="FeatureTvGuide" xml:space="preserve"><value>电视节目指南</value></data>
+  <data name="FeatureAmazonAppstore" xml:space="preserve"><value>已上架 Amazon Appstore（Fire TV）</value></data>
+  <data name="FeatureFrench" xml:space="preserve"><value>支持法语</value></data>
+  <data name="FeatureLgSamsung" xml:space="preserve"><value>也支持 LG 和三星电视</value></data>
+  <data name="FeatureResume" xml:space="preserve"><value>可在其他设备上继续观看</value></data>
+  <data name="FeatureOnlineSubtitles" xml:space="preserve"><value>在线字幕</value></data>
+  <data name="FeatureNextEpisode" xml:space="preserve"><value>下一集</value></data>
+  <data name="UnavailableStore" xml:space="preserve"><value>此盒子的应用商店中没有。</value></data>
+  <data name="UnavailableNoStore" xml:space="preserve"><value>此盒子没有 Google Play 商店。</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>Clairbox 将执行的操作</value></data>
+  <data name="SummaryEmpty" xml:space="preserve"><value>无需任何操作。请返回上一步，选择套装或播放器。</value></data>
+  <data name="PlanInstallStore" xml:space="preserve"><value>在盒子的应用商店中打开 {0}（用遥控器安装）</value></data>
+  <data name="PlanInstallApk" xml:space="preserve"><value>从发布者处下载 {0}，校验后安装</value></data>
+  <data name="PlanDisable" xml:space="preserve"><value>停用 {0}（可重新启用）</value></data>
+  <data name="PlanSetting" xml:space="preserve"><value>将 {0} 设为 {1}</value></data>
+  <data name="WarningLowStorage" xml:space="preserve"><value>盒子可用空间不足 500 MB：安装可能会失败。请先腾出一些空间。</value></data>
+  <data name="WarningLeftOut" xml:space="preserve"><value>部分项目不适用于此盒子，已被略去。</value></data>
+  <data name="Run" xml:space="preserve"><value>开始</value></data>
+  <data name="Running" xml:space="preserve"><value>正在处理盒子…</value></data>
+  <data name="ResultApplied" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="ResultSkipped" xml:space="preserve"><value>– {0}：已设置，无需更改</value></data>
+  <data name="ResultUnavailable" xml:space="preserve"><value>– {0}：此盒子上不可用</value></data>
+  <data name="ResultFailed" xml:space="preserve"><value>✗ {0}：{1}</value></data>
+  <data name="ResultPassed" xml:space="preserve"><value>– {0}：已跳过</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>✓ {0} 已安装</value></data>
+  <data name="WaitingStore" xml:space="preserve"><value>{0} 已在您电视的应用商店中打开。请用遥控器安装，然后单击“我已安装”。</value></data>
+  <data name="SkipInstall" xml:space="preserve"><value>跳过</value></data>
+  <data name="RunDone" xml:space="preserve"><value>已完成 ✓ 您选择的所有内容均已设置完毕。</value></data>
+  <data name="RunDonePartial" xml:space="preserve"><value>已完成。部分内容在此盒子上不可用。</value></data>
+  <data name="RunStopped" xml:space="preserve"><value>已在遇到第一个问题时停止。您可以保留已完成的更改，也可以全部撤销。</value></data>
+  <data name="FailFileNotVerified" xml:space="preserve"><value>下载的文件与预期不符，未安装任何内容。请稍后重试。</value></data>
+  <data name="FailDownload" xml:space="preserve"><value>下载失败。请检查互联网连接，然后重试。</value></data>
+  <data name="FailRefused" xml:space="preserve"><value>盒子拒绝了请求（{0}）。</value></data>
+  <data name="FailProtected" xml:space="preserve"><value>此应用受到保护，绝不会被停用。</value></data>
+  <data name="FailNotAllowed" xml:space="preserve"><value>不允许此设置。</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>完成并关闭访问</value></data>
+  <data name="About" xml:space="preserve"><value>免费开源（MIT）。由 NovaFast IPTV 的开发者制作。</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>主屏幕</value></data>
+  <data name="HomeKeep" xml:space="preserve"><value>保留原来的主屏幕</value></data>
+  <data name="HomeKeepDescription" xml:space="preserve"><value>主屏幕不会有任何变化。</value></data>
+  <data name="DnsTitle" xml:space="preserve"><value>加密 DNS（可选）</value></data>
+  <data name="DnsNone" xml:space="preserve"><value>不更改</value></data>
+  <data name="DnsNoneDescription" xml:space="preserve"><value>盒子将保留当前的 DNS。</value></data>
+  <data name="DnsNotOnBox" xml:space="preserve"><value>此盒子不提供（Fire TV 型号尚未测试，或 Android 版本低于 9）。</value></data>
+  <data name="DnsFireTvNote" xml:space="preserve"><value>此 Fire TV 已通过我们的测试，可使用该功能。Amazon 的更新可能会将其关闭，更新后请再检查一次。</value></data>
+  <data name="DnsCustom" xml:space="preserve"><value>自定义 DNS</value></data>
+  <data name="DnsCustomDescription" xml:space="preserve"><value>输入您的服务商的 DNS-over-TLS 主机名，例如 dns.quad9.net。</value></data>
+  <data name="DnsCustomLabel" xml:space="preserve"><value>私人 DNS 提供商主机名</value></data>
+  <data name="DnsCustomTrust" xml:space="preserve"><value>请选择可信赖的服务商：它能看到盒子访问的网站名称。</value></data>
+  <data name="DnsHostIp" xml:space="preserve"><value>请输入服务商的 DNS-over-TLS 主机名，而不是 IP 地址。</value></data>
+  <data name="DnsHostNotJustName" xml:space="preserve"><value>只输入主机名：不要有空格、https://、路径或端口。</value></data>
+  <data name="DnsHostBadCharacters" xml:space="preserve"><value>主机名只能包含字母、数字、连字符和点。</value></data>
+  <data name="DnsHostBadShape" xml:space="preserve"><value>主机名无效：至少要有一个点，每一段须为 1 至 63 个字符，且不能以连字符开头或结尾。</value></data>
+  <data name="HintDnsCustom" xml:space="preserve"><value>请输入有效的自定义 DNS 主机名，或选择其他 DNS 选项，以继续。</value></data>
+  <data name="ModelListFound" xml:space="preserve"><value>适用于您型号的已测试列表：{0}（{1} 项）。这些列表来自 CleanYourTV 社区（MIT）。</value></data>
+  <data name="ModelListMissing" xml:space="preserve"><value>此型号暂无经过测试的列表：不会停用任何服务，只会添加应用。</value></data>
+  <data name="PlanDisableMany" xml:space="preserve"><value>停用 {0} 个广告、跟踪或预装服务（均可重新启用）</value></data>
+  <data name="ResultDisabled" xml:space="preserve"><value>✓ 已停用 {0} 个，保留 {1} 个（此盒子需要、已停用或不存在）</value></data>
+  <data name="PlanCheckInternet" xml:space="preserve"><value>检查盒子是否仍能访问互联网</value></data>
+  <data name="DnsUndone" xml:space="preserve"><value>使用此 DNS 后，盒子无法上网：已恢复为之前的设置。</value></data>
+  <data name="WarningNoModelList" xml:space="preserve"><value>此型号暂无经过测试的列表：不会停用任何服务。</value></data>
+  <data name="PlanDnsHost" xml:space="preserve"><value>启用加密 DNS {0}（私人 DNS）</value></data>
+  <data name="PlanDnsMode" xml:space="preserve"><value>启用加密 DNS（私人 DNS）</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>打开协助配置文件…</value></data>
+  <data name="ProfileHelp" xml:space="preserve"><value>您信任的人可以在 Clairbox 中准备好这些选择，并把文件发给您。在执行任何操作之前，您都可以逐项核对。请勿打开陌生人发来的配置文件。</value></data>
+  <data name="ProfileLoaded" xml:space="preserve"><value>配置文件已打开。请检查下方及后续页面中的每个选择：在最后一页单击“开始”之前，不会执行任何操作。</value></data>
+  <data name="ProfileInvalid" xml:space="preserve"><value>此文件不是 Clairbox 协助配置文件，或已损坏。</value></data>
+  <data name="ProfileUnknown" xml:space="preserve"><value>此配置文件包含当前版本的 Clairbox 不支持的内容。请让对方重新提供一个。</value></data>
+  <data name="ProfileNewer" xml:space="preserve"><value>此配置文件来自更新版本的 Clairbox。请先更新 Clairbox，然后重新打开。</value></data>
+  <data name="ProfileSave" xml:space="preserve"><value>将这些选择另存为协助配置文件…</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>已保存。您帮助的人会在 Clairbox 中打开此文件，并在运行前进行核对。</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>无法在此处保存配置文件。请选择其他文件夹。</value></data>
+  <data name="ProfileFilter" xml:space="preserve"><value>Clairbox 协助配置文件 (*.clairbox)|*.clairbox</value></data>
+  <data name="ProfileFileName" xml:space="preserve"><value>我的选择</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>准备您的盒子（只需一次）</value></data>
+  <data name="GuidePick" xml:space="preserve"><value>请选择您的设备，查看电视菜单中的具体路径：</value></data>
+  <data name="GuideKindFireTv" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="GuideKindGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="GuideKindAndroidTv12" xml:space="preserve"><value>Android TV 12 或更高版本</value></data>
+  <data name="GuideKindAndroidTv9" xml:space="preserve"><value>Android TV 9 至 11</value></data>
+  <data name="GuideFireTv" xml:space="preserve"><value>Fire TV Stick、Fire TV Cube、Fire TV 智能电视（Fire OS 7 和 8）。
+
+1. 按住主页键，然后选择 Settings（设置）。
+2. 打开 My Fire TV（我的 Fire TV），然后打开 About（关于）。
+3. 选中第一行（Fire OS 8 上是 Fire TV，Fire OS 7 上是设备名称），按 7 次 OK 键，直到电视提示您已成为开发者。
+4. 按返回键：My Fire TV（我的 Fire TV）中会出现 Developer options（开发者选项）。打开它。
+5. 选择 ADB debugging（ADB 调试），使其显示为 ON（开启），然后确认。
+
+如果打开 My Fire TV（我的 Fire TV）时要求输入 Prime Video PIN，请输入您的家长控制 PIN。</value></data>
+  <data name="GuideGoogleTv" xml:space="preserve"><value>Chromecast with Google TV、Google TV Streamer、Google TV 智能电视。
+
+1. 在主屏幕上，选择右上角的齿轮图标，然后选择“系统”。
+2. 打开“关于”，选择“Android TV 操作系统版本”，按 7 次 OK 键，直到电视提示“您现在已处于开发者模式！”。
+3. 按返回键：在“系统”中打开“开发者选项”。
+4. 开启“USB 调试”（它同时允许网络连接）。
+   “无线调试”同样可用：此时 Clairbox 会要求输入电视上显示的 6 位配对码。</value></data>
+  <data name="GuideAndroidTv12" xml:space="preserve"><value>Android 12 或更高版本的 Android TV 盒子和电视（不含 Google TV 主屏幕）。
+
+1. 打开“设置”，然后选择“设备偏好设置”。
+2. 打开“关于”，选择“Android TV 操作系统版本”，按 7 次 OK 键，直到电视提示“您现在已处于开发者模式！”。
+3. 按返回键：在“设备偏好设置”中打开“开发者选项”。
+4. 开启“USB 调试”。如果您的盒子提供“无线调试”，也可以使用（需输入 6 位配对码）。</value></data>
+  <data name="GuideAndroidTv9" xml:space="preserve"><value>Xiaomi Mi Box 3、Mi Box S（第 1 代）以及大多数运行 Android 9、10 或 11 的 Android TV 盒子。
+
+1. 打开“设置”，然后选择“设备偏好设置”。
+2. 打开“关于”，选择“内部版本号”，按 7 次 OK 键，直到电视提示“您现在已处于开发者模式！”。
+3. 按返回键：在“设备偏好设置”中打开“开发者选项”（靠近底部）。
+4. 开启“USB 调试”。在某些盒子上，它叫作“网络调试”或“ADB 调试”。</value></data>
+  <data name="StepDone" xml:space="preserve"><value>已完成</value></data>
+  <data name="StepCurrent" xml:space="preserve"><value>当前步骤</value></data>
+  <data name="StepUpcoming" xml:space="preserve"><value>待完成</value></data>
+  <data name="HintTools" xml:space="preserve"><value>请先用“准备”按钮准备好工具。</value></data>
+  <data name="HintFind" xml:space="preserve"><value>在列表中选择您的盒子，或输入它的地址。</value></data>
+  <data name="HintAllow" xml:space="preserve"><value>单击“连接”，并在电视上接受，即可继续。</value></data>
+  <data name="HintPack" xml:space="preserve"><value>选择一个套装（或“自定义”）以继续。</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>选择一个播放器或“无播放器”以继续。</value></data>
+  <data name="ToolsTitle" xml:space="preserve"><value>连接工具</value></data>
+  <data name="FindTitle" xml:space="preserve"><value>查找您的盒子</value></data>
+  <data name="AllowTitle" xml:space="preserve"><value>连接到盒子</value></data>
+  <data name="AllowTarget" xml:space="preserve"><value>已选盒子：{0}</value></data>
+  <data name="DevicePending" xml:space="preserve"><value>连接后，您的盒子的详细信息将显示在这里。</value></data>
+  <data name="PackTitle" xml:space="preserve"><value>套装</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>有人在帮您吗？</value></data>
+  <data name="FinishHelp" xml:space="preserve"><value>用完后，请关闭访问：这样就没有人能通过网络控制您的盒子。</value></data>
+  <data name="HelperTitle" xml:space="preserve"><value>您在帮助别人吗？</value></data>
+  <data name="HelperHelp" xml:space="preserve"><value>把这些选择保存到文件中。您帮助的人会在 Clairbox 中打开它，并在运行前进行核对。</value></data>
+  <data name="StepAccessibleName" xml:space="preserve"><value>{0}：{1}（{2}）</value></data>
+  <data name="PlayerColumn" xml:space="preserve"><value>播放器</value></data>
+  <data name="PlayerRowDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="PlayerFeaturesStated" xml:space="preserve"><value>其页面上注明：{0}</value></data>
+  <data name="FeatureShortFree" xml:space="preserve"><value>免费</value></data>
+  <data name="FeatureShortPaidOptions" xml:space="preserve"><value>付费选项</value></data>
+  <data name="FeatureShortTvGuide" xml:space="preserve"><value>节目指南</value></data>
+  <data name="FeatureShortAmazonAppstore" xml:space="preserve"><value>Amazon Appstore</value></data>
+  <data name="FeatureShortFrench" xml:space="preserve"><value>法语</value></data>
+  <data name="FeatureShortLgSamsung" xml:space="preserve"><value>LG / 三星</value></data>
+  <data name="FeatureShortResume" xml:space="preserve"><value>续播</value></data>
+  <data name="FeatureShortOnlineSubtitles" xml:space="preserve"><value>字幕</value></data>
+  <data name="FeatureShortNextEpisode" xml:space="preserve"><value>下一集</value></data>
+  <data name="SwitchClosing" xml:space="preserve"><value>正在关闭对上一个盒子的访问…</value></data>
+  <data name="SwitchClosed" xml:space="preserve"><value>对上一个盒子的访问已关闭。现在请连接新盒子。</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>选择语言</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>您可以稍后在左侧栏底部更改。</value></data>
+  <data name="LanguageContinue" xml:space="preserve"><value>继续</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>语言：{0}</value></data>
+  <data name="LanguageTip" xml:space="preserve"><value>更改语言。Clairbox 将重新启动以应用更改。</value></data>
+  <data name="LanguageBusyTip" xml:space="preserve"><value>要更改语言，请先完成或取消正在进行的操作，并关闭对盒子的访问（“完成并关闭访问”）。</value></data>
+  <data name="LanguageRestartFailed" xml:space="preserve"><value>无法更改语言。请关闭 Clairbox，然后重新打开。</value></data>
+  <data name="MenuPathSeparator" xml:space="preserve"><value> &gt; </value></data>
+  <data name="HomePreview" xml:space="preserve"><value>预览</value></data>
+  <data name="HomeScreenshots" xml:space="preserve"><value>查看截图</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>{0}：预览</value></data>
+  <data name="PreviewPrevious" xml:space="preserve"><value>上一张</value></data>
+  <data name="PreviewNext" xml:space="preserve"><value>下一张</value></data>
+  <data name="PreviewClose" xml:space="preserve"><value>关闭</value></data>
+  <data name="PreviewCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>按左右方向键切换图片，按 Esc 键关闭。</value></data>
+  <data name="PreviewImageName" xml:space="preserve"><value>{0}，第 {1} 张截图，共 {2} 张</value></data>
+  <data name="OpenLinkFailed" xml:space="preserve"><value>无法在浏览器中打开该页面。</value></data>
+  <data name="PlanOpenApp" xml:space="preserve"><value>Clairbox 会在电视上打开 {0}：按其提示操作，将它设为主屏幕（主页键）。原来的主屏幕会保留作备用。</value></data>
+  <data name="ResultOpened" xml:space="preserve"><value>✓ Clairbox 会在电视上打开 {0}：按其提示操作，将它设为主屏幕（主页键）。原来的主屏幕会保留作备用。</value></data>
+  <data name="ResultOpenFailed" xml:space="preserve"><value>– 无法打开 {0}。请在电视的应用列表中打开它，以完成设置。</value></data>
+</root>

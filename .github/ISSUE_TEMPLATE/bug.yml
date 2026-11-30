@@ -1,0 +1,38 @@
+name: Bug
+description: Something went wrong in Clairbox
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Clairbox version
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: input
+    id: box
+    attributes:
+      label: Box model and system version
+      placeholder: Fire TV Stick 4K Max (AFTKRT), Fire OS 8
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The step, what you chose, and the message shown. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: checkboxes
+    id: undo
+    attributes:
+      label: Undo
+      options:
+        - label: I tried "Undo everything" from the same PC
+  - type: markdown
+    attributes:
+      value: Do not paste account names, passwords, playlist or server addresses.

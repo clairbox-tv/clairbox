@@ -1,0 +1,5 @@
+[*.cs]
+# UI code must resume on the UI thread.
+dotnet_diagnostic.CA2007.severity = none
+# Texts come from Resources/Strings*.resx; the few literals left are separators.
+dotnet_diagnostic.CA1303.severity = none

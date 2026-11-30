@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Maintainer tool for lot 5: runs the wizard's plan on a real box or emulator, checks it, undoes it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>clairbox-devicecheck</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Clairbox.Core\Clairbox.Core.csproj" />
+  </ItemGroup>
+
+</Project>

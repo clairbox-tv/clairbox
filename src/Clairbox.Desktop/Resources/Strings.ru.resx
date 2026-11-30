@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Clairbox</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Меньше рекламы, чище ТВ-приставка. Без командной строки.</value></data>
+  <data name="ToolsNotice" xml:space="preserve"><value>Clairbox использует adb — официальный инструмент Google. Он загружается с серверов Google (dl.google.com) и проверяется перед использованием.</value></data>
+  <data name="ToolsPrepare" xml:space="preserve"><value>Подготовить</value></data>
+  <data name="ToolsReady" xml:space="preserve"><value>Инструменты готовы (adb {0}).</value></data>
+  <data name="ToolsDownloading" xml:space="preserve"><value>Загрузка инструментов с серверов Google…</value></data>
+  <data name="ToolsError" xml:space="preserve"><value>Не удалось подготовить инструменты ({0}). Проверьте подключение к интернету и повторите попытку.</value></data>
+  <data name="FindHelp" xml:space="preserve"><value>Один раз подготовьте приставку (инструкция слева), затем начните поиск. Компьютер и приставка должны быть в одной сети.</value></data>
+  <data name="FindScan" xml:space="preserve"><value>Найти в сети</value></data>
+  <data name="FindScanning" xml:space="preserve"><value>Поиск в вашей сети…</value></data>
+  <data name="FindNone" xml:space="preserve"><value>Приставки не найдены. Убедитесь, что отладка включена, или введите адрес, показанный на экране ТВ.</value></data>
+  <data name="FindFoundCount" xml:space="preserve"><value>Найдено приставок: {0}. Выберите свою.</value></data>
+  <data name="ManualAddress" xml:space="preserve"><value>Адрес на экране ТВ (например, 192.168.1.20 или 192.168.1.20:37099)</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>6-значный код сопряжения на экране ТВ</value></data>
+  <data name="Connect" xml:space="preserve"><value>Подключить</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Подключение… Посмотрите на экран ТВ: в окне «Отладка по USB» отметьте «Всегда разрешать отладку с этого компьютера» и нажмите OK.</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>Недопустимый адрес.</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>Код сопряжения состоит из 6 цифр.</value></data>
+  <data name="ConnectFailed" xml:space="preserve"><value>Не удалось подключиться: {0}</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>Телевизор пока не разрешил доступ с этого компьютера. Выберите «Разрешить» на экране телевизора и подключитесь снова.</value></data>
+  <data name="SourcePortScan" xml:space="preserve"><value>отладка по сети</value></data>
+  <data name="SourceWireless" xml:space="preserve"><value>отладка по Wi-Fi</value></data>
+  <data name="SourcePairing" xml:space="preserve"><value>запрошен код сопряжения</value></data>
+  <data name="DeviceSummary" xml:space="preserve"><value>{0}, {1} {2}. Свободно: {3}.</value></data>
+  <data name="FamilyGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="FamilyAndroidTv" xml:space="preserve"><value>Android TV</value></data>
+  <data name="FamilyFireOs" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="FamilyOther" xml:space="preserve"><value>Android</value></data>
+  <data name="Unknown" xml:space="preserve"><value>неизвестно</value></data>
+  <data name="SuspicionTitle" xml:space="preserve"><value>Стоит проверить: есть признаки того, что эта приставка не сертифицирована.</value></data>
+  <data name="SuspicionTestKeys" xml:space="preserve"><value>Её прошивка подписана общедоступными тестовыми ключами.</value></data>
+  <data name="SuspicionAdbSecure" xml:space="preserve"><value>Она принимает отладку без запроса разрешения.</value></data>
+  <data name="SuspicionNoPlayStore" xml:space="preserve"><value>На ней нет Google Play Маркета.</value></data>
+  <data name="SuspicionAdbOpen" xml:space="preserve"><value>Отладка по сети была включена ещё до Clairbox.</value></data>
+  <data name="TurnOffDebugging" xml:space="preserve"><value>Также отключить отладку на ТВ (рекомендуется)</value></data>
+  <data name="Finish" xml:space="preserve"><value>Завершить и закрыть доступ</value></data>
+  <data name="Closing" xml:space="preserve"><value>Закрытие доступа к приставке…</value></data>
+  <data name="Closed" xml:space="preserve"><value>Доступ закрыт ✓ Теперь никто не сможет управлять вашей приставкой по сети.</value></data>
+  <data name="StillOpen" xml:space="preserve"><value>Доступ всё ещё открыт (порт {0}). На ТВ откройте раздел «Для разработчиков» и отключите отладку.</value></data>
+  <data name="ClosingOnExit" xml:space="preserve"><value>Закрытие доступа к приставке перед выходом…</value></data>
+  <data name="GigabytesFormat" xml:space="preserve"><value>{0:0.0} ГБ</value></data>
+  <data name="PreviewBanner" xml:space="preserve"><value>Предварительная сборка: этот каталог не подписан. Используйте её только для тестирования.</value></data>
+  <data name="CatalogRefused" xml:space="preserve"><value>Каталог отклонён ({0}). На приставке ничего не изменится.</value></data>
+  <data name="ConfirmInstall" xml:space="preserve"><value>Установлено</value></data>
+  <data name="NotInstalledYet" xml:space="preserve"><value>Пока не установлено. Завершите установку на ТВ и повторите попытку.</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>Отменить всё ({0})</value></data>
+  <data name="Undoing" xml:space="preserve"><value>Возвращаем всё, как было…</value></data>
+  <data name="UndoDone" xml:space="preserve"><value>Всё возвращено, как было.</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>Не удалось отменить часть изменений: {0}</value></data>
+  <data name="StepIndicator" xml:space="preserve"><value>Шаг {0} из 5</value></data>
+  <data name="PageFind" xml:space="preserve"><value>Поиск приставки</value></data>
+  <data name="PageAllow" xml:space="preserve"><value>Доступ для компьютера</value></data>
+  <data name="PagePack" xml:space="preserve"><value>Что настроить</value></data>
+  <data name="PagePlayer" xml:space="preserve"><value>Видеоплеер</value></data>
+  <data name="PageRun" xml:space="preserve"><value>Проверка и запуск</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Next" xml:space="preserve"><value>Далее</value></data>
+  <data name="AllowHelp" xml:space="preserve"><value>1. Нажмите «Подключить».
+2. Посмотрите на экран ТВ: появится окно «Отладка по USB».
+3. Отметьте «Всегда разрешать отладку с этого компьютера» и выберите OK.
+4. Если Clairbox сообщит, что телевизор ещё не разрешил доступ, нажмите «Подключить» снова.</value></data>
+  <data name="Connected" xml:space="preserve"><value>Подключено ✓</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Ваша приставка</value></data>
+  <data name="PackHelp" xml:space="preserve"><value>Выберите набор или отметьте нужное по отдельности. На приставке ничего не изменится до последнего шага.</value></data>
+  <data name="PackCustom" xml:space="preserve"><value>Свой выбор</value></data>
+  <data name="PackCustomDescription" xml:space="preserve"><value>Выберите каждый пункт сами или не выбирайте ничего.</value></data>
+  <data name="PlayerHelp" xml:space="preserve"><value>Выберите плеер или откажитесь от него. Clairbox установит его из магазина приложений вашей приставки. Каналы, плейлисты и дополнения не добавляются.</value></data>
+  <data name="PlayerNone" xml:space="preserve"><value>Без плеера</value></data>
+  <data name="PlayerNoneDescription" xml:space="preserve"><value>Не устанавливать плеер.</value></data>
+  <data name="OurAppBadge" xml:space="preserve"><value>наше приложение</value></data>
+  <data name="PublisherFormat" xml:space="preserve"><value>Разработчик: {0}</value></data>
+  <data name="PlayerLegend" xml:space="preserve"><value>✓ означает: указано на официальной странице приложения (проверено {0}). «—» означает: не указано, но это не значит «нет». Наведите курсор на плеер или столбец, чтобы узнать подробнее. Ничего не выбрано заранее.</value></data>
+  <data name="FeatureFree" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="FeaturePaidOptions" xml:space="preserve"><value>Платные опции</value></data>
+  <data name="FeatureTvGuide" xml:space="preserve"><value>Телепрограмма</value></data>
+  <data name="FeatureAmazonAppstore" xml:space="preserve"><value>Есть в Amazon Appstore (Fire TV)</value></data>
+  <data name="FeatureFrench" xml:space="preserve"><value>Есть французский язык</value></data>
+  <data name="FeatureLgSamsung" xml:space="preserve"><value>Также на телевизорах LG и Samsung</value></data>
+  <data name="FeatureResume" xml:space="preserve"><value>Продолжение просмотра на другом устройстве</value></data>
+  <data name="FeatureOnlineSubtitles" xml:space="preserve"><value>Субтитры из интернета</value></data>
+  <data name="FeatureNextEpisode" xml:space="preserve"><value>Следующая серия</value></data>
+  <data name="UnavailableStore" xml:space="preserve"><value>Нет в магазине этой приставки.</value></data>
+  <data name="UnavailableNoStore" xml:space="preserve"><value>На этой приставке нет Google Play Маркета.</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>Что сделает Clairbox</value></data>
+  <data name="SummaryEmpty" xml:space="preserve"><value>Ничего не выбрано. Вернитесь назад и выберите набор или плеер.</value></data>
+  <data name="PlanInstallStore" xml:space="preserve"><value>Открыть {0} в магазине приложений приставки (установите его с помощью пульта)</value></data>
+  <data name="PlanInstallApk" xml:space="preserve"><value>Скачать {0} с сайта разработчика, проверить и установить</value></data>
+  <data name="PlanDisable" xml:space="preserve"><value>Отключить {0} (можно включить обратно)</value></data>
+  <data name="PlanSetting" xml:space="preserve"><value>Задать для «{0}» значение «{1}»</value></data>
+  <data name="WarningLowStorage" xml:space="preserve"><value>На приставке меньше 500 МБ свободного места: установка может не удаться. Сначала освободите место.</value></data>
+  <data name="WarningLeftOut" xml:space="preserve"><value>Часть пунктов не подходит для этой приставки и была пропущена.</value></data>
+  <data name="Run" xml:space="preserve"><value>Начать</value></data>
+  <data name="Running" xml:space="preserve"><value>Идёт работа на приставке…</value></data>
+  <data name="ResultApplied" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="ResultSkipped" xml:space="preserve"><value>– {0}: уже настроено</value></data>
+  <data name="ResultUnavailable" xml:space="preserve"><value>– {0}: недоступно на этой приставке</value></data>
+  <data name="ResultFailed" xml:space="preserve"><value>✗ {0}: {1}</value></data>
+  <data name="ResultPassed" xml:space="preserve"><value>– {0}: пропущено</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>✓ {0}: установлено</value></data>
+  <data name="WaitingStore" xml:space="preserve"><value>Приложение {0} открыто в магазине приложений на вашем ТВ. Установите его с помощью пульта, затем нажмите «Установлено».</value></data>
+  <data name="SkipInstall" xml:space="preserve"><value>Пропустить</value></data>
+  <data name="RunDone" xml:space="preserve"><value>Готово ✓ Всё, что вы выбрали, настроено.</value></data>
+  <data name="RunDonePartial" xml:space="preserve"><value>Готово. Некоторые элементы недоступны на этой приставке.</value></data>
+  <data name="RunStopped" xml:space="preserve"><value>Работа остановлена при первой же ошибке. Можно оставить сделанное или отменить всё.</value></data>
+  <data name="FailFileNotVerified" xml:space="preserve"><value>загруженный файл не совпал с ожидаемым, ничего не установлено. Повторите попытку позже.</value></data>
+  <data name="FailDownload" xml:space="preserve"><value>не удалось загрузить. Проверьте подключение к интернету и повторите попытку.</value></data>
+  <data name="FailRefused" xml:space="preserve"><value>приставка отклонила запрос ({0}).</value></data>
+  <data name="FailProtected" xml:space="preserve"><value>это приложение защищено и никогда не отключается.</value></data>
+  <data name="FailNotAllowed" xml:space="preserve"><value>эту настройку менять нельзя.</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>Завершение и закрытие доступа</value></data>
+  <data name="About" xml:space="preserve"><value>Бесплатная программа с открытым исходным кодом (MIT). Создана автором NovaFast IPTV.</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Главный экран</value></data>
+  <data name="HomeKeep" xml:space="preserve"><value>Оставить прежний экран</value></data>
+  <data name="HomeKeepDescription" xml:space="preserve"><value>Главный экран не изменится.</value></data>
+  <data name="DnsTitle" xml:space="preserve"><value>Зашифрованный DNS (необязательно)</value></data>
+  <data name="DnsNone" xml:space="preserve"><value>Без изменений</value></data>
+  <data name="DnsNoneDescription" xml:space="preserve"><value>На приставке останется текущий DNS.</value></data>
+  <data name="DnsNotOnBox" xml:space="preserve"><value>Недоступно на этой приставке (модель Fire TV ещё не проверена или версия Android ниже 9).</value></data>
+  <data name="DnsFireTvNote" xml:space="preserve"><value>Доступно на этом Fire TV: он прошёл наши тесты. Обновление Amazon может отключить эту функцию, поэтому проверяйте её после обновлений.</value></data>
+  <data name="DnsCustom" xml:space="preserve"><value>Свой DNS</value></data>
+  <data name="DnsCustomDescription" xml:space="preserve"><value>Введите имя хоста DNS-over-TLS вашего провайдера, например dns.quad9.net.</value></data>
+  <data name="DnsCustomLabel" xml:space="preserve"><value>Имя хоста провайдера персонального DNS-сервера</value></data>
+  <data name="DnsCustomTrust" xml:space="preserve"><value>Выбирайте надёжного провайдера: он видит имена сайтов, которые открывает приставка.</value></data>
+  <data name="DnsHostIp" xml:space="preserve"><value>Введите имя хоста DNS-over-TLS вашего провайдера, а не IP-адрес.</value></data>
+  <data name="DnsHostNotJustName" xml:space="preserve"><value>Введите только имя хоста: без пробелов, https://, пути и порта.</value></data>
+  <data name="DnsHostBadCharacters" xml:space="preserve"><value>Имя хоста может содержать только буквы, цифры, дефисы и точки.</value></data>
+  <data name="DnsHostBadShape" xml:space="preserve"><value>Недопустимое имя хоста: нужна хотя бы одна точка, а каждая часть должна содержать от 1 до 63 символов и не начинаться и не заканчиваться дефисом.</value></data>
+  <data name="HintDnsCustom" xml:space="preserve"><value>Введите допустимое имя хоста для своего DNS или выберите другой вариант DNS, чтобы продолжить.</value></data>
+  <data name="ModelListFound" xml:space="preserve"><value>Проверенный список для вашей модели: {0} (позиций: {1}). Списки подготовлены сообществом CleanYourTV (MIT).</value></data>
+  <data name="ModelListMissing" xml:space="preserve"><value>Для этой модели пока нет проверенного списка: службы не будут отключены, только добавятся приложения.</value></data>
+  <data name="PlanDisableMany" xml:space="preserve"><value>Отключить рекламные, следящие и предустановленные службы: {0} (все можно включить обратно)</value></data>
+  <data name="ResultDisabled" xml:space="preserve"><value>✓ Отключено: {0}; оставлено: {1} (нужны приставке, уже отключены или отсутствуют)</value></data>
+  <data name="PlanCheckInternet" xml:space="preserve"><value>Проверить, что у приставки по-прежнему есть интернет</value></data>
+  <data name="DnsUndone" xml:space="preserve"><value>С этим DNS приставка потеряла доступ к интернету: прежняя настройка возвращена.</value></data>
+  <data name="WarningNoModelList" xml:space="preserve"><value>Для этой модели нет проверенного списка: службы не будут отключены.</value></data>
+  <data name="PlanDnsHost" xml:space="preserve"><value>Включить зашифрованный DNS {0} (персональный DNS-сервер)</value></data>
+  <data name="PlanDnsMode" xml:space="preserve"><value>Включить зашифрованный DNS (персональный DNS-сервер)</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Открыть профиль помощи…</value></data>
+  <data name="ProfileHelp" xml:space="preserve"><value>Близкий человек может подготовить этот выбор в Clairbox и прислать вам файл. Вы проверяете каждый пункт, прежде чем что-либо будет сделано. Никогда не открывайте профили от незнакомых людей.</value></data>
+  <data name="ProfileLoaded" xml:space="preserve"><value>Профиль открыт. Проверьте выбор ниже и на следующих страницах: ничего не будет сделано, пока вы не нажмёте «Начать» на последней странице.</value></data>
+  <data name="ProfileInvalid" xml:space="preserve"><value>Этот файл не является профилем помощи Clairbox или повреждён.</value></data>
+  <data name="ProfileUnknown" xml:space="preserve"><value>В этом профиле есть то, чего нет в этой версии Clairbox. Попросите прислать новый.</value></data>
+  <data name="ProfileNewer" xml:space="preserve"><value>Этот профиль создан в более новой версии Clairbox. Обновите Clairbox и откройте его снова.</value></data>
+  <data name="ProfileSave" xml:space="preserve"><value>Сохранить выбор как профиль помощи…</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>Сохранено. Человек, которому вы помогаете, откроет этот файл в Clairbox и проверит его перед запуском.</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>Не удалось сохранить профиль в это место. Выберите другую папку.</value></data>
+  <data name="ProfileFilter" xml:space="preserve"><value>Профиль помощи Clairbox (*.clairbox)|*.clairbox</value></data>
+  <data name="ProfileFileName" xml:space="preserve"><value>мой-выбор</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>Подготовка приставки (один раз)</value></data>
+  <data name="GuidePick" xml:space="preserve"><value>Выберите устройство, чтобы увидеть точный путь в меню ТВ:</value></data>
+  <data name="GuideKindFireTv" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="GuideKindGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="GuideKindAndroidTv12" xml:space="preserve"><value>Android TV 12 и новее</value></data>
+  <data name="GuideKindAndroidTv9" xml:space="preserve"><value>Android TV 9–11</value></data>
+  <data name="GuideFireTv" xml:space="preserve"><value>Fire TV Stick, Fire TV Cube, телевизоры со встроенным Fire TV (Fire OS 7 и 8).
+
+1. Удерживайте кнопку «Домой», затем выберите Settings (Настройки).
+2. Откройте My Fire TV (Мой Fire TV), затем About (О системе).
+3. Выберите первую строку (Fire TV в Fire OS 8, название устройства в Fire OS 7) и нажмите OK 7 раз, пока ТВ не сообщит, что вы стали разработчиком.
+4. Нажмите «Назад»: в разделе My Fire TV (Мой Fire TV) появится пункт Developer options (Параметры разработчика). Откройте его.
+5. Выберите ADB debugging (Отладка ADB), чтобы появилось значение ON (Вкл.), и подтвердите.
+
+Если при открытии My Fire TV (Мой Fire TV) потребуется PIN-код Prime Video, введите PIN-код родительского контроля.</value></data>
+  <data name="GuideGoogleTv" xml:space="preserve"><value>Chromecast with Google TV, Google TV Streamer, телевизоры с Google TV.
+
+1. На главном экране выберите значок шестерёнки в правом верхнем углу, затем «Система».
+2. Откройте «Об устройстве», выберите «Сборка ОС Android TV» и нажмите OK 7 раз, пока ТВ не сообщит: «Вы стали разработчиком!».
+3. Нажмите «Назад»: в разделе «Система» откройте «Для разработчиков».
+4. Включите параметр «Отладка USB» (это также разрешает подключение по сети).
+   Подойдёт и «Отладка по Wi-Fi»: тогда Clairbox запросит 6-значный код сопряжения с экрана ТВ.</value></data>
+  <data name="GuideAndroidTv12" xml:space="preserve"><value>Приставки и телевизоры Android TV на Android 12 и новее (без главного экрана Google TV).
+
+1. Откройте «Настройки», затем «Настройки устройства».
+2. Откройте «Об устройстве», выберите «Сборка ОС Android TV» и нажмите OK 7 раз, пока ТВ не сообщит: «Вы стали разработчиком!».
+3. Нажмите «Назад»: в разделе «Настройки устройства» откройте «Для разработчиков».
+4. Включите параметр «Отладка USB». Если на вашей приставке есть «Отладка по Wi-Fi», можно использовать и её (6-значный код сопряжения).</value></data>
+  <data name="GuideAndroidTv9" xml:space="preserve"><value>Xiaomi Mi Box 3, Mi Box S (1-го поколения) и большинство приставок Android TV на Android 9, 10 или 11.
+
+1. Откройте «Настройки», затем «Настройки устройства».
+2. Откройте «Об устройстве», выберите «Сборка» и нажмите OK 7 раз, пока ТВ не сообщит: «Вы стали разработчиком!».
+3. Нажмите «Назад»: в разделе «Настройки устройства» откройте «Для разработчиков» (ближе к концу списка).
+4. Включите параметр «Отладка USB». На некоторых приставках этот пункт называется «Отладка по сети» или «Отладка ADB».</value></data>
+  <data name="StepDone" xml:space="preserve"><value>выполнен</value></data>
+  <data name="StepCurrent" xml:space="preserve"><value>текущий шаг</value></data>
+  <data name="StepUpcoming" xml:space="preserve"><value>предстоит</value></data>
+  <data name="HintTools" xml:space="preserve"><value>Сначала подготовьте инструменты кнопкой «Подготовить».</value></data>
+  <data name="HintFind" xml:space="preserve"><value>Выберите приставку в списке или введите её адрес.</value></data>
+  <data name="HintAllow" xml:space="preserve"><value>Нажмите «Подключить» и подтвердите на ТВ, чтобы продолжить.</value></data>
+  <data name="HintPack" xml:space="preserve"><value>Выберите набор (или «Свой выбор»), чтобы продолжить.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>Выберите плеер или «Без плеера», чтобы продолжить.</value></data>
+  <data name="ToolsTitle" xml:space="preserve"><value>Инструмент подключения</value></data>
+  <data name="FindTitle" xml:space="preserve"><value>Поиск приставки</value></data>
+  <data name="AllowTitle" xml:space="preserve"><value>Подключение к приставке</value></data>
+  <data name="AllowTarget" xml:space="preserve"><value>Выбрана приставка: {0}</value></data>
+  <data name="DevicePending" xml:space="preserve"><value>Сведения о приставке появятся здесь после подключения.</value></data>
+  <data name="PackTitle" xml:space="preserve"><value>Набор</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>Вам помогают?</value></data>
+  <data name="FinishHelp" xml:space="preserve"><value>Когда закончите, закройте доступ: тогда никто не сможет управлять вашей приставкой по сети.</value></data>
+  <data name="HelperTitle" xml:space="preserve"><value>Помогаете кому-то?</value></data>
+  <data name="HelperHelp" xml:space="preserve"><value>Сохраните этот выбор в файл. Человек, которому вы помогаете, откроет его в Clairbox и проверит перед запуском.</value></data>
+  <data name="StepAccessibleName" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="PlayerColumn" xml:space="preserve"><value>Плеер</value></data>
+  <data name="PlayerRowDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="PlayerFeaturesStated" xml:space="preserve"><value>Указано на его странице: {0}</value></data>
+  <data name="FeatureShortFree" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="FeatureShortPaidOptions" xml:space="preserve"><value>Платные опции</value></data>
+  <data name="FeatureShortTvGuide" xml:space="preserve"><value>Телепрограмма</value></data>
+  <data name="FeatureShortAmazonAppstore" xml:space="preserve"><value>Amazon Appstore</value></data>
+  <data name="FeatureShortFrench" xml:space="preserve"><value>Французский</value></data>
+  <data name="FeatureShortLgSamsung" xml:space="preserve"><value>LG / Samsung</value></data>
+  <data name="FeatureShortResume" xml:space="preserve"><value>Продолжение</value></data>
+  <data name="FeatureShortOnlineSubtitles" xml:space="preserve"><value>Субтитры</value></data>
+  <data name="FeatureShortNextEpisode" xml:space="preserve"><value>След. серия</value></data>
+  <data name="SwitchClosing" xml:space="preserve"><value>Закрытие доступа к предыдущей приставке…</value></data>
+  <data name="SwitchClosed" xml:space="preserve"><value>Доступ к предыдущей приставке закрыт. Теперь подключитесь к новой.</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>Выберите язык</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>Позже язык можно сменить внизу левой панели.</value></data>
+  <data name="LanguageContinue" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>Язык: {0}</value></data>
+  <data name="LanguageTip" xml:space="preserve"><value>Сменить язык. Clairbox перезапустится, чтобы его применить.</value></data>
+  <data name="LanguageBusyTip" xml:space="preserve"><value>Чтобы сменить язык, сначала завершите или отмените текущие действия и закройте доступ к приставке («Завершить и закрыть доступ»).</value></data>
+  <data name="LanguageRestartFailed" xml:space="preserve"><value>Не удалось сменить язык. Закройте Clairbox и откройте его снова.</value></data>
+  <data name="MenuPathSeparator" xml:space="preserve"><value> › </value></data>
+  <data name="HomePreview" xml:space="preserve"><value>Предпросмотр</value></data>
+  <data name="HomeScreenshots" xml:space="preserve"><value>Смотреть скриншоты</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>{0}: предпросмотр</value></data>
+  <data name="PreviewPrevious" xml:space="preserve"><value>Назад</value></data>
+  <data name="PreviewNext" xml:space="preserve"><value>Вперёд</value></data>
+  <data name="PreviewClose" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="PreviewCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>Стрелки влево и вправо переключают изображение. Esc закрывает окно.</value></data>
+  <data name="PreviewImageName" xml:space="preserve"><value>{0}, скриншот {1} из {2}</value></data>
+  <data name="OpenLinkFailed" xml:space="preserve"><value>Не удалось открыть страницу в браузере.</value></data>
+  <data name="PlanOpenApp" xml:space="preserve"><value>Clairbox открывает {0} на ТВ: следуйте подсказкам приложения, чтобы оно стало вашим главным экраном (кнопка «Домой»). Прежний главный экран остаётся как запасной.</value></data>
+  <data name="ResultOpened" xml:space="preserve"><value>✓ Clairbox открывает {0} на ТВ: следуйте подсказкам приложения, чтобы оно стало вашим главным экраном (кнопка «Домой»). Прежний главный экран остаётся как запасной.</value></data>
+  <data name="ResultOpenFailed" xml:space="preserve"><value>– Не удалось открыть {0}. Откройте приложение из списка приложений на ТВ, чтобы завершить настройку.</value></data>
+</root>

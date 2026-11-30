@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Clairbox.Desktop"
+        x:Class="Clairbox.Desktop.LanguageWindow"
+        Icon="/Assets/clairbox-logo.png"
+        SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+        FontSize="{DynamicResource FontSizeBody}">
+  <!-- Sober language picker: logo, a title, the 8 languages each written in its own language, and Continue.
+       Up/Down choose, Enter continues. -->
+  <Border Classes="card" Margin="{DynamicResource PageMargin}">
+    <StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <Image x:Name="LogoImage" Width="{DynamicResource LogoSize}" Height="{DynamicResource LogoSize}"
+               Margin="{DynamicResource InlineGap}" VerticalAlignment="Center" IsVisible="False"
+               RenderOptions.BitmapInterpolationMode="HighQuality" />
+        <TextBlock x:Name="BrandText" FontSize="{DynamicResource FontSizeBrand}" FontWeight="Bold" VerticalAlignment="Center" />
+      </StackPanel>
+      <local:AutoHideTextBlock x:Name="TitleText" Classes="pageTitle" Margin="{DynamicResource StackGapLarge}" />
+      <local:AutoHideTextBlock x:Name="HelpText" Classes="muted" Margin="{DynamicResource SectionGapAround}" />
+      <ListBox x:Name="LanguageList" Margin="{DynamicResource StackGap}" SelectionChanged="OnSelectionChanged"
+               DoubleTapped="OnDoubleClick" />
+      <Button x:Name="ContinueButton" Theme="{StaticResource PrimaryLarge}" IsDefault="True" Margin="{DynamicResource StackGapLarge}"
+              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnContinueClick" />
+    </StackPanel>
+  </Border>
+</Window>

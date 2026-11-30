@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Clairbox.Desktop.MessageDialog"
+        Icon="/Assets/clairbox-logo.png"
+        SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+        FontSize="{DynamicResource FontSizeBody}">
+  <!-- Replaces the system message box: one text and one OK button. Enter and Esc close it. -->
+  <Border Classes="card" Margin="{DynamicResource PageMargin}">
+    <StackPanel>
+      <TextBlock x:Name="MessageText" />
+      <Button x:Name="OkButton" Theme="{StaticResource PrimaryLarge}" IsDefault="True" IsCancel="True"
+              Margin="{DynamicResource StackGapLarge}" HorizontalAlignment="Right" Click="OnOkClick" />
+    </StackPanel>
+  </Border>
+</Window>

@@ -1,0 +1,42 @@
+name: Box report
+description: Tell us how Clairbox did on your box (works or not)
+labels: [box-report]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model code
+      description: Shown on the first screen of Clairbox, for example AFTKRT or MIBOX3.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Android or Fire OS version
+    validations:
+      required: true
+  - type: checkboxes
+    id: choices
+    attributes:
+      label: What you ran
+      options:
+        - label: Fewer ads
+        - label: Essential
+        - label: Another home screen
+        - label: Encrypted DNS
+        - label: A player
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Everything worked
+        - Worked, with problems (describe below)
+        - Did not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything that stopped working after the run, and whether "Undo everything" fixed it. Attach the device check report if you ran one.

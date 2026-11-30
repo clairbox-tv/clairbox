@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Clairbox</title>
+  <rect x="8" y="8" width="240" height="240" rx="60" fill="#4FB3FF"/>
+  <rect x="40" y="60" width="176" height="120" rx="22" fill="#111317"/>
+  <rect x="100" y="196" width="56" height="14" rx="7" fill="#111317"/>
+  <path d="M124 78Q131 113 166 120Q131 127 124 162Q117 127 82 120Q117 113 124 78Z" fill="#FFFFFF"/>
+  <path d="M176 72Q179 83 190 86Q179 89 176 100Q173 89 162 86Q173 83 176 72Z" fill="#3DD68C"/>
+</svg>

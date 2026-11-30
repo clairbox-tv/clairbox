@@ -1,0 +1,551 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Clairbox.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- Fonts: Inter first, then the system faces, then one face per script so that Chinese, Cyrillic and Arabic never
+         show empty squares on macOS or Linux. -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}" />
+    </Style>
+    <Style Selector="ToolTip">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="MaxWidth" Value="{DynamicResource ToolTipMaxWidth}" />
+      <Setter Property="Padding" Value="{DynamicResource ChoicePadding}" />
+    </Style>
+
+    <!-- Text. Text colour and size are inherited from the window. -->
+    <Style Selector="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.pageTitle">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizePageTitle}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <!-- Small line above a title, such as "Step 1 of 5". -->
+    <Style Selector="TextBlock.overline">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.stepTitle">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="{DynamicResource SectionGap}" />
+    </Style>
+    <Style Selector="TextBlock.choiceTitle">
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
+    </Style>
+    <!-- Column title of the player comparison: short, centred, may wrap on two lines. -->
+    <Style Selector="TextBlock.tableHeader">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <!-- Choice description: two lines at most, the full text is in the tooltip. -->
+    <Style Selector="TextBlock.clamped">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="TextTrimming" Value="WordEllipsis" />
+      <Setter Property="LineHeight" Value="{DynamicResource DescriptionLineHeight}" />
+      <Setter Property="MaxLines" Value="2" />
+      <Setter Property="MaxHeight" Value="{DynamicResource DescriptionMaxHeight}" />
+    </Style>
+
+    <!-- Choice description on a single line (narrow cards): the full text is in the tooltip. -->
+    <Style Selector="TextBlock.clampedOne">
+      <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="TextTrimming" Value="WordEllipsis" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="LineHeight" Value="{DynamicResource DescriptionLineHeight}" />
+      <Setter Property="MaxLines" Value="1" />
+      <Setter Property="MaxHeight" Value="{DynamicResource DescriptionLineHeight}" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineBorder}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource CardRadius}" />
+      <Setter Property="Padding" Value="{DynamicResource CardPadding}" />
+      <Setter Property="Margin" Value="{DynamicResource CardMargin}" />
+    </Style>
+    <!-- Red frame for the test-version or refused-catalog notice. -->
+    <Style Selector="Border.banner">
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineBorder}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ChoiceRadius}" />
+      <Setter Property="Padding" Value="{DynamicResource ChoicePadding}" />
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="BorderBrush" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineBorder}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource BadgeRadius}" />
+      <Setter Property="Padding" Value="{DynamicResource BadgePadding}" />
+      <Setter Property="Margin" Value="{DynamicResource BadgeMargin}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="Padding" Value="{DynamicResource FieldPadding}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="Margin" Value="{DynamicResource FieldMargin}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlRadius}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="TextBox:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource DisabledOpacity}" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="Margin" Value="{DynamicResource CheckBoxMargin}" />
+    </Style>
+    <Style Selector="ProgressBar">
+      <Setter Property="Height" Value="{DynamicResource ProgressHeight}" />
+      <Setter Property="MinHeight" Value="{DynamicResource ProgressHeight}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource ZeroMargin}" />
+    </Style>
+    <!-- Boxes found on the network: dark rows, accent frame on the chosen one, white ring for keyboard focus. -->
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="{DynamicResource TransparentBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource ZeroMargin}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Padding" Value="{DynamicResource ZeroMargin}" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+  </Application.Styles>
+
+  <Application.Resources>
+    <!-- Design tokens. Every colour, size and spacing of the app comes from here.
+         Contrast on the dark background (WCAG AA): text 16:1, muted text 7:1 on cards, accent 8:1 behind dark text. -->
+    <Color x:Key="BackgroundColor">#FF111317</Color>
+    <Color x:Key="SurfaceColor">#FF1B1E24</Color>
+    <Color x:Key="SurfaceRaisedColor">#FF262A32</Color>
+    <Color x:Key="SelectedSurfaceColor">#FF15314A</Color>
+    <Color x:Key="BorderColor">#FF323844</Color>
+    <Color x:Key="HoverBorderColor">#FF5A6270</Color>
+    <Color x:Key="TextColor">#FFF2F4F7</Color>
+    <Color x:Key="MutedTextColor">#FFA3AAB5</Color>
+    <Color x:Key="AccentColor">#FF4FB3FF</Color>
+    <Color x:Key="FocusColor">#FFFFFFFF</Color>
+    <Color x:Key="SuccessColor">#FF3DD68C</Color>
+    <Color x:Key="DangerColor">#FFFF6B6B</Color>
+    <Color x:Key="WarningColor">#FFFFC15E</Color>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="{StaticResource SurfaceRaisedColor}" />
+    <SolidColorBrush x:Key="SelectedSurfaceBrush" Color="{StaticResource SelectedSurfaceColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="HoverBorderBrush" Color="{StaticResource HoverBorderColor}" />
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedTextColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="FocusBrush" Color="{StaticResource FocusColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" />
+
+    <!-- Fluent text boxes take their colours from these keys. -->
+    <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceRaisedBrush" />
+    <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="SurfaceRaisedBrush" />
+    <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceRaisedBrush" />
+    <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="SurfaceRaisedBrush" />
+    <StaticResource x:Key="TextControlBorderBrush" ResourceKey="HoverBorderBrush" />
+    <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="MutedTextBrush" />
+    <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="HoverBorderBrush" />
+    <StaticResource x:Key="TextControlForeground" ResourceKey="TextBrush" />
+    <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="TextBrush" />
+    <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="TextBrush" />
+    <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="TextBrush" />
+    <Thickness x:Key="TextControlBorderThemeThickness">2</Thickness>
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">2</Thickness>
+
+    <!-- Fonts. -->
+    <!-- "fonts:Inter#Inter" is the copy embedded by WithInterFont(); a bare "Inter" would only find an installed one. -->
+    <FontFamily x:Key="UiFontFamily">fonts:Inter#Inter, Segoe UI, Noto Sans, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Noto Sans Arabic, sans-serif</FontFamily>
+    <StaticResource x:Key="ContentControlThemeFontFamily" ResourceKey="UiFontFamily" />
+
+    <!-- Type scale. -->
+    <x:Double x:Key="FontSizeSmall">12</x:Double>
+    <x:Double x:Key="FontSizeDetail">13</x:Double>
+    <x:Double x:Key="FontSizeBody">14</x:Double>
+    <x:Double x:Key="FontSizeSection">16</x:Double>
+    <x:Double x:Key="FontSizeBrand">20</x:Double>
+    <x:Double x:Key="FontSizePageTitle">22</x:Double>
+
+    <!-- Sizes and spacing (4 px grid). -->
+    <x:Double x:Key="SidebarWidth">236</x:Double>
+    <x:Double x:Key="LogoSize">36</x:Double>
+    <x:Double x:Key="StepDotSize">28</x:Double>
+    <x:Double x:Key="ProgressHeight">6</x:Double>
+    <x:Double x:Key="BoxListMaxHeight">160</x:Double>
+    <x:Double x:Key="LanguageWindowWidth">460</x:Double>
+    <x:Double x:Key="DialogWidth">440</x:Double>
+    <x:Double x:Key="MainWindowWidth">1200</x:Double>
+    <x:Double x:Key="MainWindowHeight">720</x:Double>
+    <x:Double x:Key="MainWindowMinWidth">960</x:Double>
+    <x:Double x:Key="MainWindowMinHeight">600</x:Double>
+    <x:Double x:Key="PackTwoColumnsWidth">760</x:Double>
+    <x:Double x:Key="PackWideWidth">880</x:Double>
+    <x:Double x:Key="PageContentMaxWidth">1400</x:Double>
+    <x:Double x:Key="PairingCodeWidth">140</x:Double>
+    <x:Double x:Key="PrimaryMinWidth">140</x:Double>
+    <x:Double x:Key="SecondaryMinWidth">110</x:Double>
+    <x:Double x:Key="MarkSize">18</x:Double>
+    <x:Double x:Key="MarkDotSize">8</x:Double>
+    <x:Double x:Key="MarkStroke">2</x:Double>
+    <x:Double x:Key="DisabledOpacity">0.6</x:Double>
+    <x:Double x:Key="HoverOpacity">0.85</x:Double>
+    <x:Double x:Key="CriterionWidth">64</x:Double>
+    <x:Double x:Key="MarkColumnWidth">30</x:Double>
+    <x:Double x:Key="PreviewImageWidth">880</x:Double>
+    <x:Double x:Key="StatusDotSize">10</x:Double>
+    <x:Double x:Key="DescriptionLineHeight">19</x:Double>
+    <x:Double x:Key="DescriptionMaxHeight">38</x:Double>
+    <x:Double x:Key="ToolTipMaxWidth">360</x:Double>
+    <GridLength x:Key="ColumnGap">20</GridLength>
+    <CornerRadius x:Key="ControlRadius">6</CornerRadius>
+    <CornerRadius x:Key="ChoiceRadius">8</CornerRadius>
+    <CornerRadius x:Key="CardRadius">10</CornerRadius>
+    <CornerRadius x:Key="ChipRadius">18</CornerRadius>
+    <CornerRadius x:Key="BadgeRadius">4</CornerRadius>
+    <CornerRadius x:Key="FocusRingRadius">9</CornerRadius>
+    <CornerRadius x:Key="FocusRingCardRadius">13</CornerRadius>
+    <CornerRadius x:Key="FocusRingChipRadius">21</CornerRadius>
+    <CornerRadius x:Key="FocusRingInsideRadius">6</CornerRadius>
+    <Thickness x:Key="HairlineBorder">1</Thickness>
+    <Thickness x:Key="StrongBorder">2</Thickness>
+    <Thickness x:Key="CardPadding">20</Thickness>
+    <Thickness x:Key="CardMargin">0,0,0,12</Thickness>
+    <Thickness x:Key="ChoicePadding">14,10</Thickness>
+    <Thickness x:Key="ChoiceMargin">0,0,0,8</Thickness>
+    <Thickness x:Key="ChipPadding">14,7</Thickness>
+    <Thickness x:Key="StepPadding">10,8</Thickness>
+    <Thickness x:Key="StepMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="ListItemMargin">0,0,0,6</Thickness>
+    <Thickness x:Key="ButtonPadding">16,8</Thickness>
+    <Thickness x:Key="ButtonMargin">0,8,8,0</Thickness>
+    <Thickness x:Key="ButtonLargePadding">28,10</Thickness>
+    <Thickness x:Key="ButtonSecondaryLargePadding">20,10</Thickness>
+    <Thickness x:Key="FieldPadding">8,6</Thickness>
+    <Thickness x:Key="FieldMargin">0,4,0,0</Thickness>
+    <Thickness x:Key="CheckBoxMargin">0,6,0,0</Thickness>
+    <Thickness x:Key="BadgePadding">6,1</Thickness>
+    <Thickness x:Key="BadgeMargin">10,0,0,0</Thickness>
+    <Thickness x:Key="MarkMargin">0,2,12,0</Thickness>
+    <Thickness x:Key="GridCellMargin">0,0,12,12</Thickness>
+    <Thickness x:Key="GridOffset">0,0,-12,0</Thickness>
+    <Thickness x:Key="GridOffsetBoth">0,0,-12,-12</Thickness>
+    <Thickness x:Key="ChipMargin">0,0,8,8</Thickness>
+    <Thickness x:Key="PageMargin">28,20,28,20</Thickness>
+    <Thickness x:Key="SidebarPadding">20,24,20,20</Thickness>
+    <Thickness x:Key="HeaderMargin">32,18,32,12</Thickness>
+    <Thickness x:Key="PagePadding">32,4,32,8</Thickness>
+    <Thickness x:Key="ActionBarPadding">32,12,32,12</Thickness>
+    <Thickness x:Key="StackGap">0,8,0,0</Thickness>
+    <Thickness x:Key="StackGapLarge">0,16,0,0</Thickness>
+    <Thickness x:Key="SectionGap">0,0,0,8</Thickness>
+    <Thickness x:Key="InlineGap">0,0,12,0</Thickness>
+    <Thickness x:Key="IndentMargin">12,0,0,12</Thickness>
+    <Thickness x:Key="SectionGapAround">0,8,0,8</Thickness>
+    <Thickness x:Key="TaglineMargin">0,8,0,24</Thickness>
+    <Thickness x:Key="HintMargin">16,0</Thickness>
+    <Thickness x:Key="FocusRingMargin">-4</Thickness>
+    <Thickness x:Key="FocusRingInset">3</Thickness>
+    <Thickness x:Key="ZeroMargin">0</Thickness>
+    <Thickness x:Key="TableRowPadding">12,6</Thickness>
+    <Thickness x:Key="TableRowMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="TableHeaderPadding">14,0,14,6</Thickness>
+    <Thickness x:Key="DotGap">0,0,8,0</Thickness>
+    <Thickness x:Key="TextGapTop">0,4,0,0</Thickness>
+    <Thickness x:Key="TextGapAround">0,6,0,6</Thickness>
+    <Thickness x:Key="NoteGapTop">0,6,0,0</Thickness>
+    <Thickness x:Key="StepDotBorder">2</Thickness>
+    <Thickness x:Key="DividerTop">0,1,0,0</Thickness>
+    <Thickness x:Key="DividerRight">0,0,1,0</Thickness>
+
+    <!-- Buttons: primary (accent), with a visible ring for keyboard focus (never after a mouse click) and readable
+         colours when disabled. The other buttons are variants of this theme. -->
+    <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+      <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
+      <Setter Property="Margin" Value="{DynamicResource ButtonMargin}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource BackgroundBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderThickness" Value="{DynamicResource HairlineBorder}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlRadius}"
+                    Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}"
+                    BorderBrush="{TemplateBinding BorderBrush}">
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingMargin}"
+                    CornerRadius="{DynamicResource FocusRingRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="Opacity" Value="{DynamicResource HoverOpacity}" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+    </ControlTheme>
+    <!-- Outlined, so it shows on a card of the same colour. -->
+    <ControlTheme x:Key="Secondary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontWeight" Value="Normal" />
+    </ControlTheme>
+    <!-- The main action of the page, in the bottom bar. -->
+    <ControlTheme x:Key="PrimaryLarge" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="{DynamicResource ButtonLargePadding}" />
+      <Setter Property="Margin" Value="{DynamicResource ZeroMargin}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinWidth" Value="{DynamicResource PrimaryMinWidth}" />
+    </ControlTheme>
+    <ControlTheme x:Key="SecondaryLarge" TargetType="Button" BasedOn="{StaticResource Secondary}">
+      <Setter Property="Padding" Value="{DynamicResource ButtonSecondaryLargePadding}" />
+      <Setter Property="Margin" Value="{DynamicResource ZeroMargin}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeSection}" />
+      <Setter Property="MinWidth" Value="{DynamicResource SecondaryMinWidth}" />
+    </ControlTheme>
+    <!-- One step of the left-hand stepper; completed steps can be clicked to go back. -->
+    <ControlTheme x:Key="StepItem" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="{DynamicResource TransparentBrush}" />
+      <Setter Property="Padding" Value="{DynamicResource StepPadding}" />
+      <Setter Property="Margin" Value="{DynamicResource StepMargin}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ChoiceRadius}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                HorizontalContentAlignment="Stretch" VerticalAlignment="Center" />
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingInset}"
+                    CornerRadius="{DynamicResource FocusRingInsideRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover:not(:disabled) /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+      </Style>
+      <Style Selector="^:pointerover:not(:disabled)">
+        <Setter Property="Cursor" Value="Hand" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <!-- Rows of boxes found on the network. -->
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="Margin" Value="{DynamicResource ListItemMargin}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{DynamicResource SurfaceRaisedBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="{DynamicResource StrongBorder}" CornerRadius="{DynamicResource ChoiceRadius}"
+                    Padding="{DynamicResource ChoicePadding}">
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingInset}"
+                    CornerRadius="{DynamicResource FocusRingInsideRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource SelectedSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <!-- A whole card that can be chosen. A round mark and the accent frame show the choice, a white ring shows keyboard focus. -->
+    <ControlTheme x:Key="ChoiceCard" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Margin" Value="{DynamicResource ChoiceMargin}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{DynamicResource SurfaceBrush}" CornerRadius="{DynamicResource CardRadius}"
+                    Padding="{DynamicResource ChoicePadding}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource BorderBrush}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Panel Grid.Column="0" Width="{DynamicResource MarkSize}" Height="{DynamicResource MarkSize}"
+                       Margin="{DynamicResource MarkMargin}" VerticalAlignment="Top">
+                  <Ellipse x:Name="Mark" Stroke="{DynamicResource MutedTextBrush}" StrokeThickness="{DynamicResource MarkStroke}" />
+                  <Ellipse x:Name="MarkDot" Width="{DynamicResource MarkDotSize}" Height="{DynamicResource MarkDotSize}"
+                           Fill="{DynamicResource AccentBrush}" IsVisible="False" />
+                </Panel>
+                <ContentPresenter x:Name="PART_ContentPresenter" Grid.Column="1" Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+              </Grid>
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingMargin}"
+                    CornerRadius="{DynamicResource FocusRingCardRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SelectedSurfaceBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#Mark">
+        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#MarkDot">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="{DynamicResource DisabledOpacity}" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="TableRow" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Margin" Value="{DynamicResource TableRowMargin}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{DynamicResource SurfaceBrush}" CornerRadius="{DynamicResource CardRadius}"
+                    Padding="{DynamicResource TableRowPadding}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource BorderBrush}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Panel Grid.Column="0" Width="{DynamicResource MarkSize}" Height="{DynamicResource MarkSize}"
+                       Margin="{DynamicResource InlineGap}" VerticalAlignment="Center">
+                  <Ellipse x:Name="Mark" Stroke="{DynamicResource MutedTextBrush}" StrokeThickness="{DynamicResource MarkStroke}" />
+                  <Ellipse x:Name="MarkDot" Width="{DynamicResource MarkDotSize}" Height="{DynamicResource MarkDotSize}"
+                           Fill="{DynamicResource AccentBrush}" IsVisible="False" />
+                </Panel>
+                <ContentPresenter x:Name="PART_ContentPresenter" Grid.Column="1" Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+              </Grid>
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingMargin}"
+                    CornerRadius="{DynamicResource FocusRingRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SelectedSurfaceBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#Mark">
+        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Ellipse#MarkDot">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="{DynamicResource DisabledOpacity}" />
+        <Setter Property="Cursor" Value="Arrow" />
+      </Style>
+    </ControlTheme>
+    <!-- A small rounded choice, for the kind of box in the setup guide. -->
+    <ControlTheme x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+      <Setter Property="Margin" Value="{DynamicResource ChipMargin}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border x:Name="Frame" Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="{DynamicResource ChipRadius}"
+                    Padding="{DynamicResource ChipPadding}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource BorderBrush}">
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+            <Border x:Name="FocusRing" IsVisible="False" IsHitTestVisible="False" Margin="{DynamicResource FocusRingMargin}"
+                    CornerRadius="{DynamicResource FocusRingChipRadius}" BorderThickness="{DynamicResource StrongBorder}"
+                    BorderBrush="{DynamicResource FocusBrush}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource HoverBorderBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SelectedSurfaceBrush}" />
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#FocusRing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+  </Application.Resources>
+</Application>

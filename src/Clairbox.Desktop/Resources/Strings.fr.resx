@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Clairbox</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Moins de pubs, une box TV plus claire. Sans ligne de commande.</value></data>
+  <data name="ToolsNotice" xml:space="preserve"><value>Clairbox utilise adb, l'outil officiel de Google, téléchargé depuis Google (dl.google.com) et vérifié avant usage.</value></data>
+  <data name="ToolsPrepare" xml:space="preserve"><value>Préparer</value></data>
+  <data name="ToolsReady" xml:space="preserve"><value>Outils prêts (adb {0}).</value></data>
+  <data name="ToolsDownloading" xml:space="preserve"><value>Téléchargement des outils depuis Google…</value></data>
+  <data name="ToolsError" xml:space="preserve"><value>Impossible de préparer les outils ({0}). Vérifiez votre connexion Internet puis réessayez.</value></data>
+  <data name="FindHelp" xml:space="preserve"><value>Préparez votre box une seule fois (guide à gauche), puis lancez la recherche. Le PC et la box doivent être sur le même réseau.</value></data>
+  <data name="FindScan" xml:space="preserve"><value>Chercher sur le réseau</value></data>
+  <data name="FindScanning" xml:space="preserve"><value>Recherche sur votre réseau…</value></data>
+  <data name="FindNone" xml:space="preserve"><value>Aucune box trouvée. Vérifiez que le débogage est activé, ou tapez l'adresse affichée sur la TV.</value></data>
+  <data name="FindFoundCount" xml:space="preserve"><value>{0} box trouvée(s). Choisissez la vôtre.</value></data>
+  <data name="ManualAddress" xml:space="preserve"><value>Adresse affichée sur la TV (par exemple 192.168.1.20 ou 192.168.1.20:37099)</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>Code d'association à 6 chiffres affiché sur la TV</value></data>
+  <data name="Connect" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connexion… Regardez votre TV : sur « Autoriser le débogage USB ? », cochez « Toujours autoriser sur cet ordinateur », puis OK.</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>Cette adresse n'est pas valide.</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>Le code d'association a 6 chiffres.</value></data>
+  <data name="ConnectFailed" xml:space="preserve"><value>Connexion refusée : {0}</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>La TV n'a pas encore autorisé cet ordinateur. Choisissez « Autoriser » sur la TV, puis reconnectez-vous.</value></data>
+  <data name="SourcePortScan" xml:space="preserve"><value>débogage réseau</value></data>
+  <data name="SourceWireless" xml:space="preserve"><value>débogage sans fil</value></data>
+  <data name="SourcePairing" xml:space="preserve"><value>code d'association demandé</value></data>
+  <data name="DeviceSummary" xml:space="preserve"><value>{0}, {1} {2}. Espace libre : {3}.</value></data>
+  <data name="FamilyGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="FamilyAndroidTv" xml:space="preserve"><value>Android TV</value></data>
+  <data name="FamilyFireOs" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="FamilyOther" xml:space="preserve"><value>Android</value></data>
+  <data name="Unknown" xml:space="preserve"><value>inconnu</value></data>
+  <data name="SuspicionTitle" xml:space="preserve"><value>À vérifier : cette box présente des signes d'un appareil non certifié.</value></data>
+  <data name="SuspicionTestKeys" xml:space="preserve"><value>Elle est construite avec des clés de test publiques.</value></data>
+  <data name="SuspicionAdbSecure" xml:space="preserve"><value>Elle accepte le débogage sans demander d'autorisation.</value></data>
+  <data name="SuspicionNoPlayStore" xml:space="preserve"><value>Elle n'a pas le Google Play Store.</value></data>
+  <data name="SuspicionAdbOpen" xml:space="preserve"><value>Le débogage réseau était déjà ouvert avant Clairbox.</value></data>
+  <data name="TurnOffDebugging" xml:space="preserve"><value>Désactiver aussi le débogage sur la TV (recommandé)</value></data>
+  <data name="Finish" xml:space="preserve"><value>Terminer et fermer l'accès</value></data>
+  <data name="Closing" xml:space="preserve"><value>Fermeture de l'accès à la box…</value></data>
+  <data name="Closed" xml:space="preserve"><value>Accès fermé ✓ Plus personne ne peut piloter votre box par le réseau.</value></data>
+  <data name="StillOpen" xml:space="preserve"><value>L'accès est encore ouvert (port {0}). Sur la TV, ouvrez les options pour les développeurs et désactivez le débogage.</value></data>
+  <data name="ClosingOnExit" xml:space="preserve"><value>Fermeture de l'accès à la box avant de quitter…</value></data>
+  <data name="GigabytesFormat" xml:space="preserve"><value>{0:0.0} Go</value></data>
+  <data name="PreviewBanner" xml:space="preserve"><value>Version de test : ce catalogue n'est pas signé. À utiliser seulement pour essayer.</value></data>
+  <data name="CatalogRefused" xml:space="preserve"><value>Le catalogue a été refusé ({0}). Rien ne sera modifié sur la box.</value></data>
+  <data name="ConfirmInstall" xml:space="preserve"><value>C'est installé</value></data>
+  <data name="NotInstalledYet" xml:space="preserve"><value>Pas encore installé. Terminez l'installation sur la TV, puis réessayez.</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>Tout annuler ({0})</value></data>
+  <data name="Undoing" xml:space="preserve"><value>Remise en état en cours…</value></data>
+  <data name="UndoDone" xml:space="preserve"><value>Tout a été remis comme avant.</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>Certains changements n'ont pas pu être annulés : {0}</value></data>
+  <data name="StepIndicator" xml:space="preserve"><value>Étape {0} sur 5</value></data>
+  <data name="PageFind" xml:space="preserve"><value>Trouver la box</value></data>
+  <data name="PageAllow" xml:space="preserve"><value>Autoriser cet ordinateur</value></data>
+  <data name="PagePack" xml:space="preserve"><value>Choisir ce qu'on installe</value></data>
+  <data name="PagePlayer" xml:space="preserve"><value>Choisir un lecteur vidéo</value></data>
+  <data name="PageRun" xml:space="preserve"><value>Vérifier et lancer</value></data>
+  <data name="Back" xml:space="preserve"><value>Retour</value></data>
+  <data name="Next" xml:space="preserve"><value>Suivant</value></data>
+  <data name="AllowHelp" xml:space="preserve"><value>1. Cliquez sur « Se connecter ».
+2. Regardez la TV : une fenêtre « Autoriser le débogage USB ? » s'ouvre.
+3. Cochez « Toujours autoriser sur cet ordinateur », puis choisissez OK.
+4. Si Clairbox indique que la TV n'a pas encore autorisé, cliquez de nouveau sur « Se connecter ».</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connecté ✓</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>Votre box</value></data>
+  <data name="PackHelp" xml:space="preserve"><value>Choisissez un pack, ou les éléments un par un. Rien n'est modifié sur la box avant la dernière étape.</value></data>
+  <data name="PackCustom" xml:space="preserve"><value>Personnalisé</value></data>
+  <data name="PackCustomDescription" xml:space="preserve"><value>Choisissez chaque élément vous-même, ou aucun.</value></data>
+  <data name="PlayerHelp" xml:space="preserve"><value>Choisissez le lecteur qui vous convient, ou aucun. Clairbox l'installe depuis le store de votre box. Il n'ajoute jamais de chaînes, de listes ni d'extensions.</value></data>
+  <data name="PlayerNone" xml:space="preserve"><value>Aucun lecteur</value></data>
+  <data name="PlayerNoneDescription" xml:space="preserve"><value>Ne pas installer de lecteur.</value></data>
+  <data name="OurAppBadge" xml:space="preserve"><value>notre appli</value></data>
+  <data name="PublisherFormat" xml:space="preserve"><value>par {0}</value></data>
+  <data name="PlayerLegend" xml:space="preserve"><value>✓ = indiqué sur la fiche officielle de l'appli (vérifié le {0}). — = non indiqué, ce qui ne veut pas dire « non ». Survolez un lecteur ou une colonne pour plus de détails. Rien n'est choisi d'avance.</value></data>
+  <data name="FeatureFree" xml:space="preserve"><value>Gratuit</value></data>
+  <data name="FeaturePaidOptions" xml:space="preserve"><value>Options payantes</value></data>
+  <data name="FeatureTvGuide" xml:space="preserve"><value>Guide TV</value></data>
+  <data name="FeatureAmazonAppstore" xml:space="preserve"><value>Sur l'Appstore Amazon (Fire TV)</value></data>
+  <data name="FeatureFrench" xml:space="preserve"><value>En français</value></data>
+  <data name="FeatureLgSamsung" xml:space="preserve"><value>Aussi sur TV LG et Samsung</value></data>
+  <data name="FeatureResume" xml:space="preserve"><value>Reprise sur un autre appareil</value></data>
+  <data name="FeatureOnlineSubtitles" xml:space="preserve"><value>Sous-titres en ligne</value></data>
+  <data name="FeatureNextEpisode" xml:space="preserve"><value>Épisode suivant</value></data>
+  <data name="UnavailableStore" xml:space="preserve"><value>Absent du store de cette box.</value></data>
+  <data name="UnavailableNoStore" xml:space="preserve"><value>Cette box n'a pas le Google Play Store.</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>Ce que Clairbox va faire</value></data>
+  <data name="SummaryEmpty" xml:space="preserve"><value>Rien à faire. Revenez en arrière pour choisir un pack ou un lecteur.</value></data>
+  <data name="PlanInstallStore" xml:space="preserve"><value>Ouvrir {0} dans le store de la box (vous l'installez avec la télécommande)</value></data>
+  <data name="PlanInstallApk" xml:space="preserve"><value>Télécharger {0} chez son éditeur, le vérifier, l'installer</value></data>
+  <data name="PlanDisable" xml:space="preserve"><value>Désactiver {0} (réactivable)</value></data>
+  <data name="PlanSetting" xml:space="preserve"><value>Régler {0} sur {1}</value></data>
+  <data name="WarningLowStorage" xml:space="preserve"><value>Moins de 500 Mo libres sur la box : les installations peuvent échouer. Libérez de la place avant.</value></data>
+  <data name="WarningLeftOut" xml:space="preserve"><value>Certains éléments ne concernent pas cette box et ont été retirés.</value></data>
+  <data name="Run" xml:space="preserve"><value>Lancer</value></data>
+  <data name="Running" xml:space="preserve"><value>Travail en cours sur la box…</value></data>
+  <data name="ResultApplied" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="ResultSkipped" xml:space="preserve"><value>– {0} : déjà en place</value></data>
+  <data name="ResultUnavailable" xml:space="preserve"><value>– {0} : indisponible sur cette box</value></data>
+  <data name="ResultFailed" xml:space="preserve"><value>✗ {0} : {1}</value></data>
+  <data name="ResultPassed" xml:space="preserve"><value>– {0} : passé</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>✓ {0} installé</value></data>
+  <data name="WaitingStore" xml:space="preserve"><value>{0} est ouvert dans le store de votre TV. Installez-le avec la télécommande, puis cliquez sur « C'est installé ».</value></data>
+  <data name="SkipInstall" xml:space="preserve"><value>Passer</value></data>
+  <data name="RunDone" xml:space="preserve"><value>Terminé ✓ Tout ce que vous avez choisi est en place.</value></data>
+  <data name="RunDonePartial" xml:space="preserve"><value>Terminé. Certains éléments ne sont pas disponibles sur cette box.</value></data>
+  <data name="RunStopped" xml:space="preserve"><value>Arrêté au premier problème. Vous pouvez garder ce qui a été fait ou tout annuler.</value></data>
+  <data name="FailFileNotVerified" xml:space="preserve"><value>le fichier téléchargé n'est pas celui attendu, rien n'a été installé. Réessayez plus tard.</value></data>
+  <data name="FailDownload" xml:space="preserve"><value>le téléchargement a échoué. Vérifiez la connexion Internet, puis réessayez.</value></data>
+  <data name="FailRefused" xml:space="preserve"><value>la box a refusé ({0}).</value></data>
+  <data name="FailProtected" xml:space="preserve"><value>cette appli est protégée et n'est jamais désactivée.</value></data>
+  <data name="FailNotAllowed" xml:space="preserve"><value>ce réglage n'est pas autorisé.</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>Terminer et fermer l'accès</value></data>
+  <data name="About" xml:space="preserve"><value>Libre et gratuit (MIT). Fait par le créateur de NovaFast IPTV.</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Écran d'accueil</value></data>
+  <data name="HomeKeep" xml:space="preserve"><value>Garder l'accueil d'origine</value></data>
+  <data name="HomeKeepDescription" xml:space="preserve"><value>Rien ne change sur l'écran d'accueil.</value></data>
+  <data name="DnsTitle" xml:space="preserve"><value>DNS chiffré (facultatif)</value></data>
+  <data name="DnsNone" xml:space="preserve"><value>Ne rien changer</value></data>
+  <data name="DnsNoneDescription" xml:space="preserve"><value>La box garde son DNS actuel.</value></data>
+  <data name="DnsNotOnBox" xml:space="preserve"><value>Pas proposé sur cette box (modèle Fire TV pas encore testé, ou Android antérieur à 9).</value></data>
+  <data name="DnsFireTvNote" xml:space="preserve"><value>Proposé sur cette Fire TV, qui a passé nos tests. Une mise à jour Amazon peut le désactiver : revérifiez après une mise à jour.</value></data>
+  <data name="DnsCustom" xml:space="preserve"><value>DNS personnalisé</value></data>
+  <data name="DnsCustomDescription" xml:space="preserve"><value>Tapez le nom d’hôte DNS-over-TLS de votre fournisseur, par exemple dns.quad9.net.</value></data>
+  <data name="DnsCustomLabel" xml:space="preserve"><value>Nom d’hôte du fournisseur DNS privé</value></data>
+  <data name="DnsCustomTrust" xml:space="preserve"><value>Choisissez un fournisseur de confiance : il voit les noms des sites consultés par la box.</value></data>
+  <data name="DnsHostIp" xml:space="preserve"><value>Tapez le nom d’hôte DoT de votre fournisseur, pas une adresse IP.</value></data>
+  <data name="DnsHostNotJustName" xml:space="preserve"><value>Tapez uniquement le nom d’hôte : ni espace, ni https://, ni chemin, ni port.</value></data>
+  <data name="DnsHostBadCharacters" xml:space="preserve"><value>Un nom d’hôte ne contient que des lettres, des chiffres, des tirets et des points.</value></data>
+  <data name="DnsHostBadShape" xml:space="preserve"><value>Nom d’hôte invalide : il faut au moins un point, et chaque partie doit faire de 1 à 63 caractères, sans tiret au début ni à la fin.</value></data>
+  <data name="HintDnsCustom" xml:space="preserve"><value>Tapez un nom d’hôte valide pour le DNS personnalisé, ou choisissez une autre option DNS, pour continuer.</value></data>
+  <data name="ModelListFound" xml:space="preserve"><value>Liste testée pour votre modèle : {0} ({1} éléments). Les listes viennent de la communauté CleanYourTV (MIT).</value></data>
+  <data name="ModelListMissing" xml:space="preserve"><value>Pas encore de liste testée pour ce modèle : aucun service ne sera désactivé, seules les applis seront ajoutées.</value></data>
+  <data name="PlanDisableMany" xml:space="preserve"><value>Désactiver {0} services de pub, de pistage ou préinstallés (tous réactivables)</value></data>
+  <data name="ResultDisabled" xml:space="preserve"><value>✓ {0} désactivés, {1} gardés (nécessaires à cette box, déjà désactivés ou absents)</value></data>
+  <data name="PlanCheckInternet" xml:space="preserve"><value>Vérifier que la box accède toujours à Internet</value></data>
+  <data name="DnsUndone" xml:space="preserve"><value>La box n'avait plus Internet avec ce DNS : le réglage d'avant a été remis.</value></data>
+  <data name="WarningNoModelList" xml:space="preserve"><value>Pas de liste testée pour ce modèle : aucun service ne sera désactivé.</value></data>
+  <data name="PlanDnsHost" xml:space="preserve"><value>Activer le DNS chiffré {0} (DNS privé)</value></data>
+  <data name="PlanDnsMode" xml:space="preserve"><value>Activer le DNS chiffré (DNS privé)</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Ouvrir un profil d'aide…</value></data>
+  <data name="ProfileHelp" xml:space="preserve"><value>Une personne de confiance peut préparer ces choix dans Clairbox et vous envoyer le fichier. Vous vérifiez chaque choix avant que rien ne soit fait. N'ouvrez jamais un profil envoyé par un inconnu.</value></data>
+  <data name="ProfileLoaded" xml:space="preserve"><value>Profil ouvert. Vérifiez chaque choix ci-dessous et sur les pages suivantes : rien n'est fait avant que vous appuyiez sur Lancer à la dernière page.</value></data>
+  <data name="ProfileInvalid" xml:space="preserve"><value>Ce fichier n'est pas un profil d'aide Clairbox, ou il est abîmé.</value></data>
+  <data name="ProfileUnknown" xml:space="preserve"><value>Ce profil contient un choix que cette version de Clairbox ne propose pas. Demandez-en un nouveau.</value></data>
+  <data name="ProfileNewer" xml:space="preserve"><value>Ce profil vient d'un Clairbox plus récent. Mettez Clairbox à jour, puis rouvrez-le.</value></data>
+  <data name="ProfileSave" xml:space="preserve"><value>Enregistrer ces choix comme profil d'aide…</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>Enregistré. La personne que vous aidez ouvre ce fichier dans Clairbox et le vérifie avant de le lancer.</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>Impossible d'enregistrer le profil ici. Choisissez un autre dossier.</value></data>
+  <data name="ProfileFilter" xml:space="preserve"><value>Profil d'aide Clairbox (*.clairbox)|*.clairbox</value></data>
+  <data name="ProfileFileName" xml:space="preserve"><value>mes-choix</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>Préparer votre box (une seule fois)</value></data>
+  <data name="GuidePick" xml:space="preserve"><value>Choisissez votre appareil pour voir le chemin exact dans les menus de la TV :</value></data>
+  <data name="GuideKindFireTv" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="GuideKindGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="GuideKindAndroidTv12" xml:space="preserve"><value>Android TV 12 ou plus récent</value></data>
+  <data name="GuideKindAndroidTv9" xml:space="preserve"><value>Android TV 9 à 11</value></data>
+  <data name="GuideFireTv" xml:space="preserve"><value>Fire TV Stick, Fire TV Cube, TV Fire TV (Fire OS 7 et 8).
+
+1. Maintenez la touche Accueil, puis choisissez Paramètres.
+2. Ouvrez Ma Fire TV, puis À propos.
+3. Sélectionnez la première ligne (Fire TV sur Fire OS 8, le nom de l'appareil sur Fire OS 7) et appuyez 7 fois sur OK, jusqu'au message indiquant que vous êtes développeur.
+4. Faites Retour : Options pour les développeurs apparaît dans Ma Fire TV. Ouvrez-le.
+5. Sélectionnez Débogage ADB pour qu'il affiche ACTIVÉ, puis confirmez.
+
+Si un code PIN Prime Video est demandé à l'ouverture de Ma Fire TV, tapez votre code de contrôle parental.</value></data>
+  <data name="GuideGoogleTv" xml:space="preserve"><value>Chromecast avec Google TV, Google TV Streamer, TV Google TV.
+
+1. Sur l'accueil, sélectionnez l'icône d'engrenage en haut à droite, puis Système.
+2. Ouvrez À propos, sélectionnez Build Android TV et appuyez 7 fois sur OK, jusqu'au message « Vous êtes désormais développeur ! ».
+3. Faites Retour : dans Système, ouvrez Options pour les développeurs.
+4. Activez Débogage USB (il autorise aussi la connexion par le réseau).
+   Le Débogage sans fil marche aussi : Clairbox demande alors le code d'association à 6 chiffres affiché sur la TV.</value></data>
+  <data name="GuideAndroidTv12" xml:space="preserve"><value>Box et TV Android TV sous Android 12 ou plus récent (sans l'accueil Google TV).
+
+1. Ouvrez Paramètres, puis Préférences relatives à l'appareil.
+2. Ouvrez À propos, sélectionnez Build Android TV et appuyez 7 fois sur OK, jusqu'au message « Vous êtes désormais développeur ! ».
+3. Faites Retour : dans Préférences relatives à l'appareil, ouvrez Options pour les développeurs.
+4. Activez Débogage USB. Si votre box propose le Débogage sans fil, il marche aussi (code d'association à 6 chiffres).</value></data>
+  <data name="GuideAndroidTv9" xml:space="preserve"><value>Xiaomi Mi Box 3, Mi Box S (1re génération) et la plupart des box Android TV sous Android 9, 10 ou 11.
+
+1. Ouvrez Paramètres, puis Préférences relatives à l'appareil.
+2. Ouvrez À propos, sélectionnez Build et appuyez 7 fois sur OK, jusqu'au message « Vous êtes désormais développeur ! ».
+3. Faites Retour : dans Préférences relatives à l'appareil, ouvrez Options pour les développeurs (vers le bas).
+4. Activez Débogage USB. Sur certaines box, il s'appelle Débogage réseau ou Débogage ADB.</value></data>
+  <data name="StepDone" xml:space="preserve"><value>terminée</value></data>
+  <data name="StepCurrent" xml:space="preserve"><value>étape en cours</value></data>
+  <data name="StepUpcoming" xml:space="preserve"><value>à venir</value></data>
+  <data name="HintTools" xml:space="preserve"><value>Préparez d'abord les outils avec le bouton « Préparer ».</value></data>
+  <data name="HintFind" xml:space="preserve"><value>Choisissez votre box dans la liste, ou tapez son adresse.</value></data>
+  <data name="HintAllow" xml:space="preserve"><value>Cliquez sur « Se connecter » et acceptez sur la TV pour continuer.</value></data>
+  <data name="HintPack" xml:space="preserve"><value>Choisissez un pack (ou Personnalisé) pour continuer.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>Choisissez un lecteur, ou « Aucun lecteur », pour continuer.</value></data>
+  <data name="ToolsTitle" xml:space="preserve"><value>Outil de connexion</value></data>
+  <data name="FindTitle" xml:space="preserve"><value>Trouver votre box</value></data>
+  <data name="AllowTitle" xml:space="preserve"><value>Se connecter à la box</value></data>
+  <data name="AllowTarget" xml:space="preserve"><value>Box choisie : {0}</value></data>
+  <data name="DevicePending" xml:space="preserve"><value>Les informations de votre box s'affichent ici une fois connecté.</value></data>
+  <data name="PackTitle" xml:space="preserve"><value>Pack</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>Quelqu'un vous aide ?</value></data>
+  <data name="FinishHelp" xml:space="preserve"><value>Quand vous avez fini, fermez l'accès : plus personne ne pourra piloter votre box par le réseau.</value></data>
+  <data name="HelperTitle" xml:space="preserve"><value>Vous aidez quelqu'un ?</value></data>
+  <data name="HelperHelp" xml:space="preserve"><value>Enregistrez ces choix dans un fichier. La personne que vous aidez l'ouvre dans Clairbox et le vérifie avant de lancer.</value></data>
+  <data name="StepAccessibleName" xml:space="preserve"><value>{0} : {1} ({2})</value></data>
+  <data name="PlayerColumn" xml:space="preserve"><value>Lecteur</value></data>
+  <data name="PlayerRowDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="PlayerFeaturesStated" xml:space="preserve"><value>Indiqué sur sa fiche : {0}</value></data>
+  <data name="FeatureShortFree" xml:space="preserve"><value>Gratuit</value></data>
+  <data name="FeatureShortPaidOptions" xml:space="preserve"><value>Options payantes</value></data>
+  <data name="FeatureShortTvGuide" xml:space="preserve"><value>Guide TV</value></data>
+  <data name="FeatureShortAmazonAppstore" xml:space="preserve"><value>Appstore Amazon</value></data>
+  <data name="FeatureShortFrench" xml:space="preserve"><value>Français</value></data>
+  <data name="FeatureShortLgSamsung" xml:space="preserve"><value>LG / Samsung</value></data>
+  <data name="FeatureShortResume" xml:space="preserve"><value>Reprise</value></data>
+  <data name="FeatureShortOnlineSubtitles" xml:space="preserve"><value>Sous-titres</value></data>
+  <data name="FeatureShortNextEpisode" xml:space="preserve"><value>Épisode suivant</value></data>
+  <data name="SwitchClosing" xml:space="preserve"><value>Fermeture de l'accès à la box précédente…</value></data>
+  <data name="SwitchClosed" xml:space="preserve"><value>L'accès à la box précédente est fermé. Connectez-vous maintenant à la nouvelle box.</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>Choisissez votre langue</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>Vous pourrez la changer plus tard, en bas de la barre de gauche.</value></data>
+  <data name="LanguageContinue" xml:space="preserve"><value>Continuer</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>Langue : {0}</value></data>
+  <data name="LanguageTip" xml:space="preserve"><value>Changer la langue. Clairbox redémarre pour l’appliquer.</value></data>
+  <data name="LanguageBusyTip" xml:space="preserve"><value>Pour changer la langue, terminez ou annulez ce qui est en cours et fermez l’accès à la box (Terminer et fermer l'accès).</value></data>
+  <data name="LanguageRestartFailed" xml:space="preserve"><value>La langue n’a pas pu être changée. Fermez Clairbox et rouvrez-le.</value></data>
+  <data name="MenuPathSeparator" xml:space="preserve"><value> &gt; </value></data>
+  <data name="HomePreview" xml:space="preserve"><value>Aperçu</value></data>
+  <data name="HomeScreenshots" xml:space="preserve"><value>Voir des captures</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>{0} : aperçu</value></data>
+  <data name="PreviewPrevious" xml:space="preserve"><value>Précédente</value></data>
+  <data name="PreviewNext" xml:space="preserve"><value>Suivante</value></data>
+  <data name="PreviewClose" xml:space="preserve"><value>Fermer</value></data>
+  <data name="PreviewCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>Les flèches gauche et droite changent d'image. Échap ferme.</value></data>
+  <data name="PreviewImageName" xml:space="preserve"><value>{0}, capture {1} sur {2}</value></data>
+  <data name="OpenLinkFailed" xml:space="preserve"><value>La page n'a pas pu s'ouvrir dans votre navigateur.</value></data>
+  <data name="PlanOpenApp" xml:space="preserve"><value>Clairbox ouvre {0} sur la TV : suivez ses étapes pour qu'elle devienne votre accueil (touche Accueil). L'accueil d'origine reste en secours.</value></data>
+  <data name="ResultOpened" xml:space="preserve"><value>✓ Clairbox ouvre {0} sur la TV : suivez ses étapes pour qu'elle devienne votre accueil (touche Accueil). L'accueil d'origine reste en secours.</value></data>
+  <data name="ResultOpenFailed" xml:space="preserve"><value>– {0} n'a pas pu être ouverte. Ouvrez-la depuis la liste des applis de la TV pour terminer.</value></data>
+</root>

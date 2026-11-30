@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Clairbox</value></data>
+  <data name="Tagline" xml:space="preserve"><value>إعلانات أقل وجهاز تلفزيون أنظف. بدون سطر أوامر.</value></data>
+  <data name="ToolsNotice" xml:space="preserve"><value>يستخدم Clairbox أداة adb الرسمية من Google، التي تُنزَّل من موقع Google الرسمي (dl.google.com) ويجري التحقق منها قبل الاستخدام.</value></data>
+  <data name="ToolsPrepare" xml:space="preserve"><value>تجهيز</value></data>
+  <data name="ToolsReady" xml:space="preserve"><value>الأدوات جاهزة (adb {0}).‏</value></data>
+  <data name="ToolsDownloading" xml:space="preserve"><value>جارٍ تنزيل الأدوات من Google…</value></data>
+  <data name="ToolsError" xml:space="preserve"><value>تعذّر تجهيز الأدوات ({0}). تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</value></data>
+  <data name="FindHelp" xml:space="preserve"><value>جهّز جهازك مرة واحدة (الدليل على اليمين)، ثم ابدأ البحث. يجب أن يكون الكمبيوتر والجهاز على الشبكة نفسها.</value></data>
+  <data name="FindScan" xml:space="preserve"><value>البحث في الشبكة</value></data>
+  <data name="FindScanning" xml:space="preserve"><value>جارٍ البحث في شبكتك…</value></data>
+  <data name="FindNone" xml:space="preserve"><value>لم يُعثر على أي جهاز. تأكد من تشغيل تصحيح الأخطاء، أو اكتب العنوان الظاهر على التلفزيون.</value></data>
+  <data name="FindFoundCount" xml:space="preserve"><value>عدد الأجهزة التي تم العثور عليها: {0}. اختر جهازك.</value></data>
+  <data name="ManualAddress" xml:space="preserve"><value>العنوان الظاهر على التلفزيون (مثال: 192.168.1.20 أو 192.168.1.20:37099)</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>رمز الاقتران المكوّن من 6 أرقام والظاهر على التلفزيون</value></data>
+  <data name="Connect" xml:space="preserve"><value>اتصال</value></data>
+  <data name="Connecting" xml:space="preserve"><value>جارٍ الاتصال… انظر إلى التلفزيون: في نافذة «هل تريد السماح بتصحيح أخطاء USB؟»، حدّد «السماح دائمًا من هذا الكمبيوتر» ثم اضغط «موافق».</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>هذا العنوان غير صالح.</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>يتكوّن رمز الاقتران من 6 أرقام.</value></data>
+  <data name="ConnectFailed" xml:space="preserve"><value>تم رفض الاتصال: {0}</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>لم يسمح التلفزيون لهذا الكمبيوتر بعد. اختر «السماح» على التلفزيون ثم اتصل مرة أخرى.</value></data>
+  <data name="SourcePortScan" xml:space="preserve"><value>تصحيح الأخطاء عبر الشبكة</value></data>
+  <data name="SourceWireless" xml:space="preserve"><value>تصحيح الأخطاء اللاسلكي</value></data>
+  <data name="SourcePairing" xml:space="preserve"><value>تم طلب رمز الاقتران</value></data>
+  <data name="DeviceSummary" xml:space="preserve"><value>{0}، {1} {2}. المساحة الفارغة: {3}.‏</value></data>
+  <data name="FamilyGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="FamilyAndroidTv" xml:space="preserve"><value>Android TV</value></data>
+  <data name="FamilyFireOs" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="FamilyOther" xml:space="preserve"><value>Android</value></data>
+  <data name="Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="SuspicionTitle" xml:space="preserve"><value>يُستحسن التحقق: تظهر على هذا الجهاز علامات تشير إلى أنه قد لا يكون جهازًا معتمدًا.</value></data>
+  <data name="SuspicionTestKeys" xml:space="preserve"><value>نظامه موقَّع بمفاتيح اختبار عامة.</value></data>
+  <data name="SuspicionAdbSecure" xml:space="preserve"><value>يقبل تصحيح الأخطاء دون طلب إذن.</value></data>
+  <data name="SuspicionNoPlayStore" xml:space="preserve"><value>لا يحتوي على Google Play Store.‏</value></data>
+  <data name="SuspicionAdbOpen" xml:space="preserve"><value>كان تصحيح الأخطاء عبر الشبكة مفعّلًا قبل استخدام Clairbox.‏</value></data>
+  <data name="TurnOffDebugging" xml:space="preserve"><value>إيقاف تصحيح الأخطاء على التلفزيون أيضًا (موصى به)</value></data>
+  <data name="Finish" xml:space="preserve"><value>إنهاء وإغلاق الوصول</value></data>
+  <data name="Closing" xml:space="preserve"><value>جارٍ إغلاق الوصول إلى الجهاز…</value></data>
+  <data name="Closed" xml:space="preserve"><value>تم إغلاق الوصول ✓ لا يمكن لأحد التحكم في جهازك عبر الشبكة بعد الآن.</value></data>
+  <data name="StillOpen" xml:space="preserve"><value>الوصول لا يزال مفتوحًا (المنفذ {0}). على التلفزيون، افتح «خيارات مطور البرامج» وأوقف تصحيح الأخطاء.</value></data>
+  <data name="ClosingOnExit" xml:space="preserve"><value>جارٍ إغلاق الوصول إلى الجهاز قبل الخروج…</value></data>
+  <data name="GigabytesFormat" xml:space="preserve"><value>{0:0.0} غيغابايت</value></data>
+  <data name="PreviewBanner" xml:space="preserve"><value>إصدار تجريبي: هذا الكتالوج غير موقّع. استخدمه للاختبار فقط.</value></data>
+  <data name="CatalogRefused" xml:space="preserve"><value>تم رفض الكتالوج ({0}). لن يتم تغيير أي شيء على الجهاز.</value></data>
+  <data name="ConfirmInstall" xml:space="preserve"><value>انتهيت من التثبيت</value></data>
+  <data name="NotInstalledYet" xml:space="preserve"><value>لم يتم التثبيت بعد. أنهِ التثبيت على التلفزيون ثم حاول مرة أخرى.</value></data>
+  <data name="UndoAll" xml:space="preserve"><value>التراجع عن كل شيء ({0})</value></data>
+  <data name="Undoing" xml:space="preserve"><value>جارٍ إعادة كل شيء كما كان…</value></data>
+  <data name="UndoDone" xml:space="preserve"><value>أُعيد كل شيء كما كان.</value></data>
+  <data name="UndoFailed" xml:space="preserve"><value>تعذّر التراجع عن بعض التغييرات: {0}</value></data>
+  <data name="StepIndicator" xml:space="preserve"><value>الخطوة {0} من 5</value></data>
+  <data name="PageFind" xml:space="preserve"><value>العثور على جهازك</value></data>
+  <data name="PageAllow" xml:space="preserve"><value>السماح لهذا الكمبيوتر</value></data>
+  <data name="PagePack" xml:space="preserve"><value>اختيار ما سيتم إعداده</value></data>
+  <data name="PagePlayer" xml:space="preserve"><value>اختيار مشغّل فيديو</value></data>
+  <data name="PageRun" xml:space="preserve"><value>المراجعة والتنفيذ</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="AllowHelp" xml:space="preserve"><value>1. انقر على «اتصال».
+2. انظر إلى التلفزيون: ستفتح نافذة «هل تريد السماح بتصحيح أخطاء USB؟».
+3. حدّد «السماح دائمًا من هذا الكمبيوتر» ثم اختر «موافق».
+4. إذا ذكر Clairbox أن التلفزيون لم يسمح بعد، فانقر على «اتصال» مرة أخرى.</value></data>
+  <data name="Connected" xml:space="preserve"><value>تم الاتصال ✓</value></data>
+  <data name="DeviceTitle" xml:space="preserve"><value>جهازك</value></data>
+  <data name="PackHelp" xml:space="preserve"><value>اختر حزمة، أو حدّد العناصر واحدًا تلو الآخر. لا يتم تغيير أي شيء على الجهاز قبل الخطوة الأخيرة.</value></data>
+  <data name="PackCustom" xml:space="preserve"><value>مخصّص</value></data>
+  <data name="PackCustomDescription" xml:space="preserve"><value>اختر كل عنصر بنفسك، أو لا تختر أي عنصر.</value></data>
+  <data name="PlayerHelp" xml:space="preserve"><value>اختر المشغّل الذي تريده، أو لا تختر أي مشغّل. يثبّته Clairbox من متجر جهازك. ولا يضيف أبدًا قنوات أو قوائم تشغيل أو إضافات.</value></data>
+  <data name="PlayerNone" xml:space="preserve"><value>بدون مشغّل</value></data>
+  <data name="PlayerNoneDescription" xml:space="preserve"><value>عدم تثبيت أي مشغّل.</value></data>
+  <data name="OurAppBadge" xml:space="preserve"><value>تطبيقنا</value></data>
+  <data name="PublisherFormat" xml:space="preserve"><value>الناشر: {0}</value></data>
+  <data name="PlayerLegend" xml:space="preserve"><value>✓ = مذكور في الصفحة الرسمية للتطبيق (تم التحقق منه في {0}). — = غير مذكور، وهذا لا يعني «لا». مرّر المؤشر فوق مشغّل أو عمود لعرض التفاصيل. لا يتم تحديد أي خيار مسبقًا.</value></data>
+  <data name="FeatureFree" xml:space="preserve"><value>مجاني</value></data>
+  <data name="FeaturePaidOptions" xml:space="preserve"><value>خيارات مدفوعة</value></data>
+  <data name="FeatureTvGuide" xml:space="preserve"><value>دليل البرامج</value></data>
+  <data name="FeatureAmazonAppstore" xml:space="preserve"><value>متوفر في Amazon Appstore لأجهزة Fire TV</value></data>
+  <data name="FeatureFrench" xml:space="preserve"><value>متوفر بالفرنسية</value></data>
+  <data name="FeatureLgSamsung" xml:space="preserve"><value>متوفر أيضًا على تلفزيونات LG وSamsung</value></data>
+  <data name="FeatureResume" xml:space="preserve"><value>المتابعة على جهاز آخر</value></data>
+  <data name="FeatureOnlineSubtitles" xml:space="preserve"><value>ترجمات عبر الإنترنت</value></data>
+  <data name="FeatureNextEpisode" xml:space="preserve"><value>الحلقة التالية</value></data>
+  <data name="UnavailableStore" xml:space="preserve"><value>غير متوفر في متجر هذا الجهاز.</value></data>
+  <data name="UnavailableNoStore" xml:space="preserve"><value>لا يحتوي هذا الجهاز على Google Play Store.‏</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>ما سيفعله Clairbox</value></data>
+  <data name="SummaryEmpty" xml:space="preserve"><value>لا شيء لتنفيذه. ارجع لاختيار حزمة أو مشغّل.</value></data>
+  <data name="PlanInstallStore" xml:space="preserve"><value>فتح {0} في متجر الجهاز (تثبّته بواسطة جهاز التحكم عن بُعد)</value></data>
+  <data name="PlanInstallApk" xml:space="preserve"><value>تنزيل {0} من ناشره والتحقق منه ثم تثبيته</value></data>
+  <data name="PlanDisable" xml:space="preserve"><value>تعطيل {0} (يمكن إعادة تفعيله)</value></data>
+  <data name="PlanSetting" xml:space="preserve"><value>تعيين {0} إلى {1}</value></data>
+  <data name="WarningLowStorage" xml:space="preserve"><value>أقل من 500 ميغابايت فارغة على الجهاز: قد يفشل التثبيت. حرّر بعض المساحة أولًا.</value></data>
+  <data name="WarningLeftOut" xml:space="preserve"><value>بعض العناصر لا تنطبق على هذا الجهاز وقد استُبعدت.</value></data>
+  <data name="Run" xml:space="preserve"><value>ابدأ</value></data>
+  <data name="Running" xml:space="preserve"><value>جارٍ العمل على الجهاز…</value></data>
+  <data name="ResultApplied" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="ResultSkipped" xml:space="preserve"><value>– {0}: جاهز بالفعل</value></data>
+  <data name="ResultUnavailable" xml:space="preserve"><value>– {0}: غير متوفر على هذا الجهاز</value></data>
+  <data name="ResultFailed" xml:space="preserve"><value>✗ {0}: {1}</value></data>
+  <data name="ResultPassed" xml:space="preserve"><value>– {0}: تم التخطي</value></data>
+  <data name="ResultInstalled" xml:space="preserve"><value>✓ تم تثبيت {0}</value></data>
+  <data name="WaitingStore" xml:space="preserve"><value>{0} مفتوح في المتجر على تلفزيونك. ثبّته بواسطة جهاز التحكم عن بُعد، ثم انقر على «انتهيت من التثبيت».</value></data>
+  <data name="SkipInstall" xml:space="preserve"><value>تخطّي</value></data>
+  <data name="RunDone" xml:space="preserve"><value>انتهى ✓ كل ما اخترته أصبح جاهزًا.</value></data>
+  <data name="RunDonePartial" xml:space="preserve"><value>انتهى. بعض العناصر غير متوفرة على هذا الجهاز.</value></data>
+  <data name="RunStopped" xml:space="preserve"><value>توقّف التنفيذ عند أول مشكلة. يمكنك الاحتفاظ بما تم أو التراجع عن كل شيء.</value></data>
+  <data name="FailFileNotVerified" xml:space="preserve"><value>الملف الذي تم تنزيله ليس الملف المتوقع، ولم يتم تثبيت أي شيء. حاول مرة أخرى لاحقًا.</value></data>
+  <data name="FailDownload" xml:space="preserve"><value>فشل التنزيل. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</value></data>
+  <data name="FailRefused" xml:space="preserve"><value>رفض الجهاز الطلب ({0}).‏</value></data>
+  <data name="FailProtected" xml:space="preserve"><value>هذا التطبيق محمي ولا يتم تعطيله أبدًا.</value></data>
+  <data name="FailNotAllowed" xml:space="preserve"><value>هذا الإعداد غير مسموح به.</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>إنهاء وإغلاق الوصول</value></data>
+  <data name="About" xml:space="preserve"><value>مجاني ومفتوح المصدر (MIT). من إنشاء مطوّر NovaFast IPTV.‏</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>الشاشة الرئيسية</value></data>
+  <data name="HomeKeep" xml:space="preserve"><value>الإبقاء على الشاشة الرئيسية الأصلية</value></data>
+  <data name="HomeKeepDescription" xml:space="preserve"><value>لا يتغير أي شيء في الشاشة الرئيسية.</value></data>
+  <data name="DnsTitle" xml:space="preserve"><value>DNS مشفّر (اختياري)</value></data>
+  <data name="DnsNone" xml:space="preserve"><value>بدون تغيير</value></data>
+  <data name="DnsNoneDescription" xml:space="preserve"><value>يحتفظ الجهاز بإعداد DNS الحالي.</value></data>
+  <data name="DnsNotOnBox" xml:space="preserve"><value>غير متاح على هذا الجهاز (طراز Fire TV لم يُختبر بعد، أو إصدار Android أقدم من 9).‏</value></data>
+  <data name="DnsFireTvNote" xml:space="preserve"><value>متاح على جهاز Fire TV هذا لأنه اجتاز اختباراتنا. قد يؤدي تحديث من Amazon إلى إيقافه: تحقق منه مرة أخرى بعد كل تحديث.</value></data>
+  <data name="DnsCustom" xml:space="preserve"><value>DNS مخصّص</value></data>
+  <data name="DnsCustomDescription" xml:space="preserve"><value>اكتب اسم مضيف DNS عبر TLS لدى مزوّدك، مثل dns.quad9.net.‏</value></data>
+  <data name="DnsCustomLabel" xml:space="preserve"><value>اسم مضيف مزوّد DNS الخاص</value></data>
+  <data name="DnsCustomTrust" xml:space="preserve"><value>اختر مزوّدًا موثوقًا: فهو يرى أسماء المواقع التي يزورها الجهاز.</value></data>
+  <data name="DnsHostIp" xml:space="preserve"><value>اكتب اسم مضيف DNS عبر TLS لدى مزوّدك، وليس عنوان IP.‏</value></data>
+  <data name="DnsHostNotJustName" xml:space="preserve"><value>اكتب اسم المضيف فقط: بلا مسافات أو https:// أو مسار أو منفذ.</value></data>
+  <data name="DnsHostBadCharacters" xml:space="preserve"><value>يحتوي اسم المضيف على أحرف وأرقام وواصلات ونقاط فقط.</value></data>
+  <data name="DnsHostBadShape" xml:space="preserve"><value>اسم مضيف غير صالح: يلزم وجود نقطة واحدة على الأقل، ويجب أن يتكوّن كل جزء من 1 إلى 63 حرفًا دون واصلة في بدايته أو نهايته.</value></data>
+  <data name="HintDnsCustom" xml:space="preserve"><value>اكتب اسم مضيف صالحًا لـ DNS المخصّص، أو اختر خيار DNS آخر، للمتابعة.</value></data>
+  <data name="ModelListFound" xml:space="preserve"><value>قائمة مختبَرة لطرازك: {0}، وعدد عناصرها {1}. القوائم مأخوذة من مجتمع CleanYourTV، بموجب رخصة MIT.‏</value></data>
+  <data name="ModelListMissing" xml:space="preserve"><value>لا توجد قائمة مختبَرة لهذا الطراز بعد: لن يتم إيقاف أي خدمة، وستُضاف التطبيقات فقط.</value></data>
+  <data name="PlanDisableMany" xml:space="preserve"><value>إيقاف {0} من خدمات الإعلانات أو التتبع أو الخدمات المثبّتة مسبقًا (يمكن إعادة تفعيلها جميعًا)</value></data>
+  <data name="ResultDisabled" xml:space="preserve"><value>✓ تم إيقاف {0} وإبقاء {1} (يحتاج إليها هذا الجهاز، أو متوقفة بالفعل، أو غير موجودة)</value></data>
+  <data name="PlanCheckInternet" xml:space="preserve"><value>التحقق من أن الجهاز لا يزال متصلًا بالإنترنت</value></data>
+  <data name="DnsUndone" xml:space="preserve"><value>فقد الجهاز الاتصال بالإنترنت مع إعداد DNS هذا: تمت إعادة الإعداد السابق.</value></data>
+  <data name="WarningNoModelList" xml:space="preserve"><value>لا توجد قائمة مختبَرة لهذا الطراز: لن يتم إيقاف أي خدمة.</value></data>
+  <data name="PlanDnsHost" xml:space="preserve"><value>تشغيل DNS المشفّر (DNS خاص) باستخدام {0}</value></data>
+  <data name="PlanDnsMode" xml:space="preserve"><value>تشغيل DNS مشفّر (DNS خاص)</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>فتح ملف مساعدة…</value></data>
+  <data name="ProfileHelp" xml:space="preserve"><value>يمكن لشخص تثق به إعداد هذه الاختيارات في Clairbox وإرسال الملف إليك. وتراجع كل اختيار قبل تنفيذ أي شيء. لا تفتح أبدًا ملفًا مرسلًا من شخص لا تعرفه.</value></data>
+  <data name="ProfileLoaded" xml:space="preserve"><value>تم فتح الملف. راجع كل اختيار أدناه وفي الصفحات التالية: لا يُنفَّذ أي شيء حتى تضغط «ابدأ» في الصفحة الأخيرة.</value></data>
+  <data name="ProfileInvalid" xml:space="preserve"><value>هذا الملف ليس ملف مساعدة من Clairbox، أو أنه تالف.</value></data>
+  <data name="ProfileUnknown" xml:space="preserve"><value>يذكر هذا الملف شيئًا لا يوفّره هذا الإصدار من Clairbox. اطلب ملفًا جديدًا.</value></data>
+  <data name="ProfileNewer" xml:space="preserve"><value>هذا الملف من إصدار أحدث من Clairbox. حدّث Clairbox ثم افتحه مرة أخرى.</value></data>
+  <data name="ProfileSave" xml:space="preserve"><value>حفظ هذه الاختيارات كملف مساعدة…</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>تم الحفظ. يفتح الشخص الذي تساعده هذا الملف في Clairbox ويراجعه قبل تشغيله.</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>تعذّر حفظ الملف هنا. اختر مجلدًا آخر.</value></data>
+  <data name="ProfileFilter" xml:space="preserve"><value>ملف مساعدة Clairbox (*.clairbox)|*.clairbox</value></data>
+  <data name="ProfileFileName" xml:space="preserve"><value>اختياراتي</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>تجهيز جهازك (مرة واحدة فقط)</value></data>
+  <data name="GuidePick" xml:space="preserve"><value>اختر جهازك لعرض المسار الدقيق في قوائم التلفزيون:</value></data>
+  <data name="GuideKindFireTv" xml:space="preserve"><value>Fire TV</value></data>
+  <data name="GuideKindGoogleTv" xml:space="preserve"><value>Google TV</value></data>
+  <data name="GuideKindAndroidTv12" xml:space="preserve"><value>Android TV 12 أو أحدث</value></data>
+  <data name="GuideKindAndroidTv9" xml:space="preserve"><value>Android TV 9 إلى 11</value></data>
+  <data name="GuideFireTv" xml:space="preserve"><value>Fire TV Stick وFire TV Cube وأجهزة التلفزيون الذكية المزوّدة بـ Fire TV (بنظام Fire OS 7 أو 8).‏
+
+1. اضغط مطولًا على زر Home (الشاشة الرئيسية)، ثم اختر Settings (الإعدادات).‏
+2. افتح My Fire TV (جهاز Fire TV الخاص بي)، ثم About (حول).‏
+3. حدّد السطر الأول (Fire TV في Fire OS 8، واسم الجهاز في Fire OS 7) واضغط OK سبع مرات، حتى يخبرك التلفزيون أنك أصبحت مطوّرًا.
+4. اضغط زر الرجوع: يظهر Developer options (خيارات المطوّر) الآن في My Fire TV. افتحه.
+5. حدّد ADB debugging (تصحيح أخطاء ADB) ليظهر ON (قيد التشغيل)، ثم أكّد.
+
+إذا طُلب رمز PIN الخاص بـ Prime Video عند فتح My Fire TV، فأدخل رمز PIN الخاص بالرقابة الأبوية.</value></data>
+  <data name="GuideGoogleTv" xml:space="preserve"><value>Chromecast with Google TV وGoogle TV Streamer وأجهزة التلفزيون الذكية بنظام Google TV.‏
+
+1. في الشاشة الرئيسية، اختر رمز الترس في أعلى الشاشة، ثم «النظام».
+2. افتح «لمحة»، حدّد «إصدار نظام تشغيل Android TV» واضغط OK سبع مرات، حتى يظهر على التلفزيون «لقد أصبحت الآن مطور برامج!».
+3. اضغط زر الرجوع: في «النظام»، افتح «خيارات مطور البرامج».
+4. شغّل «تصحيح أخطاء USB» (يسمح أيضًا بالاتصال عبر الشبكة).‏
+   يعمل أيضًا «تصحيح الأخطاء اللاسلكي»: يطلب Clairbox حينها رمز الاقتران المكوّن من 6 أرقام والظاهر على التلفزيون.</value></data>
+  <data name="GuideAndroidTv12" xml:space="preserve"><value>أجهزة Android TV وأجهزة التلفزيون بنظام Android 12 أو أحدث (دون الشاشة الرئيسية لـ Google TV).‏
+
+1. افتح «الإعدادات»، ثم «الإعدادات المفضّلة للجهاز».
+2. افتح «لمحة»، حدّد «إصدار نظام تشغيل Android TV» واضغط OK سبع مرات، حتى يظهر على التلفزيون «لقد أصبحت الآن مطور برامج!».
+3. اضغط زر الرجوع: في «الإعدادات المفضّلة للجهاز»، افتح «خيارات مطور البرامج».
+4. شغّل «تصحيح أخطاء USB». إذا كان جهازك يوفّر «تصحيح الأخطاء اللاسلكي»، فهو يعمل أيضًا (مع رمز اقتران من 6 أرقام).‏</value></data>
+  <data name="GuideAndroidTv9" xml:space="preserve"><value>Xiaomi Mi Box 3 وMi Box S (الجيل الأول) ومعظم أجهزة Android TV بنظام Android 9 أو 10 أو 11.‏
+
+1. افتح «الإعدادات»، ثم «الإعدادات المفضّلة للجهاز».
+2. افتح «لمحة»، حدّد «الإصدار» واضغط OK سبع مرات، حتى يظهر على التلفزيون «لقد أصبحت الآن مطور برامج!».
+3. اضغط زر الرجوع: في «الإعدادات المفضّلة للجهاز»، افتح «خيارات مطور البرامج» (قرب الأسفل).‏
+4. شغّل «تصحيح أخطاء USB». يُسمّى هذا الخيار في بعض الأجهزة «تصحيح الأخطاء عبر الشبكة» أو «تصحيح أخطاء ADB».</value></data>
+  <data name="StepDone" xml:space="preserve"><value>تم</value></data>
+  <data name="StepCurrent" xml:space="preserve"><value>الخطوة الحالية</value></data>
+  <data name="StepUpcoming" xml:space="preserve"><value>قادمة</value></data>
+  <data name="HintTools" xml:space="preserve"><value>جهّز الأدوات أولًا بالنقر على «تجهيز».</value></data>
+  <data name="HintFind" xml:space="preserve"><value>اختر جهازك من القائمة، أو اكتب عنوانه.</value></data>
+  <data name="HintAllow" xml:space="preserve"><value>انقر على «اتصال» ووافق على التلفزيون للمتابعة.</value></data>
+  <data name="HintPack" xml:space="preserve"><value>اختر حزمة (أو «مخصّص») للمتابعة.</value></data>
+  <data name="HintPlayer" xml:space="preserve"><value>اختر مشغّلًا، أو «بدون مشغّل»، للمتابعة.</value></data>
+  <data name="ToolsTitle" xml:space="preserve"><value>أداة الاتصال</value></data>
+  <data name="FindTitle" xml:space="preserve"><value>العثور على جهازك</value></data>
+  <data name="AllowTitle" xml:space="preserve"><value>الاتصال بالجهاز</value></data>
+  <data name="AllowTarget" xml:space="preserve"><value>الجهاز المختار: {0}</value></data>
+  <data name="DevicePending" xml:space="preserve"><value>تظهر هنا تفاصيل جهازك بعد الاتصال.</value></data>
+  <data name="PackTitle" xml:space="preserve"><value>الحزمة</value></data>
+  <data name="ProfileTitle" xml:space="preserve"><value>هل يساعدك أحد؟</value></data>
+  <data name="FinishHelp" xml:space="preserve"><value>عند الانتهاء، أغلق الوصول: لن يتمكن أحد حينها من التحكم في جهازك عبر الشبكة.</value></data>
+  <data name="HelperTitle" xml:space="preserve"><value>هل تساعد شخصًا؟</value></data>
+  <data name="HelperHelp" xml:space="preserve"><value>احفظ هذه الاختيارات في ملف. يفتحه الشخص الذي تساعده في Clairbox ويراجعه قبل تشغيله.</value></data>
+  <data name="StepAccessibleName" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="PlayerColumn" xml:space="preserve"><value>المشغّل</value></data>
+  <data name="PlayerRowDetail" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="PlayerFeaturesStated" xml:space="preserve"><value>المذكور في صفحته: {0}</value></data>
+  <data name="FeatureShortFree" xml:space="preserve"><value>مجاني</value></data>
+  <data name="FeatureShortPaidOptions" xml:space="preserve"><value>خيارات مدفوعة</value></data>
+  <data name="FeatureShortTvGuide" xml:space="preserve"><value>دليل البرامج</value></data>
+  <data name="FeatureShortAmazonAppstore" xml:space="preserve"><value>Amazon Appstore</value></data>
+  <data name="FeatureShortFrench" xml:space="preserve"><value>الفرنسية</value></data>
+  <data name="FeatureShortLgSamsung" xml:space="preserve"><value>LG / Samsung</value></data>
+  <data name="FeatureShortResume" xml:space="preserve"><value>المتابعة</value></data>
+  <data name="FeatureShortOnlineSubtitles" xml:space="preserve"><value>الترجمة</value></data>
+  <data name="FeatureShortNextEpisode" xml:space="preserve"><value>الحلقة التالية</value></data>
+  <data name="SwitchClosing" xml:space="preserve"><value>جارٍ إغلاق الوصول إلى الجهاز السابق…</value></data>
+  <data name="SwitchClosed" xml:space="preserve"><value>تم إغلاق الوصول إلى الجهاز السابق. اتصل الآن بالجهاز الجديد.</value></data>
+  <data name="LanguageTitle" xml:space="preserve"><value>اختر لغتك</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>يمكنك تغييرها لاحقًا في أسفل الشريط الجانبي.</value></data>
+  <data name="LanguageContinue" xml:space="preserve"><value>متابعة</value></data>
+  <data name="LanguageButton" xml:space="preserve"><value>اللغة: {0}</value></data>
+  <data name="LanguageTip" xml:space="preserve"><value>تغيير اللغة. يُعاد تشغيل Clairbox لتطبيقها.</value></data>
+  <data name="LanguageBusyTip" xml:space="preserve"><value>لتغيير اللغة، أنهِ ما هو قيد التشغيل أو ألغِه، وأغلق الوصول إلى الجهاز («إنهاء وإغلاق الوصول»).‏</value></data>
+  <data name="LanguageRestartFailed" xml:space="preserve"><value>تعذّر تغيير اللغة. أغلق Clairbox ثم افتحه مرة أخرى.</value></data>
+  <data name="MenuPathSeparator" xml:space="preserve"><value> ← </value></data>
+  <data name="HomePreview" xml:space="preserve"><value>معاينة</value></data>
+  <data name="HomeScreenshots" xml:space="preserve"><value>عرض لقطات الشاشة</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>{0}: معاينة</value></data>
+  <data name="PreviewPrevious" xml:space="preserve"><value>السابق</value></data>
+  <data name="PreviewNext" xml:space="preserve"><value>التالي</value></data>
+  <data name="PreviewClose" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="PreviewCounter" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>يغيّر السهمان الأيسر والأيمن الصورة. يغلق مفتاح Esc المعاينة.</value></data>
+  <data name="PreviewImageName" xml:space="preserve"><value>{0}، لقطة الشاشة {1} من {2}</value></data>
+  <data name="OpenLinkFailed" xml:space="preserve"><value>تعذّر فتح الصفحة في المتصفح.</value></data>
+  <data name="PlanOpenApp" xml:space="preserve"><value>يفتح Clairbox {0} على التلفزيون: اتبع خطواته ليصبح شاشتك الرئيسية (زر Home). تبقى الشاشة الرئيسية الأصلية كخيار احتياطي.</value></data>
+  <data name="ResultOpened" xml:space="preserve"><value>✓ يفتح Clairbox {0} على التلفزيون: اتبع خطواته ليصبح شاشتك الرئيسية (زر Home). تبقى الشاشة الرئيسية الأصلية كخيار احتياطي.</value></data>
+  <data name="ResultOpenFailed" xml:space="preserve"><value>– تعذّر فتح {0}. افتحه من قائمة التطبيقات في التلفزيون لإكمال الخطوات.</value></data>
+</root>

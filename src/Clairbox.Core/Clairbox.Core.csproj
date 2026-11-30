@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Clairbox.Core</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Preview builds accept an unsigned catalog and say so on screen. Release builds pass -p:ClairboxPreview=false. -->
+  <PropertyGroup>
+    <ClairboxPreview Condition="'$(ClairboxPreview)' == ''">true</ClairboxPreview>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ClairboxPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);CLAIRBOX_PREVIEW</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\catalog\catalog.json" LogicalName="Clairbox.catalog.json" />
+    <EmbeddedResource Include="..\..\catalog\catalog.json.minisig" LogicalName="Clairbox.catalog.json.minisig"
+                      Condition="Exists('..\..\catalog\catalog.json.minisig')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Clairbox.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+  </ItemGroup>
+
+</Project>

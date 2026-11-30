@@ -1,0 +1,256 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Clairbox.Desktop"
+        x:Class="Clairbox.Desktop.MainWindow"
+        Icon="/Assets/clairbox-logo.png"
+        WindowStartupLocation="CenterScreen" WindowState="Normal" SizeToContent="Manual"
+        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+        FontSize="{DynamicResource FontSizeBody}">
+  <!-- Left: name and the 5 steps. Right: the page header, the page (two columns where useful) and the action bar,
+       which always stays visible. The content column comes first in the file so that Tab reaches it first. -->
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <!-- Compact header: where we are, and the page title. -->
+      <StackPanel Grid.Row="0" Margin="{DynamicResource HeaderMargin}" MaxWidth="{DynamicResource PageContentMaxWidth}">
+        <local:AutoHideTextBlock x:Name="StepIndicatorText" Classes="overline" />
+        <local:AutoHideTextBlock x:Name="PageTitleText" Classes="pageTitle" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" x:Name="PageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                    Focusable="False">
+        <!-- The page padding is a margin of the content, not the scroll viewer's Padding: with a padding, Avalonia
+             measures the page at the full viewport width and the right column runs under the right edge. -->
+        <Grid Margin="{DynamicResource PagePadding}" MaxWidth="{DynamicResource PageContentMaxWidth}">
+          <!-- 1. Find the box: the per-device guide on the left, tools and search on the right. -->
+          <Grid x:Name="FindPage">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="{DynamicResource ColumnGap}" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <!-- How to turn on debugging on each kind of box, with the exact menu names. -->
+            <Border Grid.Column="0" Classes="card" VerticalAlignment="Top">
+              <StackPanel>
+                <local:AutoHideTextBlock x:Name="GuideTitleText" Classes="stepTitle" />
+                <local:AutoHideTextBlock x:Name="GuidePickText" Classes="muted" Margin="{DynamicResource SectionGap}" />
+                <WrapPanel x:Name="GuideChoices" />
+                <local:AutoHideTextBlock x:Name="GuideStepsText" Margin="{DynamicResource StackGap}" />
+              </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="2">
+              <!-- Folds to a single "Tools ready" line with a green dot once adb is there. -->
+              <Border x:Name="ToolsCard" Classes="card">
+                <StackPanel>
+                  <local:AutoHideTextBlock x:Name="ToolsTitleText" Classes="stepTitle" />
+                  <local:AutoHideTextBlock x:Name="ToolsNoticeText" Classes="small" />
+                  <ProgressBar x:Name="ToolsProgress" Margin="{DynamicResource StackGap}" Maximum="1" IsVisible="False" />
+                  <Grid x:Name="ToolsStatusRow" Margin="{DynamicResource StackGap}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Ellipse x:Name="ToolsReadyDot" Width="{DynamicResource StatusDotSize}" Height="{DynamicResource StatusDotSize}"
+                             Fill="{DynamicResource SuccessBrush}" Margin="{DynamicResource DotGap}" VerticalAlignment="Center"
+                             IsVisible="False" />
+                    <local:AutoHideTextBlock x:Name="ToolsStatusText" Grid.Column="1" VerticalAlignment="Center" />
+                  </Grid>
+                  <Button x:Name="PrepareButton" Click="OnPrepareClick" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <StackPanel x:Name="FindPanel" IsEnabled="False">
+                  <local:AutoHideTextBlock x:Name="FindTitleText" Classes="stepTitle" />
+                  <local:AutoHideTextBlock x:Name="FindHelpText" Classes="muted" />
+                  <Button x:Name="ScanButton" Click="OnScanClick" />
+                  <ProgressBar x:Name="ScanProgress" Margin="{DynamicResource StackGap}" Maximum="1" IsVisible="False" />
+                  <local:AutoHideTextBlock x:Name="FindStatusText" Margin="{DynamicResource StackGap}" />
+                  <ListBox x:Name="BoxList" Margin="{DynamicResource StackGap}" MaxHeight="{DynamicResource BoxListMaxHeight}"
+                           SelectionChanged="OnBoxSelected" DoubleTapped="OnBoxDoubleClick" />
+                  <local:AutoHideTextBlock x:Name="ManualAddressLabel" Classes="muted" Margin="{DynamicResource StackGap}" />
+                  <TextBox x:Name="AddressBox" TextChanged="OnAddressChanged" KeyDown="OnAddressKeyDown" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+
+          <!-- 2. Allow this computer: what to do on the left, what we learn about the box on the right. -->
+          <Grid x:Name="AllowPage" IsVisible="False">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="{DynamicResource ColumnGap}" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Classes="card" VerticalAlignment="Top">
+              <StackPanel>
+                <local:AutoHideTextBlock x:Name="AllowTitleText" Classes="stepTitle" />
+                <local:AutoHideTextBlock x:Name="AllowTargetText" Classes="muted" Margin="{DynamicResource SectionGap}" />
+                <local:AutoHideTextBlock x:Name="AllowHelpText" />
+                <StackPanel x:Name="PairingPanel" IsVisible="False">
+                  <local:AutoHideTextBlock x:Name="PairingCodeLabel" Classes="muted" Margin="{DynamicResource StackGapLarge}" />
+                  <TextBox x:Name="PairingCodeBox" MaxLength="6" Width="140" HorizontalAlignment="Left" KeyDown="OnPairingKeyDown" />
+                </StackPanel>
+                <Button x:Name="ConnectButton" Theme="{StaticResource PrimaryLarge}" Margin="{DynamicResource StackGapLarge}"
+                        Click="OnConnectClick" />
+                <local:AutoHideTextBlock x:Name="ConnectStatusText" Margin="{DynamicResource StackGap}" />
+              </StackPanel>
+            </Border>
+            <Border x:Name="DeviceCard" Grid.Column="2" Classes="card" VerticalAlignment="Top">
+              <StackPanel>
+                <local:AutoHideTextBlock x:Name="DeviceTitleText" Classes="stepTitle" />
+                <local:AutoHideTextBlock x:Name="DeviceText" />
+                <StackPanel x:Name="SuspicionPanel" IsVisible="False" Margin="{DynamicResource StackGap}">
+                  <local:AutoHideTextBlock x:Name="SuspicionTitleText" Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold" />
+                  <local:AutoHideTextBlock x:Name="SuspicionListText" Foreground="{DynamicResource WarningBrush}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- 3. Choose a pack: packs and help profile on the left, home screen and DNS on the right. -->
+          <Grid x:Name="PackPage" IsVisible="False" SizeChanged="OnPackPageSizeChanged">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="{DynamicResource ColumnGap}" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+              <local:AutoHideTextBlock x:Name="PackHelpText" Classes="muted" Margin="{DynamicResource CardMargin}" />
+              <local:AutoHideTextBlock x:Name="PackTitleText" Classes="stepTitle" />
+              <StackPanel x:Name="PackChoices" />
+              <StackPanel x:Name="CustomPanel" IsVisible="False" Margin="{DynamicResource IndentMargin}" />
+              <local:AutoHideTextBlock x:Name="ModelListText" Classes="small" Margin="{DynamicResource SectionGap}" />
+              <!-- Help profile on one line; the explanation and the warning are in the tooltip. -->
+              <WrapPanel Margin="{DynamicResource StackGap}">
+                <local:AutoHideTextBlock x:Name="ProfileTitleText" Classes="muted" VerticalAlignment="Center"
+                           Margin="{DynamicResource InlineGap}" />
+                <Button x:Name="OpenProfileButton" Theme="{StaticResource Secondary}" Margin="{DynamicResource ZeroMargin}"
+                        Click="OnOpenProfileClick" />
+              </WrapPanel>
+              <local:AutoHideTextBlock x:Name="ProfileStatusText" Margin="{DynamicResource StackGap}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <local:AutoHideTextBlock x:Name="HomeTitleText" Classes="stepTitle" />
+              <UniformGrid x:Name="HomeChoices" Columns="2" Margin="{DynamicResource GridOffsetBoth}" />
+              <local:AutoHideTextBlock x:Name="DnsTitleText" Classes="stepTitle" Margin="{DynamicResource SectionGapAround}" />
+              <TextBlock x:Name="DnsNoteText" Classes="small" Foreground="{DynamicResource WarningBrush}" IsVisible="False"
+                         Margin="{DynamicResource SectionGap}" />
+              <!-- Two columns of cards (none, then the catalog ones), the custom card across the full width: see ArrangeDnsChoices. -->
+              <Grid x:Name="DnsChoices" Margin="{DynamicResource GridOffsetBoth}" ColumnDefinitions="*,*" />
+            </StackPanel>
+          </Grid>
+
+          <!-- 4. Choose a player: a comparison table, one row per player, the criteria written once at the top. -->
+          <StackPanel x:Name="PlayerPage" IsVisible="False">
+            <local:AutoHideTextBlock x:Name="PlayerHelpText" Classes="muted" Margin="{DynamicResource CardMargin}" />
+            <Border x:Name="PlayerTableHeader" Padding="{DynamicResource TableHeaderPadding}" />
+            <StackPanel x:Name="PlayerChoices" />
+            <local:AutoHideTextBlock x:Name="PlayerLegendText" Classes="small" Margin="{DynamicResource SectionGap}" />
+          </StackPanel>
+
+          <!-- 5. Summary and run on the left; finish, close access and the helper's profile on the right. -->
+          <Grid x:Name="RunPage" IsVisible="False">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="3*" />
+              <ColumnDefinition Width="{DynamicResource ColumnGap}" />
+              <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Classes="card" VerticalAlignment="Top">
+              <StackPanel>
+                <local:AutoHideTextBlock x:Name="SummaryTitleText" Classes="stepTitle" />
+                <local:AutoHideTextBlock x:Name="SummaryText" />
+                <local:AutoHideTextBlock x:Name="WarningsText" Foreground="{DynamicResource WarningBrush}" Margin="{DynamicResource StackGap}" />
+                <Button x:Name="RunButton" Theme="{StaticResource PrimaryLarge}" Margin="{DynamicResource StackGapLarge}" Click="OnRunClick" />
+                <ProgressBar x:Name="RunProgress" Margin="{DynamicResource StackGapLarge}" Maximum="1" IsVisible="False" />
+                <local:AutoHideTextBlock x:Name="ResultsText" Margin="{DynamicResource StackGap}" />
+                <StackPanel x:Name="WaitingPanel" IsVisible="False" Margin="{DynamicResource StackGap}">
+                  <local:AutoHideTextBlock x:Name="WaitingText" FontWeight="SemiBold" />
+                  <StackPanel Orientation="Horizontal">
+                    <Button x:Name="ConfirmInstallButton" Click="OnConfirmInstallClick" />
+                    <Button x:Name="SkipInstallButton" Theme="{StaticResource Secondary}" Click="OnSkipInstallClick" />
+                  </StackPanel>
+                </StackPanel>
+                <local:AutoHideTextBlock x:Name="RunStatusText" Margin="{DynamicResource StackGap}" FontWeight="SemiBold" />
+                <Button x:Name="UndoButton" Theme="{StaticResource Secondary}" Click="OnUndoClick" IsVisible="False" />
+              </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="2">
+              <Border Classes="card">
+                <StackPanel x:Name="FinishPanel" IsEnabled="False">
+                  <local:AutoHideTextBlock x:Name="FinishTitleText" Classes="stepTitle" />
+                  <local:AutoHideTextBlock x:Name="FinishHelpText" Classes="muted" Margin="{DynamicResource SectionGap}" />
+                  <CheckBox x:Name="TurnOffDebuggingBox" IsChecked="True" />
+                  <Button x:Name="FinishButton" Margin="{DynamicResource StackGapLarge}" Click="OnFinishClick" />
+                  <local:AutoHideTextBlock x:Name="FinishStatusText" Margin="{DynamicResource StackGap}" FontWeight="SemiBold" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <StackPanel>
+                  <local:AutoHideTextBlock x:Name="HelperTitleText" Classes="stepTitle" />
+                  <local:AutoHideTextBlock x:Name="HelperHelpText" Classes="small" />
+                  <Button x:Name="SaveProfileButton" Theme="{StaticResource Secondary}" Click="OnSaveProfileClick" />
+                  <local:AutoHideTextBlock x:Name="SaveProfileStatusText" Margin="{DynamicResource StackGap}" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+
+      <!-- Action bar: always visible, Back on the left, the main action on the right with what it still needs. -->
+      <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+              BorderThickness="{DynamicResource DividerTop}" Padding="{DynamicResource ActionBarPadding}">
+        <Grid MaxWidth="{DynamicResource PageContentMaxWidth}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button x:Name="BackButton" Grid.Column="0" Theme="{StaticResource SecondaryLarge}" Click="OnBackClick" />
+          <local:AutoHideTextBlock x:Name="NextHintText" Grid.Column="1" Classes="muted" TextAlignment="End"
+                     VerticalAlignment="Center" Margin="{DynamicResource HintMargin}" />
+          <Button x:Name="NextButton" Grid.Column="2" Theme="{StaticResource PrimaryLarge}" Click="OnNextClick" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- Sidebar: logo and name, the 5 steps, then the test-version notice and who makes Clairbox. -->
+    <Border Grid.Column="0" Width="{DynamicResource SidebarWidth}" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{DynamicResource DividerRight}"
+            Padding="{DynamicResource SidebarPadding}">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal">
+            <!-- The logo file is added separately; until it exists, only the name shows. -->
+            <Image x:Name="LogoImage" Width="{DynamicResource LogoSize}" Height="{DynamicResource LogoSize}"
+                   Margin="{DynamicResource InlineGap}" VerticalAlignment="Center" IsVisible="False"
+                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <local:AutoHideTextBlock x:Name="TitleText" FontSize="{DynamicResource FontSizeBrand}" FontWeight="Bold" VerticalAlignment="Center" />
+          </StackPanel>
+          <local:AutoHideTextBlock x:Name="TaglineText" Classes="small" Margin="{DynamicResource TaglineMargin}" />
+          <StackPanel x:Name="StepperPanel" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+          <Border x:Name="PreviewBanner" Classes="banner" IsVisible="False" Margin="{DynamicResource CardMargin}">
+            <local:AutoHideTextBlock x:Name="PreviewBannerText" Foreground="{DynamicResource DangerBrush}" FontWeight="SemiBold"
+                       FontSize="{DynamicResource FontSizeSmall}" />
+          </Border>
+          <Button x:Name="LanguageButton" Theme="{StaticResource Secondary}" Margin="{DynamicResource SectionGapAround}"
+                  HorizontalAlignment="Stretch" ToolTip.ShowOnDisabled="True"
+                  Click="OnLanguageClick" />
+          <local:AutoHideTextBlock x:Name="AboutText" Classes="small" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

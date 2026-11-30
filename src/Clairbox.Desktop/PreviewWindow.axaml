@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Clairbox.Desktop"
+        x:Class="Clairbox.Desktop.PreviewWindow"
+        Icon="/Assets/clairbox-logo.png"
+        SizeToContent="WidthAndHeight" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+        FontSize="{DynamicResource FontSizeBody}">
+  <!-- Small preview of an app's home screen: a few reduced screenshots. Left/Right change the picture, Esc closes. -->
+  <Border Classes="card" Margin="{DynamicResource PageMargin}">
+    <StackPanel>
+      <Image x:Name="ShotImage" Width="{DynamicResource PreviewImageWidth}" Stretch="Uniform"
+             RenderOptions.BitmapInterpolationMode="HighQuality" />
+      <Grid Margin="{DynamicResource StackGapLarge}" ColumnDefinitions="Auto,Auto,*,Auto">
+        <Button x:Name="PreviousButton" Grid.Column="0" Theme="{StaticResource Secondary}" Margin="{DynamicResource InlineGap}"
+                VerticalAlignment="Center" Click="OnPreviousClick" />
+        <Button x:Name="NextButton" Grid.Column="1" Theme="{StaticResource Secondary}" Margin="{DynamicResource ZeroMargin}"
+                VerticalAlignment="Center" Click="OnNextClick" />
+        <local:AutoHideTextBlock x:Name="CounterText" Grid.Column="2" Classes="muted" Margin="{DynamicResource HintMargin}"
+                                 VerticalAlignment="Center" />
+        <Button x:Name="CloseButton" Grid.Column="3" IsCancel="True" IsDefault="True" Margin="{DynamicResource ZeroMargin}"
+                VerticalAlignment="Center" Click="OnCloseClick" />
+      </Grid>
+      <local:AutoHideTextBlock x:Name="HintText" Classes="small" Margin="{DynamicResource StackGap}" />
+    </StackPanel>
+  </Border>
+</Window>
