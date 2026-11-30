@@ -300,10 +300,13 @@ from the published one (the build is not identical bit for bit).
 For contributors: `dotnet test` runs every test (Windows, macOS and Linux). See [CONTRIBUTING.md](CONTRIBUTING.md),
 [docs/DEVICE_TESTS.md](docs/DEVICE_TESTS.md) and [docs/RELEASE.md](docs/RELEASE.md).
 
-## Code signing and privacy
+## Trust and privacy
 
-Release files are listed with their SHA-256 in `SHA256SUMS.txt`. Code signing policy, team roles and privacy
-statement: [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md). Clairbox has no telemetry and no account.
+- Clairbox has no telemetry, no account and no analytics. It only downloads Google's `adb` from `dl.google.com` and the
+  apps you choose, and talks to the box you chose on your network. The undo journal stays on your computer.
+- The release files are not code-signed. To check what you run: compare the SHA-256 with `SHA256SUMS.txt`, check the
+  build provenance (`gh attestation verify <file> --repo clairbox-tv/clairbox`), or
+  [build Clairbox yourself](#build-and-run-clairbox-yourself).
 
 ## License
 

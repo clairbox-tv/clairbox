@@ -309,11 +309,14 @@ SHA-256 peut quand même différer de celle publiée (la compilation n'est pas i
 Pour les contributeurs : `dotnet test` lance tous les tests (Windows, macOS et Linux). Voir
 [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DEVICE_TESTS.md](docs/DEVICE_TESTS.md) et [docs/RELEASE.md](docs/RELEASE.md).
 
-## Signature du code et vie privée
+## Confiance et vie privée
 
-Les fichiers de chaque release sont listés avec leur empreinte SHA-256 dans `SHA256SUMS.txt`. Politique de signature,
-rôles et déclaration de confidentialité : [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md). Clairbox n'a ni
-télémétrie ni compte.
+- Clairbox n'a ni télémétrie, ni compte, ni statistiques. Il télécharge seulement `adb` de Google sur `dl.google.com` et
+  les applis que vous choisissez, et parle à la box que vous avez choisie sur votre réseau. Le journal d'annulation
+  reste sur votre ordinateur.
+- Les fichiers de release ne sont pas signés. Pour vérifier ce que vous lancez : comparez l'empreinte SHA-256 avec
+  `SHA256SUMS.txt`, vérifiez la provenance (`gh attestation verify <fichier> --repo clairbox-tv/clairbox`), ou
+  [compilez Clairbox vous-même](#compiler-et-lancer-clairbox-vous-même).
 
 ## Licence
 
