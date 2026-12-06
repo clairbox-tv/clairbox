@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Clairbox mark, converted from src/Clairbox.Desktop/Assets/clairbox-mark.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:fillColor="#4FB3FF"
+        android:pathData="M68,8H188A60,60 0,0 1,248 68V188A60,60 0,0 1,188 248H68A60,60 0,0 1,8 188V68A60,60 0,0 1,68 8Z" />
+    <path
+        android:fillColor="#111317"
+        android:pathData="M62,60H194A22,22 0,0 1,216 82V158A22,22 0,0 1,194 180H62A22,22 0,0 1,40 158V82A22,22 0,0 1,62 60Z" />
+    <path
+        android:fillColor="#111317"
+        android:pathData="M107,196H149A7,7 0,0 1,149 210H107A7,7 0,0 1,107 196Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M124,78Q131,113 166,120Q131,127 124,162Q117,127 82,120Q117,113 124,78Z" />
+    <path
+        android:fillColor="#3DD68C"
+        android:pathData="M176,72Q179,83 190,86Q179,89 176,100Q173,89 162,86Q173,83 176,72Z" />
+</vector>
