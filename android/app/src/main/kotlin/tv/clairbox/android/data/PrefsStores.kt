@@ -33,7 +33,7 @@ class PrefsAppSettings(private val prefs: SharedPreferences) : AppSettings {
 
     override fun rememberBox(box: KnownBox) {
         if (!DeviceIdentity.isValid(box.deviceId)) return
-        val name = box.name.replace(SEPARATOR, ' ')
+        val name = box.name.replace(SEPARATOR, " ")
         prefs.edit { putString(BOX_PREFIX + box.deviceId, listOf(name, box.host, box.port.toString()).joinToString(SEPARATOR)) }
     }
 
