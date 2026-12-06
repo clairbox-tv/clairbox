@@ -30,4 +30,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // The real signed catalog of the repository, verified by the catalog tests.
+    val catalogDir = rootProject.projectDir.resolve("../catalog")
+    inputs.dir(catalogDir).withPropertyName("catalogDir").withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("clairbox.catalogDir", catalogDir.absolutePath)
 }
