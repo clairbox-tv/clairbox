@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same values as ClairboxPalette (ui/theme/Color.kt), for the window shown before Compose draws. -->
+    <color name="window_background">#FFF5F7FA</color>
+    <color name="launcher_background">#FF4FB3FF</color>
+</resources>
