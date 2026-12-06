@@ -16,7 +16,7 @@ import tv.clairbox.core.devices.DeviceProfile
 import tv.clairbox.core.devices.SuspicionSignal
 import tv.clairbox.core.recipes.StepFailure
 import tv.clairbox.core.setup.PrivateDnsHostError
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 
 /** The language of the app's own texts (`en` or `fr`), used to pick the catalog's texts so both always match. */
 @Composable
@@ -129,13 +129,14 @@ fun CatalogError?.reasonRes(): Int = when (this) {
 /** "Google TV · Android 12 · 3.2 GB free". */
 @Composable
 fun DeviceProfile.summary(): String {
+    val locale = LocalConfiguration.current.locales[0]
     val parts = ArrayList<String>()
     parts += stringResource(family.labelRes())
     val system = fireOsVersion?.let { stringResource(R.string.box_fire_os, it) }
         ?: androidVersion.takeIf { it.isNotBlank() }?.let { stringResource(R.string.box_android, it) }
     if (system != null) parts += system
     freeStorageBytes?.let { bytes ->
-        val gigabytes = String.format(Locale.getDefault(), "%.1f", bytes / BYTES_PER_GB)
+        val gigabytes = String.format(locale, "%.1f", bytes / BYTES_PER_GB)
         parts += stringResource(R.string.box_free_space, gigabytes)
     }
     return parts.joinToString(" · ")
