@@ -58,3 +58,10 @@ jobs:
           ./gradlew --no-daemon
           :app:assemblePlayDebug :app:assembleFullDebug
           :app:testPlayDebugUnitTest :app:lintPlayDebug
+      - name: Keep the test APKs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: clairbox-android-debug-apks
+          path: android/app/build/outputs/apk/*/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
