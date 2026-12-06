@@ -58,6 +58,13 @@ class FakeAdbd(
     val clientCloses = AtomicInteger()
     val usbRestarts = AtomicInteger()
 
+    /** TLS mode: handshakes that ended with our certificate trusted, and those where the box refused it. */
+    val tlsSessions = AtomicInteger()
+    val tlsRejections = AtomicInteger()
+
+    /** TLS mode: moduli of the client certificates presented. */
+    val clientCertificateKeys = CopyOnWriteArrayList<BigInteger>()
+
     @Volatile
     var clientVersion = 0
 
@@ -107,8 +114,8 @@ class FakeAdbd(
     private class Message(val command: Int, val arg0: Int, val arg1: Int, val payload: ByteArray)
 
     private inner class Session(private val socket: Socket) {
-        private val input = DataInputStream(BufferedInputStream(socket.getInputStream()))
-        private val output: OutputStream = socket.getOutputStream()
+        private var input = DataInputStream(BufferedInputStream(socket.getInputStream()))
+        private var output: OutputStream = socket.getOutputStream()
         private var nextRemoteId = 1000
         private var sendLimit = maxData
 
@@ -121,10 +128,10 @@ class FakeAdbd(
             sendLimit = minOf(maxData, hello.arg1)
 
             if (requireTls) {
-                write(STLS, 0x01000000, 0)
-                while (true) read() // until the client hangs up
+                if (!secure()) return
+            } else if (!authenticate()) {
+                return
             }
-            if (!authenticate()) return
             write(CNXN, 0x01000001, maxData, banner.toByteArray(Charsets.UTF_8))
 
             while (true) {
@@ -137,6 +144,31 @@ class FakeAdbd(
                     else -> violations += "Unexpected ${name(message.command)} after CNXN"
                 }
             }
+        }
+
+        /**
+         * Android 11+ wireless debugging, as adbd: STLS, the client answers STLS, TLS 1.3 handshake requiring a client
+         * certificate whose key must be one of [knownKeys] (paired). False when the box refused the client.
+         */
+        private fun secure(): Boolean {
+            write(STLS, 0x01000000, 0)
+            val answer = read()
+            check(answer.command == STLS) { "Expected STLS, got ${name(answer.command)}" }
+            check(answer.arg0 == 0x01000000) { "STLS version ${answer.arg0}" }
+            val session = try {
+                TestTlsServer.accept(input, output) { certificate ->
+                    val modulus = TestTlsServer.modulusOf(certificate)
+                    clientCertificateKeys += modulus
+                    modulus in knownKeys
+                }
+            } catch (_: IOException) {
+                tlsRejections.incrementAndGet()
+                return false
+            }
+            tlsSessions.incrementAndGet()
+            input = DataInputStream(session.input)
+            output = session.output
+            return true
         }
 
         private fun authenticate(): Boolean {

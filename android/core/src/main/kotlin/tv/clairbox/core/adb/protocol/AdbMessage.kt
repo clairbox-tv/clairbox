@@ -16,6 +16,9 @@ internal object AdbProtocol {
     const val A_WRTE: Int = 0x45545257
     const val A_STLS: Int = 0x534c5453
 
+    /** Version carried by A_STLS (`A_STLS_VERSION`), in the box's request and in our answer. */
+    const val STLS_VERSION: Int = 0x01000000
+
     /** Protocol version sent in our CNXN. From this version on, peers may skip the data checksum. */
     const val VERSION: Int = 0x01000001
 

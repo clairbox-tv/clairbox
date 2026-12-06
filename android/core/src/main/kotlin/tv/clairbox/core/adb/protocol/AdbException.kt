@@ -28,10 +28,20 @@ public sealed class AdbException(message: String, cause: Throwable? = null) : Ex
     public class ProtocolError(detail: String, cause: Throwable? = null) : AdbException(detail, cause)
 
     /**
-     * The box requires TLS (Android 11+ wireless debugging): the phone must first be paired with the code shown on
-     * the TV. Pairing is not supported yet.
+     * The box speaks Android 11+ wireless debugging and does not know this phone's key: it answered A_STLS and then
+     * refused our certificate, or it answered A_STLS to a client that was told not to use TLS. The phone must first be
+     * paired with the code shown on the TV ([tv.clairbox.core.adb.pairing.AdbPairing]); a pairing removed on the TV
+     * gives the same error.
      */
-    public class PairingRequired : AdbException("The box requires wireless debugging pairing.")
+    public class PairingRequired(cause: Throwable? = null) :
+        AdbException("The box requires wireless debugging pairing.", cause)
+
+    /**
+     * Pairing with a code did not complete. [wrongCode] is true when the exchange went through but the keys did not
+     * match: the code typed is not the one shown on the TV (or the TV already showed a new one).
+     */
+    public class PairingFailed(public val wrongCode: Boolean, detail: String, cause: Throwable? = null) :
+        AdbException(detail, cause)
 
     /** The connection dropped (box rebooted, network lost, or the connection was closed). */
     public class ConnectionLost(cause: Throwable? = null) : AdbException("The connection to the box was lost.", cause)
