@@ -33,6 +33,7 @@ import tv.clairbox.android.ui.screens.CloseScreen
 import tv.clairbox.android.ui.screens.ConnectScreen
 import tv.clairbox.android.ui.screens.FindScreen
 import tv.clairbox.android.ui.screens.HistoryScreen
+import tv.clairbox.android.ui.screens.PairScreen
 import tv.clairbox.android.ui.screens.PendingScreen
 import tv.clairbox.android.ui.screens.PrepareScreen
 import tv.clairbox.android.ui.screens.ReviewScreen
@@ -88,6 +89,7 @@ private fun ScreenContent(screen: Screen, state: UiState, model: ClairboxViewMod
         Screen.PENDING -> PendingScreen(state, model)
         Screen.PREPARE -> PrepareScreen(state, model)
         Screen.FIND -> FindScreen(state, model)
+        Screen.PAIR -> PairScreen(state, model)
         Screen.CONNECT -> ConnectScreen(state, model)
         Screen.BOX -> BoxScreen(state, model)
         Screen.REVIEW -> ReviewScreen(state, model)

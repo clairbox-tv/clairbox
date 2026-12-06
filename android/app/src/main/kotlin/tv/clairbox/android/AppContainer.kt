@@ -6,6 +6,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import tv.clairbox.android.connect.AdbBoxConnector
+import tv.clairbox.android.connect.AdbBoxPairer
 import tv.clairbox.android.data.AssetCatalogSource
 import tv.clairbox.android.data.KeystoreAdbKeyStore
 import tv.clairbox.android.data.PrefsAppSettings
@@ -39,6 +40,7 @@ object AppContainer {
             edition = edition,
             catalogSource = AssetCatalogSource(context.assets, CatalogVersionStore(PrefsCatalogVersionStorage(prefs)), edition),
             connector = AdbBoxConnector(keyStore),
+            pairer = AdbBoxPairer(keyStore),
             probe = TcpPortProbe(),
             network = AndroidLocalNetwork(connectivity),
             journal = FileJournalStore(File(context.filesDir, "journal")),

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.DeviceKind
 import tv.clairbox.android.FoundBox
 import tv.clairbox.android.Purpose
 import tv.clairbox.android.R
@@ -81,6 +82,24 @@ fun FindScreen(state: UiState, model: ClairboxViewModel) {
             }
         }
         item { ManualAddressCard(state, model) }
+        // Fire TV has no wireless debugging: ADB debugging works on port 5555.
+        if (state.kind != DeviceKind.FIRE_TV) {
+            item { PairOfferCard(model) }
+        }
+    }
+}
+
+/** "Android 11 or newer with Wireless debugging?": the way to "Pair with a code". */
+@Composable
+private fun PairOfferCard(model: ClairboxViewModel) {
+    ClairboxCard {
+        Text(stringResource(R.string.find_pair_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.find_pair_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = ClairboxTheme.colors.mutedText,
+        )
+        SecondaryButton(stringResource(R.string.action_pair_with_code), onClick = model::openPairing)
     }
 }
 

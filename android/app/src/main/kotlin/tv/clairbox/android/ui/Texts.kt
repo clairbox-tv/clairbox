@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import tv.clairbox.android.R
 import tv.clairbox.android.connect.ConnectAction
 import tv.clairbox.android.connect.ConnectProblem
+import tv.clairbox.android.connect.PairProblem
 import tv.clairbox.android.scan.AddressError
 import tv.clairbox.android.setup.OptionAvailability
 import tv.clairbox.core.catalog.CatalogError
@@ -59,6 +60,25 @@ fun ConnectAction.labelRes(): Int = when (this) {
     ConnectAction.RETRY -> R.string.action_try_again
     ConnectAction.OPEN_GUIDE -> R.string.action_open_guide
     ConnectAction.CHANGE_ADDRESS -> R.string.action_change_box
+    ConnectAction.PAIR_WITH_CODE -> R.string.action_pair_with_code
+}
+
+@StringRes
+fun PairProblem.titleRes(): Int = when (this) {
+    PairProblem.WRONG_CODE -> R.string.pair_problem_wrong_code_title
+    PairProblem.WINDOW_CLOSED -> R.string.pair_problem_window_closed_title
+    PairProblem.UNREACHABLE -> R.string.problem_unreachable_title
+    PairProblem.NO_ANSWER -> R.string.problem_no_answer_title
+    PairProblem.FAILED -> R.string.pair_problem_failed_title
+}
+
+@StringRes
+fun PairProblem.bodyRes(): Int = when (this) {
+    PairProblem.WRONG_CODE -> R.string.pair_problem_wrong_code_body
+    PairProblem.WINDOW_CLOSED -> R.string.pair_problem_window_closed_body
+    PairProblem.UNREACHABLE -> R.string.problem_unreachable_body
+    PairProblem.NO_ANSWER -> R.string.problem_no_answer_body
+    PairProblem.FAILED -> R.string.pair_problem_failed_body
 }
 
 @StringRes

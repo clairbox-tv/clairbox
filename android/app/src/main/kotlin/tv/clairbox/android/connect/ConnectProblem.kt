@@ -12,6 +12,9 @@ enum class ConnectAction {
 
     /** Choose another box or type another address. */
     CHANGE_ADDRESS,
+
+    /** Pair the phone with the code shown on the TV (Android 11+ wireless debugging). */
+    PAIR_WITH_CODE,
 }
 
 /**
@@ -31,8 +34,8 @@ enum class ConnectProblem(val actions: List<ConnectAction>) {
     /** The request was refused on the TV. */
     REFUSED_ON_TV(listOf(ConnectAction.RETRY)),
 
-    /** Android 11+ wireless debugging with a pairing code: not supported by the phone app yet. */
-    PAIRING_REQUIRED(listOf(ConnectAction.OPEN_GUIDE, ConnectAction.CHANGE_ADDRESS)),
+    /** Android 11+ wireless debugging: the box does not know this phone yet, it must be paired with a code. */
+    PAIRING_REQUIRED(listOf(ConnectAction.PAIR_WITH_CODE, ConnectAction.CHANGE_ADDRESS)),
 
     /** The box stopped answering during the handshake. */
     NO_ANSWER(listOf(ConnectAction.RETRY, ConnectAction.CHANGE_ADDRESS)),

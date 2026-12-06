@@ -41,8 +41,8 @@
     <string name="guide_google_tv_examples">Chromecast with Google TV, Google TV Streamer, Google TV smart TVs</string>
     <string name="guide_android_tv_examples">Xiaomi Mi Box, Android TV boxes and TVs without the Google TV home</string>
     <string name="guide_fire_tv_examples">Fire TV Stick, Fire TV Cube, Fire TV smart TVs</string>
-    <string name="guide_google_tv_note">Use USB debugging. Wireless debugging (with a 6-digit pairing code) is not supported by the phone app yet.</string>
-    <string name="guide_android_tv_note">If your box also offers Network debugging, turn it on too. Wireless debugging with a pairing code is not supported by the phone app yet.</string>
+    <string name="guide_google_tv_note">Android 11 or newer: Wireless debugging (in Developer options) works too. In the next step, choose “Pair with a code” and type the 6-digit code the TV shows. It is needed only once.</string>
+    <string name="guide_android_tv_note">If your box also offers Network debugging, turn it on too. Android 11 or newer: Wireless debugging works too. In the next step, choose “Pair with a code” and type the 6-digit code the TV shows. It is needed only once.</string>
     <string name="guide_fire_tv_note">If a PIN is asked when you open My Fire TV, type your parental control PIN.</string>
     <string name="find_title">Find your box</string>
     <string name="find_subtitle">Clairbox looks on your Wi-Fi for boxes with debugging on. Only this phone talks to your box: nothing goes through the Internet.</string>
@@ -72,6 +72,30 @@
     <string name="connect_accept_step3">Choose OK (or Allow) with the remote.</string>
     <string name="connect_wrong_box_title">This is another box</string>
     <string name="connect_wrong_box_body">This box is not the one you chose in History, so nothing will be undone on it. Close access, then choose the right box.</string>
+    <string name="action_pair_with_code">Pair with a code</string>
+    <string name="find_pair_title">Android 11 or newer with Wireless debugging?</string>
+    <string name="find_pair_body">Boxes that use Wireless debugging are not found by the search. Pair the phone with the code shown on the TV.</string>
+    <string name="pair_title">Pair with a code</string>
+    <string name="pair_subtitle">Wireless debugging, Android 11 and later. Needed only once for this phone.</string>
+    <string name="pair_window_title">In the pairing window</string>
+    <string name="pair_address_label">Pairing address (IP address &amp; Port)</string>
+    <string name="pair_address_placeholder">192.168.1.20:37123</string>
+    <string name="pair_code_label">6-digit code</string>
+    <string name="pair_code_placeholder">123456</string>
+    <string name="pair_connection_title">On the Wireless debugging screen</string>
+    <string name="pair_connection_where">The Wireless debugging screen itself shows an “IP address &amp; Port”, with another port: the phone connects there once paired.</string>
+    <string name="pair_connection_label">Connection address</string>
+    <string name="pair_connection_placeholder">192.168.1.20:41005</string>
+    <string name="pair_error_address">Type the address with its port, as the TV shows it: 192.168.1.20:37123.</string>
+    <string name="pair_error_code">The code has 6 digits.</string>
+    <string name="pair_action">Pair and connect</string>
+    <string name="pair_working">Pairing with the box…</string>
+    <string name="pair_problem_wrong_code_title">The code does not match</string>
+    <string name="pair_problem_wrong_code_body">Check the 6 digits shown on the TV. If the pairing window closed, open “Pair device with pairing code” again: the TV shows a new code and a new port.</string>
+    <string name="pair_problem_window_closed_title">The pairing window is closed</string>
+    <string name="pair_problem_window_closed_body">Nothing answers at this address. On the TV, open “Pair device with pairing code” again, then type the code and the address it shows now. Keep the window open while the phone pairs.</string>
+    <string name="pair_problem_failed_title">Pairing did not work</string>
+    <string name="pair_problem_failed_body">Try again. If it keeps failing, turn Wireless debugging off and on again on the TV.</string>
     <string name="problem_debugging_off_title">Debugging is off on the box</string>
     <string name="problem_debugging_off_body">The box is there, but it does not accept connections. Turn on USB debugging (or Network debugging) in its Developer options, then try again.</string>
     <string name="problem_unreachable_title">The box cannot be reached</string>
@@ -81,7 +105,7 @@
     <string name="problem_refused_title">Refused on the TV</string>
     <string name="problem_refused_body">The request was refused on the TV. Try again and choose OK (or Allow), with “Always allow from this computer” ticked.</string>
     <string name="problem_pairing_title">This box asks for a pairing code</string>
-    <string name="problem_pairing_body">This box uses wireless debugging (Android 11 and later), which needs a 6-digit pairing code. The phone app does not support it yet: it is coming soon. Turn on USB debugging instead, or use the Clairbox desktop app.</string>
+    <string name="problem_pairing_body">This box uses wireless debugging (Android 11 and later) and does not know this phone yet. Pair it once with the 6-digit code shown on the TV; after that, it connects without a code.</string>
     <string name="problem_no_answer_title">The box stopped answering</string>
     <string name="problem_no_answer_body">The box did not answer in time. Check that it is awake, then try again.</string>
     <string name="problem_unexpected_title">Unexpected answer</string>
@@ -307,5 +331,10 @@
         <item>Select the first line (Fire TV, or your device’s name) and press OK 7 times, until the TV says that you are now a developer.</item>
         <item>Press Back: Developer options now appears in My Fire TV. Open it.</item>
         <item>Select ADB debugging so that it shows ON, and confirm.</item>
+    </string-array>
+    <string-array name="pair_steps">
+        <item>On the TV, open Developer options, then Wireless debugging, and turn it on.</item>
+        <item>Choose “Pair device with pairing code”. Leave this window open until the phone is paired.</item>
+        <item>Type below the code and the “IP address &amp; Port” shown in that window.</item>
     </string-array>
 </resources>
