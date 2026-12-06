@@ -52,6 +52,8 @@ class AdbPairingTest {
         val paired = AdbPairing.pair("127.0.0.1", box.port, "482913", keyStore, fastTimeouts)
 
         assertEquals("adb-FAKE1234-AbCdEf", paired.deviceGuid)
+        // Like adb, the phone is done once it has the box's PeerInfo; the box handles ours just after.
+        waitUntil { box.pairedKeys.isNotEmpty() }
         assertEquals(listOf(sharedKey.publicKeyLine()), box.pairedKeys.toList())
         assertTrue(sharedKey.publicKeyLine().endsWith(" ${AdbKeyPair.KEY_NAME}"))
         assertEquals(0, box.wrongCodes.get())
@@ -65,6 +67,7 @@ class AdbPairingTest {
         AdbPairing.pair("127.0.0.1", box.port, "482913", keyStore, fastTimeouts)
 
         val saved = assertNotNull(keyStore.load())
+        waitUntil { box.pairedKeys.isNotEmpty() }
         assertEquals(listOf(saved.publicKeyLine()), box.pairedKeys.toList())
     }
 
@@ -157,6 +160,7 @@ class AdbPairingTest {
         }
 
         AdbPairing.pair("127.0.0.1", pairing.port, "135790", keyStore, fastTimeouts)
+        waitUntil { pairing.pairedKeys.isNotEmpty() }
         // adbd stores the received key line in adb_keys; the TLS port then trusts it.
         val line = pairing.pairedKeys.single()
         box.knownKeys += AdbKeyPair.decodeAndroidPublicKey(java.util.Base64.getDecoder().decode(line.substringBefore(' '))).modulus
