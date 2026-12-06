@@ -230,11 +230,48 @@ class AdbConnectionTest {
     }
 
     @Test
-    fun `box asking for TLS means pairing is required`() = runBlocking<Unit> {
+    fun `box asking for TLS without knowing the key means pairing is required`() = runBlocking<Unit> {
         val box = fake(requireTls = true)
 
         assertFailsWith<AdbException.PairingRequired> { connect(box) }
         assertIs<AdbConnectionState.Failed>(states.last())
+        assertEquals(1, box.tlsRejections.get())
+        assertEquals(listOf(sharedKey.publicKey.modulus), box.clientCertificateKeys.toList())
+        assertEquals(0, box.publicKeyPrompts.get(), "no RSA prompt over TLS")
+    }
+
+    @Test
+    fun `paired box connects over TLS with the stored key and runs commands`() = runBlocking<Unit> {
+        val box = fake(
+            banner = "device::ro.product.model=Chromecast;ro.build.version.sdk=34;features=shell_v2,cmd",
+            requireTls = true,
+        )
+        box.knownKeys += sharedKey.publicKey.modulus // paired before
+        box.scripts["getprop ro.build.version.sdk"] = FakeAdbd.Script(stdout = "34\n")
+        box.scripts["cat big"] = FakeAdbd.Script(stdout = "x".repeat(20_000))
+
+        connect(box).use { connection ->
+            assertTrue(connection.isTls)
+            assertEquals("Chromecast", connection.banner.model)
+            val result = connection.shell(shell("getprop", "ro.build.version.sdk"))
+            assertEquals("34\n", result.output)
+            assertEquals(0, result.exitCode)
+            assertEquals(20_000, connection.shell(shell("cat", "big")).output.length)
+        }
+
+        assertEquals(1, box.tlsSessions.get())
+        assertEquals(listOf(sharedKey.publicKey.modulus), box.clientCertificateKeys.toList())
+        assertEquals(0, box.publicKeyPrompts.get())
+        assertEquals(0, box.signaturesAccepted.get() + box.signaturesRejected.get(), "no AUTH over TLS")
+        assertEquals(listOf(AdbConnectionState.Connecting), states.take(1))
+        assertIs<AdbConnectionState.Connected>(states.last())
+    }
+
+    @Test
+    fun `legacy boxes never see TLS`() = runBlocking<Unit> {
+        val box = fake()
+        connect(box).use { connection -> assertFalse(connection.isTls) }
+        assertEquals(0, box.tlsSessions.get() + box.tlsRejections.get())
     }
 
     @Test

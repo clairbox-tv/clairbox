@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import tv.clairbox.android.connect.AdbBoxConnector
 import tv.clairbox.android.connect.ConnectAction
 import tv.clairbox.android.connect.ConnectProblem
+import tv.clairbox.android.connect.PairProblem
 import tv.clairbox.android.data.CatalogLoad
 import tv.clairbox.android.data.KnownBox
 import tv.clairbox.android.scan.AddressParseResult
@@ -31,6 +32,7 @@ import tv.clairbox.android.setup.GroupedPlan
 import tv.clairbox.android.setup.PlanItem
 import tv.clairbox.android.setup.PlanItems
 import tv.clairbox.core.adb.AdbSession
+import tv.clairbox.core.adb.pairing.WirelessDebuggingHints
 import tv.clairbox.core.devices.DeviceProfiler
 import tv.clairbox.core.recipes.DeviceIdentity
 import tv.clairbox.core.recipes.RecipeEngine
@@ -73,6 +75,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     private var scanJob: Job? = null
     private var connectJob: Job? = null
+    private var pairJob: Job? = null
     private var countdownJob: Job? = null
     private var workJob: Job? = null
 
@@ -312,6 +315,10 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
                 connectJob?.cancel()
                 _state.update { it.copy(screen = Screen.FIND, connect = ConnectState.Idle) }
             }
+            ConnectAction.PAIR_WITH_CODE -> {
+                connectJob?.cancel()
+                openPairing()
+            }
         }
     }
 
@@ -319,6 +326,87 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         connectJob?.cancel()
         countdownJob?.cancel()
         _state.update { it.copy(screen = Screen.FIND, connect = ConnectState.Idle) }
+    }
+
+    // endregion
+
+    // region Pair (Android 11+ wireless debugging)
+
+    /**
+     * Shows "Pair with a code". After a box refused the phone over TLS, its address is kept: the host fills both
+     * fields, and its port is the connection port (the pairing port is another one, shown in the pairing window).
+     */
+    fun openPairing() {
+        scanJob?.cancel()
+        _state.update { state ->
+            val target = state.target
+            val hostPrefix = target?.let { "${it.host}:" }.orEmpty()
+            val connection = when {
+                target == null -> ""
+                target.port != BoxAddress.DEFAULT_PORT -> target.serial
+                else -> hostPrefix
+            }
+            val scan = if (state.scan.status == ScanStatus.SCANNING) state.scan.copy(status = ScanStatus.DONE) else state.scan
+            state.copy(
+                screen = Screen.PAIR,
+                scan = scan,
+                connect = ConnectState.Idle,
+                pair = PairState(pairingAddress = hostPrefix, connectionAddress = connection),
+            )
+        }
+    }
+
+    fun updatePairingAddress(text: String) = updatePair(PairField.PAIRING_ADDRESS) { it.copy(pairingAddress = text.take(MAX_ADDRESS_LENGTH)) }
+
+    fun updatePairingCode(text: String) = updatePair(PairField.CODE) { it.copy(code = text.take(MAX_CODE_LENGTH)) }
+
+    fun updateConnectionAddress(text: String) =
+        updatePair(PairField.CONNECTION_ADDRESS) { it.copy(connectionAddress = text.take(MAX_ADDRESS_LENGTH)) }
+
+    private fun updatePair(field: PairField, change: (PairState) -> PairState) {
+        _state.update { state ->
+            if (state.pair.working) return@update state
+            val pair = change(state.pair)
+            state.copy(pair = pair.copy(invalid = pair.invalid - field, problem = null))
+        }
+    }
+
+    /** Pairs with the code, then connects to the connection address (no prompt on the TV: the phone is paired). */
+    fun pairAndConnect() {
+        val pair = _state.value.pair
+        if (pair.working) return
+        val pairing = WirelessDebuggingHints.parseAddress(pair.pairingAddress)
+        val code = WirelessDebuggingHints.parseCode(pair.code)
+        val connection = WirelessDebuggingHints.parseAddress(pair.connectionAddress)
+        val invalid = buildSet {
+            if (pairing == null) add(PairField.PAIRING_ADDRESS)
+            if (code == null) add(PairField.CODE)
+            if (connection == null) add(PairField.CONNECTION_ADDRESS)
+        }
+        if (pairing == null || code == null || connection == null) {
+            _state.update { it.copy(pair = it.pair.copy(invalid = invalid, problem = null)) }
+            return
+        }
+        _state.update { it.copy(pair = it.pair.copy(invalid = emptySet(), working = true, problem = null)) }
+        pairJob?.cancel()
+        pairJob = viewModelScope.launch {
+            try {
+                deps.pairer.pair(BoxAddress(pairing.host, pairing.port), code)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(pair = it.pair.copy(working = false, problem = PairProblem.from(e))) }
+                return@launch
+            }
+            _state.update { it.copy(pair = it.pair.copy(working = false, code = "")) }
+            connectTo(BoxAddress(connection.host, connection.port))
+        }
+    }
+
+    /** Leaves "Pair with a code" for the search screen; a pairing under way is abandoned. */
+    fun cancelPairing() {
+        pairJob?.cancel()
+        _state.update { it.copy(screen = Screen.FIND, pair = it.pair.copy(working = false, problem = null)) }
     }
 
     // endregion
@@ -676,6 +764,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
                 openHistory()
             }
             BackTarget.FIND -> cancelConnect()
+            BackTarget.FIND_FROM_PAIR -> cancelPairing()
             BackTarget.LEAVE_DIALOG -> requestLeave()
             BackTarget.BOX -> _state.update { it.copy(screen = Screen.BOX) }
             BackTarget.CLOSE -> goToClose()
@@ -684,7 +773,9 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    private enum class BackTarget { EXIT, STAY, PREPARE, HISTORY, FIND, LEAVE_DIALOG, BOX, CLOSE, FINISH, ABOUT_RETURN }
+    private enum class BackTarget {
+        EXIT, STAY, PREPARE, HISTORY, FIND, FIND_FROM_PAIR, LEAVE_DIALOG, BOX, CLOSE, FINISH, ABOUT_RETURN,
+    }
 
     private fun backTarget(state: UiState): BackTarget = when (state.screen) {
         Screen.LOADING, Screen.WELCOME, Screen.PREPARE -> BackTarget.EXIT
@@ -692,6 +783,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         Screen.HISTORY -> BackTarget.PREPARE
         Screen.ABOUT -> BackTarget.ABOUT_RETURN
         Screen.FIND -> if (state.purpose is Purpose.Undo) BackTarget.HISTORY else BackTarget.PREPARE
+        Screen.PAIR -> BackTarget.FIND_FROM_PAIR
         Screen.CONNECT -> when (state.connect) {
             ConnectState.Reading, ConnectState.WrongBox -> if (session != null) BackTarget.LEAVE_DIALOG else BackTarget.FIND
             else -> BackTarget.FIND
@@ -725,6 +817,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     companion object {
         private const val ONE_SECOND_MS = 1_000L
         private const val MAX_ADDRESS_LENGTH = 32
+        private const val MAX_CODE_LENGTH = 12
 
         /** Shown when the undo itself could not run (connection lost): everything stays in History. */
         private val FAILED_ROLLBACK = RollbackReport(0, listOf("connection"))

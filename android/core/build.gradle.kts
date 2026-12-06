@@ -20,6 +20,9 @@ dependencies {
     implementation(libs.coroutines.core)
     implementation(libs.serialization.json)
     implementation(libs.bouncycastle)
+    // TLS 1.3 for wireless debugging (Android 8 and 9 have no TLS 1.3), used through its low-level API only.
+    implementation(libs.bouncycastle.tls)
+    implementation(libs.bouncycastle.pkix)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

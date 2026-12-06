@@ -2,6 +2,7 @@ package tv.clairbox.android
 
 import kotlinx.coroutines.CoroutineScope
 import tv.clairbox.android.connect.BoxConnector
+import tv.clairbox.android.connect.BoxPairer
 import tv.clairbox.android.data.AppSettings
 import tv.clairbox.android.data.CatalogSource
 import tv.clairbox.android.scan.LocalNetwork
@@ -16,6 +17,8 @@ class AppDependencies(
     val edition: CatalogEdition,
     val catalogSource: CatalogSource,
     val connector: BoxConnector,
+    /** Pairs with boxes that use wireless debugging (Android 11+), with the same key as [connector]. */
+    val pairer: BoxPairer,
     val probe: PortProbe,
     val network: LocalNetwork,
     val journal: JournalStore,

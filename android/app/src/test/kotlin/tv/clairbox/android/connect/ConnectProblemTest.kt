@@ -23,16 +23,29 @@ class ConnectProblemTest {
     }
 
     @Test
+    fun `each pairing failure maps to its problem`() {
+        val cases = mapOf(
+            AdbException.PairingFailed(wrongCode = true, detail = "wrong") to PairProblem.WRONG_CODE,
+            AdbException.PairingFailed(wrongCode = false, detail = "tls") to PairProblem.FAILED,
+            AdbException.ConnectionRefused("192.168.1.20", 37123) to PairProblem.WINDOW_CLOSED,
+            AdbException.Unreachable("192.168.1.20", 37123) to PairProblem.UNREACHABLE,
+            AdbException.Timeout("pairing") to PairProblem.NO_ANSWER,
+            AdbException.ConnectionLost() to PairProblem.FAILED,
+        )
+        cases.forEach { (error, problem) -> assertEquals(error.javaClass.simpleName, problem, PairProblem.from(error)) }
+    }
+
+    @Test
     fun `anything else is unknown`() {
         assertEquals(ConnectProblem.UNKNOWN, ConnectProblem.from(IOException("disk")))
         assertEquals(ConnectProblem.UNKNOWN, ConnectProblem.from(IllegalStateException()))
     }
 
     @Test
-    fun `every problem offers at least one action, and debugging off points to the guide`() {
+    fun `every problem offers at least one action, debugging off points to the guide, TLS to pairing`() {
         ConnectProblem.entries.forEach { assertTrue(it.name, it.actions.isNotEmpty()) }
         assertEquals(ConnectAction.OPEN_GUIDE, ConnectProblem.DEBUGGING_OFF.primaryAction)
-        assertEquals(ConnectAction.OPEN_GUIDE, ConnectProblem.PAIRING_REQUIRED.primaryAction)
+        assertEquals(ConnectAction.PAIR_WITH_CODE, ConnectProblem.PAIRING_REQUIRED.primaryAction)
         assertEquals(ConnectAction.RETRY, ConnectProblem.NOT_ACCEPTED_IN_TIME.primaryAction)
         assertTrue(ConnectAction.CHANGE_ADDRESS in ConnectProblem.UNREACHABLE.actions)
     }

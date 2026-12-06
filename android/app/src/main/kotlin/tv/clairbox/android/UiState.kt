@@ -1,6 +1,7 @@
 package tv.clairbox.android
 
 import tv.clairbox.android.connect.ConnectProblem
+import tv.clairbox.android.connect.PairProblem
 import tv.clairbox.android.data.KnownBox
 import tv.clairbox.android.scan.AddressError
 import tv.clairbox.android.scan.BoxAddress
@@ -28,6 +29,7 @@ enum class Screen {
     ABOUT,
     PREPARE,
     FIND,
+    PAIR,
     CONNECT,
     BOX,
     REVIEW,
@@ -41,7 +43,7 @@ enum class Screen {
         get() = when (this) {
             PREPARE -> 1
             FIND -> 2
-            CONNECT -> 3
+            PAIR, CONNECT -> 3
             BOX, REVIEW -> 4
             APPLY, UNDO -> 5
             CLOSE -> 6
@@ -97,6 +99,24 @@ sealed interface ConnectState {
     /** Connected, but it is not the box chosen in History. */
     data object WrongBox : ConnectState
 }
+
+/** The "Pair with a code" form fields that were refused. */
+enum class PairField { PAIRING_ADDRESS, CODE, CONNECTION_ADDRESS }
+
+/**
+ * Pairing with a code (Android 11+ wireless debugging): what the user typed from the TV, the fields refused, and the
+ * last failure. [working] while the phone pairs.
+ */
+data class PairState(
+    /** "IP address & Port" of the "Pair device with pairing code" window. */
+    val pairingAddress: String = "",
+    val code: String = "",
+    /** "IP address & Port" of the Wireless debugging screen, used to connect once paired. */
+    val connectionAddress: String = "",
+    val invalid: Set<PairField> = emptySet(),
+    val working: Boolean = false,
+    val problem: PairProblem? = null,
+)
 
 /** The connected box. */
 data class BoxInfo(val address: BoxAddress, val profile: DeviceProfile, val deviceId: String)
@@ -189,6 +209,7 @@ data class UiState(
     val scan: ScanState = ScanState(),
     val manualAddress: String = "",
     val manualError: AddressError? = null,
+    val pair: PairState = PairState(),
     val target: BoxAddress? = null,
     val connect: ConnectState = ConnectState.Idle,
     val box: BoxInfo? = null,

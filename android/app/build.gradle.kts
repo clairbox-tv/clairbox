@@ -50,9 +50,13 @@ android {
         resources {
             excludes += setOf(
                 "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/versions/17/OSGI-INF/MANIFEST.MF",
+                "META-INF/versions/9/module-info.class",
                 "META-INF/{AL2.0,LGPL2.1}",
                 "META-INF/DEPENDENCIES",
             )
+            // The BouncyCastle jars (prov, tls, pkix, util) all carry the same licence file: keep one.
+            pickFirsts += setOf("META-INF/LICENSE.md")
         }
     }
 

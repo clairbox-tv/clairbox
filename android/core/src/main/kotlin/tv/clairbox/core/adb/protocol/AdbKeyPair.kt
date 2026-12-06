@@ -34,11 +34,14 @@ public class AdbKeyPair private constructor(
     /** The public key in the 524-byte format adbd stores in `adb_keys` (see [encodeAndroidPublicKey]). */
     public fun androidPublicKey(): ByteArray = encodeAndroidPublicKey(publicKey)
 
-    /** Payload of AUTH RSAPUBLICKEY: base64 of [androidPublicKey], a space, the key name and a NUL byte. */
-    internal fun authPublicKeyPayload(): ByteArray {
-        val text = Base64.getEncoder().encodeToString(androidPublicKey()) + " " + KEY_NAME
-        return text.toByteArray(Charsets.US_ASCII) + 0.toByte()
-    }
+    /**
+     * The public key line adb stores in `adb_keys`: base64 of [androidPublicKey], a space and the key name. Sent as
+     * is in pairing (PeerInfo), and with a trailing NUL in AUTH RSAPUBLICKEY.
+     */
+    public fun publicKeyLine(): String = Base64.getEncoder().encodeToString(androidPublicKey()) + " " + KEY_NAME
+
+    /** Payload of AUTH RSAPUBLICKEY: [publicKeyLine] and a NUL byte. */
+    internal fun authPublicKeyPayload(): ByteArray = publicKeyLine().toByteArray(Charsets.US_ASCII) + 0.toByte()
 
     /**
      * Signs an AUTH token the way adbd checks it: the 20 token bytes are treated as an already computed SHA-1

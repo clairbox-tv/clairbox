@@ -40,8 +40,8 @@
     <string name="guide_google_tv_examples">Chromecast avec Google TV, Google TV Streamer, TV Google TV</string>
     <string name="guide_android_tv_examples">Xiaomi Mi Box, box et TV Android TV sans l’accueil Google TV</string>
     <string name="guide_fire_tv_examples">Fire TV Stick, Fire TV Cube, TV Fire TV</string>
-    <string name="guide_google_tv_note">Utilisez le Débogage USB. Le Débogage sans fil (avec un code d’association à 6 chiffres) n’est pas encore pris en charge par l’appli téléphone.</string>
-    <string name="guide_android_tv_note">Si votre box propose aussi le Débogage réseau, activez-le. Le Débogage sans fil avec code d’association n’est pas encore pris en charge par l’appli téléphone.</string>
+    <string name="guide_google_tv_note">Android 11 ou plus récent : le Débogage sans fil (dans Options pour les développeurs) fonctionne aussi. À l’étape suivante, choisissez « Associer avec un code » et tapez le code à 6 chiffres affiché sur la TV. Il ne sert qu’une fois.</string>
+    <string name="guide_android_tv_note">Si votre box propose aussi le Débogage réseau, activez-le. Android 11 ou plus récent : le Débogage sans fil fonctionne aussi. À l’étape suivante, choisissez « Associer avec un code » et tapez le code à 6 chiffres affiché sur la TV. Il ne sert qu’une fois.</string>
     <string name="guide_fire_tv_note">Si un code PIN est demandé à l’ouverture de Ma Fire TV, tapez votre code de contrôle parental.</string>
     <string name="find_title">Trouvez votre box</string>
     <string name="find_subtitle">Clairbox cherche sur votre Wi-Fi les box dont le débogage est activé. Seul ce téléphone parle à votre box : rien ne passe par Internet.</string>
@@ -71,6 +71,30 @@
     <string name="connect_accept_step3">Choisissez OK (ou Autoriser) avec la télécommande.</string>
     <string name="connect_wrong_box_title">C’est une autre box</string>
     <string name="connect_wrong_box_body">Cette box n’est pas celle choisie dans l’Historique : rien n’y sera annulé. Fermez l’accès, puis choisissez la bonne box.</string>
+    <string name="action_pair_with_code">Associer avec un code</string>
+    <string name="find_pair_title">Android 11 ou plus récent avec le Débogage sans fil ?</string>
+    <string name="find_pair_body">Les box qui utilisent le Débogage sans fil ne sont pas trouvées par la recherche. Associez le téléphone avec le code affiché sur la TV.</string>
+    <string name="pair_title">Associer avec un code</string>
+    <string name="pair_subtitle">Débogage sans fil, Android 11 et plus récent. Une seule fois pour ce téléphone.</string>
+    <string name="pair_window_title">Dans la fenêtre d’association</string>
+    <string name="pair_address_label">Adresse d’association (Adresse IP et port)</string>
+    <string name="pair_address_placeholder">192.168.1.20:37123</string>
+    <string name="pair_code_label">Code à 6 chiffres</string>
+    <string name="pair_code_placeholder">123456</string>
+    <string name="pair_connection_title">Sur l’écran Débogage sans fil</string>
+    <string name="pair_connection_where">L’écran Débogage sans fil affiche lui aussi une « Adresse IP et port », avec un autre port : le téléphone s’y connecte une fois associé.</string>
+    <string name="pair_connection_label">Adresse de connexion</string>
+    <string name="pair_connection_placeholder">192.168.1.20:41005</string>
+    <string name="pair_error_address">Tapez l’adresse avec son port, comme sur la TV : 192.168.1.20:37123.</string>
+    <string name="pair_error_code">Le code a 6 chiffres.</string>
+    <string name="pair_action">Associer et se connecter</string>
+    <string name="pair_working">Association avec la box…</string>
+    <string name="pair_problem_wrong_code_title">Le code ne correspond pas</string>
+    <string name="pair_problem_wrong_code_body">Vérifiez les 6 chiffres affichés sur la TV. Si la fenêtre d’association s’est fermée, rouvrez « Associer l’appareil avec un code d’association » : la TV affiche un nouveau code et un nouveau port.</string>
+    <string name="pair_problem_window_closed_title">La fenêtre d’association est fermée</string>
+    <string name="pair_problem_window_closed_body">Rien ne répond à cette adresse. Sur la TV, rouvrez « Associer l’appareil avec un code d’association », puis tapez le code et l’adresse affichés maintenant. Gardez la fenêtre ouverte pendant l’association.</string>
+    <string name="pair_problem_failed_title">L’association n’a pas abouti</string>
+    <string name="pair_problem_failed_body">Réessayez. Si cela échoue encore, désactivez puis réactivez le Débogage sans fil sur la TV.</string>
     <string name="problem_debugging_off_title">Le débogage est désactivé sur la box</string>
     <string name="problem_debugging_off_body">La box est là, mais elle refuse les connexions. Activez le Débogage USB (ou le Débogage réseau) dans ses Options pour les développeurs, puis réessayez.</string>
     <string name="problem_unreachable_title">La box est injoignable</string>
@@ -80,7 +104,7 @@
     <string name="problem_refused_title">Refusé sur la TV</string>
     <string name="problem_refused_body">La demande a été refusée sur la TV. Réessayez et choisissez OK (ou Autoriser), avec « Toujours autoriser sur cet ordinateur » coché.</string>
     <string name="problem_pairing_title">Cette box demande un code d’association</string>
-    <string name="problem_pairing_body">Cette box utilise le débogage sans fil (Android 11 et plus récent), qui demande un code d’association à 6 chiffres. L’appli téléphone ne le prend pas encore en charge : c’est pour bientôt. Activez plutôt le Débogage USB, ou utilisez l’appli Clairbox pour ordinateur.</string>
+    <string name="problem_pairing_body">Cette box utilise le débogage sans fil (Android 11 et plus récent) et ne connaît pas encore ce téléphone. Associez-le une fois avec le code à 6 chiffres affiché sur la TV ; ensuite, il se connecte sans code.</string>
     <string name="problem_no_answer_title">La box ne répond plus</string>
     <string name="problem_no_answer_body">La box n’a pas répondu à temps. Vérifiez qu’elle n’est pas en veille, puis réessayez.</string>
     <string name="problem_unexpected_title">Réponse inattendue</string>
@@ -316,5 +340,10 @@
         <item>Sélectionnez la première ligne (Fire TV, ou le nom de votre appareil) et appuyez 7 fois sur OK, jusqu’au message indiquant que vous êtes développeur.</item>
         <item>Faites Retour : Options pour les développeurs apparaît dans Ma Fire TV. Ouvrez-le.</item>
         <item>Sélectionnez Débogage ADB pour qu’il affiche ACTIVÉ, puis confirmez.</item>
+    </string-array>
+    <string-array name="pair_steps">
+        <item>Sur la TV, ouvrez Options pour les développeurs, puis Débogage sans fil, et activez-le.</item>
+        <item>Choisissez « Associer l’appareil avec un code d’association ». Laissez cette fenêtre ouverte jusqu’à la fin de l’association.</item>
+        <item>Tapez ci-dessous le code et l’« Adresse IP et port » affichés dans cette fenêtre.</item>
     </string-array>
 </resources>

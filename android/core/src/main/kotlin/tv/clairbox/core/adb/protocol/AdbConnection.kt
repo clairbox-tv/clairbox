@@ -13,8 +13,10 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration
 
 /**
- * An authenticated ADB session with one box over the network (legacy ADB over TCP, port 5555), speaking the ADB wire
- * protocol directly: no adb binary is needed.
+ * An authenticated ADB session with one box over the network, speaking the ADB wire protocol directly: no adb binary
+ * is needed. Both kinds of network debugging work: legacy ADB over TCP (port 5555, RSA prompt on the TV) and Android
+ * 11+ wireless debugging (random port, TLS 1.3, once the phone was paired with
+ * [tv.clairbox.core.adb.pairing.AdbPairing]).
  *
  * Create it with [connect]. Commands run one at a time; each opens its own stream. Use it from any coroutine: all
  * network work runs on [Dispatchers.IO].
@@ -39,6 +41,9 @@ public class AdbConnection private constructor(
 
     /** False once the connection was closed or lost. */
     public val isOpen: Boolean get() = transport.isOpen
+
+    /** True when the box asked for TLS (wireless debugging) and the session is encrypted. */
+    public val isTls: Boolean get() = transport.isTls
 
     /** Runs [command] with the default command timeout of [AdbTimeouts.command]. */
     override suspend fun shell(command: List<ShellToken>): ShellResult = shell(command, timeouts.command)
@@ -191,10 +196,14 @@ public class AdbConnection private constructor(
          * [AdbConnectionState.WaitingForApproval] and we wait up to [AdbTimeouts.approval] for the box's answer.
          * [onState] is called on a background thread; it must not block.
          *
+         * Wireless debugging (Android 11+): the box answers our CNXN with A_STLS. We answer A_STLS, run a TLS 1.3
+         * handshake with a certificate made from the same key, and the box sends its CNXN over TLS. There is no prompt:
+         * the box accepts the key only if it was paired before (see [tv.clairbox.core.adb.pairing.AdbPairing]).
+         *
          * @throws AdbException.ConnectionRefused network debugging is off on the box.
          * @throws AdbException.Unreachable the box cannot be reached.
          * @throws AdbException.NotApproved the user refused or did not answer the prompt.
-         * @throws AdbException.PairingRequired the box only accepts TLS (wireless debugging with pairing).
+         * @throws AdbException.PairingRequired the box uses wireless debugging and does not know this phone's key.
          * @throws AdbException.Timeout the box stopped answering during the handshake.
          * @throws AdbException.ProtocolError the box sent something unexpected.
          * @throws AdbException.ConnectionLost the connection dropped during the handshake.
@@ -242,12 +251,19 @@ public class AdbConnection private constructor(
             )
             var signatureSent = false
             var waitingForApproval = false
+            var tls = false
             while (true) {
                 val message = try {
                     transport.receive(if (waitingForApproval) timeouts.approval else timeouts.handshake)
                 } catch (e: AdbException.ConnectionLost) {
-                    // A box that drops the connection while its prompt is shown has been told "no".
-                    if (waitingForApproval) throw AdbException.NotApproved(timedOut = false) else throw e
+                    when {
+                        // A box that drops the connection while its prompt is shown has been told "no".
+                        waitingForApproval -> throw AdbException.NotApproved(timedOut = false)
+                        // TLS 1.3 tells the client nothing during the handshake when the server refuses its
+                        // certificate: the refusal (an alert, or a closed socket) comes instead of the box's CNXN.
+                        tls -> throw AdbException.PairingRequired(e)
+                        else -> throw e
+                    }
                 } ?: throw if (waitingForApproval) {
                     AdbException.NotApproved(timedOut = true)
                 } else {
@@ -261,6 +277,8 @@ public class AdbConnection private constructor(
                         return DeviceBanner.parse(String(message.payload, Charsets.UTF_8))
                     }
                     AdbProtocol.A_AUTH -> {
+                        // adbd never sends AUTH in TLS mode (the certificate is the authentication).
+                        if (tls) throw AdbException.ProtocolError("AUTH over TLS.")
                         if (message.arg0 != AdbProtocol.AUTH_TOKEN) {
                             throw AdbException.ProtocolError("Unexpected AUTH type ${message.arg0}.")
                         }
@@ -289,9 +307,13 @@ public class AdbConnection private constructor(
                             }
                         }
                     }
-                    // Android 11+ wireless debugging: a TLS upgrade would start here (reply STLS, wrap the socket,
-                    // then continue the loop). Not supported yet.
-                    AdbProtocol.A_STLS -> throw AdbException.PairingRequired()
+                    // Android 11+ wireless debugging: answer STLS, secure the socket, then the box sends its CNXN.
+                    AdbProtocol.A_STLS -> {
+                        if (tls || signatureSent) throw AdbException.ProtocolError("Unexpected STLS.")
+                        transport.send(AdbMessage(AdbProtocol.A_STLS, AdbProtocol.STLS_VERSION, 0))
+                        transport.upgradeToTls(keyPair, timeouts.handshake)
+                        tls = true
+                    }
                     else -> throw AdbException.ProtocolError(
                         "Unexpected ${AdbProtocol.commandName(message.command)} during the handshake.",
                     )

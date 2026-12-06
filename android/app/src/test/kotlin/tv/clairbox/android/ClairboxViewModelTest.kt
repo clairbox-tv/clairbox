@@ -18,6 +18,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import tv.clairbox.android.connect.BoxConnector
+import tv.clairbox.android.connect.BoxPairer
+import tv.clairbox.android.connect.PairProblem
 import tv.clairbox.android.connect.ConnectAction
 import tv.clairbox.android.connect.ConnectProblem
 import tv.clairbox.android.connect.ConnectedBox
@@ -54,6 +56,12 @@ class ClairboxViewModelTest {
     private var boxOpen = true
     private var connectError: Exception? = null
     private var connections = 0
+    private val connectedTo = ArrayList<BoxAddress>()
+
+    /** Pairing: the code the fake box shows, the attempts seen, and an error to throw instead. */
+    private val tvCode = "482913"
+    private val pairings = ArrayList<Pair<BoxAddress, String>>()
+    private var pairError: Exception? = null
 
     @Before
     fun setUp() {
@@ -76,8 +84,17 @@ class ClairboxViewModelTest {
             connector = object : BoxConnector {
                 override suspend fun connect(address: BoxAddress, onApprovalNeeded: () -> Unit): ConnectedBox {
                     connections++
+                    connectedTo += address
                     connectError?.let { throw it }
                     return ConnectedBox(address, box)
+                }
+            },
+            pairer = object : BoxPairer {
+                override suspend fun pair(address: BoxAddress, code: String): String {
+                    pairings += address to code
+                    pairError?.let { throw it }
+                    if (code != tvCode) throw AdbException.PairingFailed(wrongCode = true, detail = "wrong")
+                    return "adb-FAKE-123"
                 }
             },
             probe = FakeProbe { host, port, _ -> boxOpen && host == "192.168.1.20" && port == 5555 },
@@ -189,6 +206,81 @@ class ClairboxViewModelTest {
 
         model.onConnectAction(ConnectAction.OPEN_GUIDE)
         assertEquals(Screen.PREPARE, model.state.value.screen)
+    }
+
+    @Test
+    fun `a box asking for pairing leads to the code form, then pairs and connects`() = runTest(dispatcher) {
+        settings.welcomeAccepted = true
+        connectError = AdbException.PairingRequired()
+        val model = model()
+        model.connectTo(BoxAddress("192.168.1.20", 41005))
+        advanceUntilIdle()
+        assertEquals(ConnectState.Failed(ConnectProblem.PAIRING_REQUIRED), model.state.value.connect)
+
+        model.onConnectAction(ConnectAction.PAIR_WITH_CODE)
+        var state = model.state.value
+        assertEquals(Screen.PAIR, state.screen)
+        assertEquals("192.168.1.20:", state.pair.pairingAddress)
+        assertEquals("192.168.1.20:41005", state.pair.connectionAddress)
+
+        model.updatePairingAddress("192.168.1.20:37123")
+        model.updatePairingCode("482 913")
+        connectError = null
+        model.pairAndConnect()
+        advanceUntilIdle()
+
+        assertEquals(listOf(BoxAddress("192.168.1.20", 37123) to "482913"), pairings)
+        state = model.state.value
+        assertEquals(BoxAddress("192.168.1.20", 41005), connectedTo.last())
+        assertEquals(Screen.BOX, state.screen)
+        assertEquals("", state.pair.code)
+        assertFalse(state.pair.working)
+    }
+
+    @Test
+    fun `pairing fields are checked before anything is sent`() = runTest(dispatcher) {
+        settings.welcomeAccepted = true
+        val model = model()
+        model.boxIsReady()
+        advanceUntilIdle()
+        model.openPairing()
+        assertEquals(Screen.PAIR, model.state.value.screen)
+
+        model.updatePairingAddress("192.168.1.20")
+        model.updatePairingCode("12345")
+        model.pairAndConnect()
+
+        assertEquals(setOf(PairField.PAIRING_ADDRESS, PairField.CODE, PairField.CONNECTION_ADDRESS), model.state.value.pair.invalid)
+        assertTrue(pairings.isEmpty())
+        model.updatePairingCode("123456")
+        assertEquals(setOf(PairField.PAIRING_ADDRESS, PairField.CONNECTION_ADDRESS), model.state.value.pair.invalid)
+
+        model.back()
+        assertEquals(Screen.FIND, model.state.value.screen)
+    }
+
+    @Test
+    fun `a wrong code is explained and the user stays on the form`() = runTest(dispatcher) {
+        settings.welcomeAccepted = true
+        val model = model()
+        model.openPairing()
+        model.updatePairingAddress("192.168.1.20:37123")
+        model.updatePairingCode("111111")
+        model.updateConnectionAddress("192.168.1.20:41005")
+        model.pairAndConnect()
+        advanceUntilIdle()
+
+        val state = model.state.value
+        assertEquals(Screen.PAIR, state.screen)
+        assertEquals(PairProblem.WRONG_CODE, state.pair.problem)
+        assertEquals(0, connections)
+
+        pairError = AdbException.ConnectionRefused("192.168.1.20", 37123)
+        model.updatePairingCode("482913")
+        assertNull(model.state.value.pair.problem)
+        model.pairAndConnect()
+        advanceUntilIdle()
+        assertEquals(PairProblem.WINDOW_CLOSED, model.state.value.pair.problem)
     }
 
     @Test
