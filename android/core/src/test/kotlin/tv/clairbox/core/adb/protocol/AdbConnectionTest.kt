@@ -238,6 +238,19 @@ class AdbConnectionTest {
     }
 
     @Test
+    fun `switching to USB opens the usb service and the box drops the connection`() = runBlocking<Unit> {
+        val box = fake()
+
+        connect(box).use { connection ->
+            val result = connection.switchToUsb()
+
+            assertContains(box.openedServices, "usb:")
+            assertEquals(1, box.usbRestarts.get())
+            assertTrue(result.output.isEmpty() || result.output == "restarting in USB mode\n")
+        }
+    }
+
+    @Test
     fun `close never throws and can be repeated`() = runBlocking<Unit> {
         val box = fake()
         val connection = connect(box)

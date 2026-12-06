@@ -56,6 +56,7 @@ class FakeAdbd(
     val writesSent = AtomicInteger()
     val stdinCloses = AtomicInteger()
     val clientCloses = AtomicInteger()
+    val usbRestarts = AtomicInteger()
 
     @Volatile
     var clientVersion = 0
@@ -172,6 +173,10 @@ class FakeAdbd(
 
         private fun open(localId: Int, service: String) {
             openedServices += service
+            if (service == "usb:") {
+                restartInUsbMode(localId)
+                return
+            }
             val v2 = service.startsWith("shell,v2,raw:")
             val command = when {
                 v2 -> service.removePrefix("shell,v2,raw:")
@@ -217,6 +222,18 @@ class FakeAdbd(
                 if (!awaitOkay(remoteId, localId)) return
             }
             write(CLSE, remoteId, localId)
+        }
+
+        /** adbd's `usb:` service: answers, then restarts without its network port (the socket drops). */
+        private fun restartInUsbMode(localId: Int) {
+            val remoteId = nextRemoteId++
+            write(OKAY, remoteId, localId)
+            write(WRTE, remoteId, localId, "restarting in USB mode\n".toByteArray())
+            awaitOkay(remoteId, localId)
+            write(CLSE, remoteId, localId)
+            usbRestarts.incrementAndGet()
+            socket.close()
+            throw EOFException()
         }
 
         /** Waits for the OKAY of our last WRTE (flow control). False when the client closed the stream instead. */

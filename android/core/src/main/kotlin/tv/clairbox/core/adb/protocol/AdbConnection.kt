@@ -5,7 +5,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import tv.clairbox.core.adb.AdbShell
+import tv.clairbox.core.adb.AdbSession
 import tv.clairbox.core.adb.ShellResult
 import tv.clairbox.core.adb.ShellToken
 import tv.clairbox.core.adb.toCommandLine
@@ -24,7 +24,7 @@ public class AdbConnection private constructor(
     /** What the box announced in its CNXN. */
     public val banner: DeviceBanner,
     private val timeouts: AdbTimeouts,
-) : AdbShell {
+) : AdbSession {
     private val commandLock = Mutex()
     private val nextLocalId = AtomicInteger(0)
 
@@ -61,9 +61,29 @@ public class AdbConnection private constructor(
         }
     }
 
+    /**
+     * Asks adbd to restart in USB mode (the `usb:` service, as `adb usb`): it stops listening on the network and this
+     * connection drops. The box's answer is returned; a connection that drops before the answer arrives gives an
+     * empty result, since that is the expected outcome. Never use the connection afterwards.
+     */
+    override suspend fun switchToUsb(): ShellResult = commandLock.withLock {
+        withContext(Dispatchers.IO) {
+            try {
+                runService(USB_SERVICE, v2 = false, timeout = timeouts.command)
+            } catch (_: AdbException.ConnectionLost) {
+                ShellResult(exitCode = null, output = "")
+            }
+        }
+    }
+
     private suspend fun runShell(commandLine: String, timeout: Duration): ShellResult {
-        val stream = ShellStream(newLocalId(), banner.supportsShellV2)
-        val service = if (stream.v2) "shell,v2,raw:$commandLine" else "shell:$commandLine"
+        val v2 = banner.supportsShellV2
+        return runService(if (v2) "shell,v2,raw:$commandLine" else "shell:$commandLine", v2, timeout)
+    }
+
+    /** Opens [service] on a new stream and collects what it writes until it closes (or [timeout]). */
+    private suspend fun runService(service: String, v2: Boolean, timeout: Duration): ShellResult {
+        val stream = ShellStream(newLocalId(), v2)
         transport.send(AdbMessage(AdbProtocol.A_OPEN, stream.localId, 0, service.toByteArray(Charsets.UTF_8) + 0))
         val finished = withTimeoutOrNull(timeout) { stream.run() }
         if (finished == null) {
@@ -158,6 +178,9 @@ public class AdbConnection private constructor(
     public companion object {
         /** Port of legacy ADB over network. */
         public const val DEFAULT_PORT: Int = 5555
+
+        /** adbd service that restarts it in USB mode (no network). */
+        private const val USB_SERVICE = "usb:"
 
         /**
          * Connects to the box at [host]:[port] and authenticates with the key from [keyStore] (created and saved on
