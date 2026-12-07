@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.PairField
 import tv.clairbox.android.R
 import tv.clairbox.android.Screen
@@ -38,7 +38,7 @@ import tv.clairbox.android.ui.titleRes
  * address of the Wireless debugging screen. Later sessions connect without a code.
  */
 @Composable
-fun PairScreen(state: UiState, model: ClairboxViewModel) {
+fun PairScreen(state: UiState, model: ClairboxActions) {
     val pair = state.pair
     val focus = LocalFocusManager.current
     ClairboxPage(

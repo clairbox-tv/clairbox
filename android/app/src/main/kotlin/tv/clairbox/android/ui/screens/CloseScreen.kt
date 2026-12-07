@@ -15,7 +15,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.ClosePhase
 import tv.clairbox.android.R
 import tv.clairbox.android.Screen
@@ -35,7 +35,7 @@ import tv.clairbox.core.security.CloseOutcome
 
 /** Step 6: close network access to the box, then check from the phone that nobody can reach it any more. */
 @Composable
-fun CloseScreen(state: UiState, model: ClairboxViewModel) {
+fun CloseScreen(state: UiState, model: ClairboxActions) {
     val close = state.close
     val report = close.report
     ClairboxPage(

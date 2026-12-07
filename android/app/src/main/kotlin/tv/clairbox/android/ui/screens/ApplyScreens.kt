@@ -18,7 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import tv.clairbox.android.ApplyPhase
 import tv.clairbox.android.ApplyState
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.R
 import tv.clairbox.android.RowStatus
 import tv.clairbox.android.RunRow
@@ -42,7 +42,7 @@ import tv.clairbox.core.recipes.StepFailure
 
 /** Step 5: the plan runs line by line; store installs pause for the user; a failure stops with a choice. */
 @Composable
-fun ApplyScreen(state: UiState, model: ClairboxViewModel) {
+fun ApplyScreen(state: UiState, model: ClairboxActions) {
     val apply = state.apply ?: return
     ClairboxPage(
         onBack = if (apply.isBusy || apply.phase == ApplyPhase.WAITING_FOR_STORE) null else model::back,
@@ -109,7 +109,7 @@ fun ApplyScreen(state: UiState, model: ClairboxViewModel) {
 }
 
 @Composable
-private fun ApplyActions(apply: ApplyState, model: ClairboxViewModel) {
+private fun ApplyActions(apply: ApplyState, model: ClairboxActions) {
     when (apply.phase) {
         ApplyPhase.RUNNING, ApplyPhase.UNDOING -> PrimaryButton(stringResource(R.string.apply_working), onClick = {}, busy = true)
         ApplyPhase.WAITING_FOR_STORE -> {
@@ -162,7 +162,7 @@ private fun RollbackNotice(report: RollbackReport) {
 
 /** Step 5 when coming from History: put back every change made to this box. */
 @Composable
-fun UndoScreen(state: UiState, model: ClairboxViewModel) {
+fun UndoScreen(state: UiState, model: ClairboxActions) {
     val undo = state.undo ?: return
     val name = state.box?.profile?.displayName?.ifBlank { null } ?: state.box?.address?.host.orEmpty()
     ClairboxPage(

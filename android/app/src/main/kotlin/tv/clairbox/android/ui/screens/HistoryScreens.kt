@@ -20,7 +20,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import tv.clairbox.android.BuildConfig
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.HistoryEntry
 import tv.clairbox.android.R
 import tv.clairbox.android.UiState
@@ -40,7 +40,7 @@ import java.time.format.FormatStyle
 
 /** Boxes set up with this phone, each with "Undo everything". */
 @Composable
-fun HistoryScreen(state: UiState, model: ClairboxViewModel) {
+fun HistoryScreen(state: UiState, model: ClairboxActions) {
     val history = state.history
     ClairboxPage(onBack = model::back) {
         item {
@@ -104,7 +104,7 @@ private fun HistoryCard(entry: HistoryEntry, onUndo: () -> Unit) {
 
 /** Edition, versions, licence and privacy. */
 @Composable
-fun AboutScreen(state: UiState, model: ClairboxViewModel) {
+fun AboutScreen(state: UiState, model: ClairboxActions) {
     val uriHandler = LocalUriHandler.current
     ClairboxPage(onBack = model::back) {
         item {

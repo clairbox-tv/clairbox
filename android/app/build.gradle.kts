@@ -3,6 +3,17 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+/**
+ * Store screenshots (`src/storeScreenshots`): Paparazzi draws the real screens with fixed states on the JVM. They are
+ * left out of every other build, so that the usual unit tests, lint and APKs never see Paparazzi. They are on when a
+ * Paparazzi task is asked for (`./gradlew :app:recordPaparazziPlayDebug`) or with `-Pclairbox.screenshots`.
+ */
+val storeScreenshots = providers.gradleProperty("clairbox.screenshots").isPresent ||
+    gradle.startParameter.taskNames.any { it.contains("Paparazzi") }
+if (storeScreenshots) {
+    pluginManager.apply("app.cash.paparazzi")
+}
+
 android {
     namespace = "tv.clairbox.android"
     compileSdk = 36
@@ -67,6 +78,10 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+
+    if (storeScreenshots) {
+        sourceSets.getByName("test").kotlin.srcDir("src/storeScreenshots/kotlin")
     }
 }
 

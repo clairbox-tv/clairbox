@@ -10,6 +10,8 @@ compose-bom = "2026.06.00"
 androidx-core = "1.15.0"
 androidx-activity = "1.10.0"
 androidx-lifecycle = "2.9.0"
+# Store screenshots only (applied by :app when they are recorded, see app/build.gradle.kts).
+paparazzi = "2.0.0-alpha05.1"
 
 [libraries]
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -39,3 +41,4 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-application = { id = "com.android.application", version.ref = "agp" }
+paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
