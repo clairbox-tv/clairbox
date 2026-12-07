@@ -38,7 +38,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.R
 import tv.clairbox.android.Screen
 import tv.clairbox.android.UiState
@@ -71,7 +71,7 @@ import tv.clairbox.core.setup.PlanWarning
 
 /** Step 4: what Clairbox read from the box, and what the user wants it to do. Nothing is sent yet. */
 @Composable
-fun BoxScreen(state: UiState, model: ClairboxViewModel) {
+fun BoxScreen(state: UiState, model: ClairboxActions) {
     val box = state.box ?: return
     val options = state.options
     ClairboxPage(
@@ -181,7 +181,7 @@ fun BoxScreen(state: UiState, model: ClairboxViewModel) {
 }
 
 @Composable
-private fun LightenSection(options: BoxOptions, lighten: Boolean, model: ClairboxViewModel) {
+private fun LightenSection(options: BoxOptions, lighten: Boolean, model: ClairboxActions) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         SectionTitle(stringResource(R.string.lighten_title), supporting = stringResource(R.string.lighten_supporting))
@@ -232,7 +232,7 @@ private fun PackageList(packages: List<String>, expanded: Boolean, onToggle: () 
 }
 
 @Composable
-private fun DnsSection(state: UiState, options: BoxOptions, model: ClairboxViewModel) {
+private fun DnsSection(state: UiState, options: BoxOptions, model: ClairboxActions) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         SectionTitle(stringResource(R.string.dns_title), supporting = stringResource(R.string.dns_supporting))
         if (!options.privateDnsSupported) {
@@ -244,7 +244,7 @@ private fun DnsSection(state: UiState, options: BoxOptions, model: ClairboxViewM
 }
 
 @Composable
-private fun DnsChoices(state: UiState, options: BoxOptions, model: ClairboxViewModel) {
+private fun DnsChoices(state: UiState, options: BoxOptions, model: ClairboxActions) {
     val choices = state.choices
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         RadioCard(
@@ -314,7 +314,7 @@ private fun dnsDescription(edition: CatalogEdition, dns: RecipeOption): String =
 
 /** Step 4, second part: the exact list of what will be done, before anything is sent. */
 @Composable
-fun ReviewScreen(state: UiState, model: ClairboxViewModel) {
+fun ReviewScreen(state: UiState, model: ClairboxActions) {
     val plan = state.plan ?: return
     ClairboxPage(
         onBack = model::back,

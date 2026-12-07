@@ -33,7 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.ConnectState
 import tv.clairbox.android.R
 import tv.clairbox.android.Screen
@@ -57,7 +57,7 @@ import tv.clairbox.android.ui.titleRes
 
 /** Step 3: connect, and accept the phone on the TV the first time. */
 @Composable
-fun ConnectScreen(state: UiState, model: ClairboxViewModel) {
+fun ConnectScreen(state: UiState, model: ClairboxActions) {
     val connect = state.connect
     val target = state.target?.label.orEmpty()
     ClairboxPage(
@@ -224,7 +224,7 @@ private fun TvPromptDrawing(modifier: Modifier) {
 }
 
 @Composable
-private fun ProblemActions(problem: ConnectProblem, model: ClairboxViewModel) {
+private fun ProblemActions(problem: ConnectProblem, model: ClairboxActions) {
     problem.actions.forEachIndexed { index, action ->
         if (index == 0) {
             PrimaryButton(stringResource(action.labelRes()), onClick = { model.onConnectAction(action) })

@@ -31,7 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.DeviceKind
 import tv.clairbox.android.FoundBox
 import tv.clairbox.android.Purpose
@@ -54,7 +54,7 @@ import tv.clairbox.android.ui.theme.Spacing
 
 /** Step 2: the phone scans its Wi-Fi for boxes with debugging on; the address can also be typed. */
 @Composable
-fun FindScreen(state: UiState, model: ClairboxViewModel) {
+fun FindScreen(state: UiState, model: ClairboxActions) {
     val scan = state.scan
     val purpose = state.purpose
     ClairboxPage(onBack = model::back) {
@@ -91,7 +91,7 @@ fun FindScreen(state: UiState, model: ClairboxViewModel) {
 
 /** "Android 11 or newer with Wireless debugging?": the way to "Pair with a code". */
 @Composable
-private fun PairOfferCard(model: ClairboxViewModel) {
+private fun PairOfferCard(model: ClairboxActions) {
     ClairboxCard {
         Text(stringResource(R.string.find_pair_title), style = MaterialTheme.typography.titleMedium)
         Text(
@@ -104,7 +104,7 @@ private fun PairOfferCard(model: ClairboxViewModel) {
 }
 
 @Composable
-private fun ScanCard(state: UiState, model: ClairboxViewModel) {
+private fun ScanCard(state: UiState, model: ClairboxActions) {
     val scan = state.scan
     ClairboxCard {
         when (scan.status) {
@@ -183,7 +183,7 @@ private fun FoundBoxRow(box: FoundBox, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ManualAddressCard(state: UiState, model: ClairboxViewModel) {
+private fun ManualAddressCard(state: UiState, model: ClairboxActions) {
     val focus = LocalFocusManager.current
     val error = state.manualError
     ClairboxCard {

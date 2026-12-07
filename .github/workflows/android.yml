@@ -6,6 +6,8 @@ on:
     paths: ['android/**', 'catalog/**', '.github/workflows/android.yml']
   pull_request:
     paths: ['android/**', 'catalog/**', '.github/workflows/android.yml']
+  # By hand: the store screenshots (and the usual checks).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -79,4 +81,53 @@ jobs:
             android/app/build/outputs/bundle/playRelease/*.aab
             android/app/build/outputs/mapping/playRelease/
           retention-days: 14
+          if-no-files-found: error
+
+  # Google Play phone screenshots, drawn on the JVM by Paparazzi (android/app/src/storeScreenshots). By hand, or on a
+  # pull request that changes the phone app. Not a check: the images are only kept as an artifact.
+  screenshots:
+    name: android-screenshots
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # A pull request is checked out as a merge commit: its first parent is the base branch.
+          fetch-depth: 2
+      - name: See whether the phone app changed
+        id: changes
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "pull_request" ] || ! git diff --quiet HEAD^1 HEAD -- app; then
+            echo "record=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "record=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        if: steps.changes.outputs.record == 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Accept the Android SDK licences
+        if: steps.changes.outputs.record == 'true'
+        # `yes` ends on SIGPIPE once sdkmanager stops reading, and steps run with pipefail.
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+      - name: Record the store screenshots
+        if: steps.changes.outputs.record == 'true'
+        run: >-
+          ./gradlew --no-daemon
+          :app:recordPaparazziPlayDebug
+          --tests 'tv.clairbox.android.screenshots.*'
+      - name: Keep the store screenshots
+        if: steps.changes.outputs.record == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: clairbox-android-screenshots
+          path: android/app/src/*/snapshots/images/*.png
+          retention-days: 30
           if-no-files-found: error

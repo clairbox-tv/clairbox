@@ -24,7 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.DeviceKind
 import tv.clairbox.android.R
 import tv.clairbox.android.Screen
@@ -60,7 +60,7 @@ private val GUIDES = listOf(
 
 /** Step 1: turn debugging on, once. The user picks the device, then follows the exact path in the TV menus. */
 @Composable
-fun PrepareScreen(state: UiState, model: ClairboxViewModel) {
+fun PrepareScreen(state: UiState, model: ClairboxActions) {
     val guide = GUIDES.firstOrNull { it.kind == state.kind }
     ClairboxPage(
         onBack = null,
