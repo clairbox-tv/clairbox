@@ -24,6 +24,7 @@ import tv.clairbox.android.ClairboxViewModel
 import tv.clairbox.android.HistoryEntry
 import tv.clairbox.android.R
 import tv.clairbox.android.UiState
+import tv.clairbox.android.ui.catalogLanguage
 import tv.clairbox.android.ui.components.CenteredMessage
 import tv.clairbox.android.ui.components.ClairboxCard
 import tv.clairbox.android.ui.components.ClairboxPage
@@ -106,6 +107,8 @@ private fun HistoryCard(entry: HistoryEntry, onUndo: () -> Unit) {
 @Composable
 fun AboutScreen(state: UiState, model: ClairboxViewModel) {
     val uriHandler = LocalUriHandler.current
+    // The policy exists in English and French; every other language opens the English one.
+    val privacyPolicyUrl = if (catalogLanguage() == "fr") PRIVACY_POLICY_URL_FR else PRIVACY_POLICY_URL
     ClairboxPage(onBack = model::back) {
         item {
             Column(
@@ -148,6 +151,7 @@ fun AboutScreen(state: UiState, model: ClairboxViewModel) {
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                SecondaryButton(stringResource(R.string.about_privacy_policy), onClick = { openLink(uriHandler::openUri, privacyPolicyUrl) })
                 SecondaryButton(stringResource(R.string.about_source), onClick = { openLink(uriHandler::openUri, SOURCE_URL) })
                 SecondaryButton(stringResource(R.string.about_notices), onClick = { openLink(uriHandler::openUri, NOTICES_URL) })
             }
@@ -173,4 +177,6 @@ private fun openLink(open: (String) -> Unit, url: String) {
 }
 
 private const val SOURCE_URL = "https://github.com/clairbox-tv/clairbox"
+private const val PRIVACY_POLICY_URL = "https://github.com/clairbox-tv/clairbox/blob/main/docs/PRIVACY.md"
+private const val PRIVACY_POLICY_URL_FR = "https://github.com/clairbox-tv/clairbox/blob/main/docs/PRIVACY.fr.md"
 private const val NOTICES_URL = "https://github.com/clairbox-tv/clairbox/blob/main/THIRD_PARTY_NOTICES.md"
