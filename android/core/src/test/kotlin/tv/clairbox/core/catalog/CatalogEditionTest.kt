@@ -21,7 +21,7 @@ class CatalogEditionTest {
     fun `the Play edition has no app installed from an APK`() {
         assertTrue(full.apps.any { it.install.isApk })
         assertFalse(play.apps.any { it.install.isApk })
-        assertEquals(full.apps.filterNot { it.install.isApk }, play.apps)
+        assertEquals(full.apps.filterNot { it.install.isApk || it.id in PlayEditionRules.HIDDEN_APPS }, play.apps)
         assertNull(play.findApp("novafast"))
         assertNull(play.findApp("novaui"))
     }
@@ -59,13 +59,14 @@ class CatalogEditionTest {
     fun `the Play edition is still a valid catalog, with our player gone`() {
         assertEquals(emptyList<String>(), CatalogValidator.validate(play))
         assertFalse(play.players.any { it.card!!.ours })
-        assertEquals(listOf("tivimate", "ott-navigator", "vlc", "kodi"), play.players.map { it.id })
+        // Only general-purpose players: the playlist players are hidden (PlayEditionRules.HIDDEN_APPS).
+        assertEquals(listOf("vlc"), play.players.map { it.id })
     }
 
     @Test
     fun `the counts on the real catalog`() {
         assertEquals(listOf(8, 462, 2, 2, 2), counts(full))
-        assertEquals(listOf(6, 460, 1, 1, 1), counts(play))
+        assertEquals(listOf(3, 460, 1, 1, 1), counts(play))
     }
 
     @Test

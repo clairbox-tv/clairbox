@@ -268,6 +268,7 @@
     <string name="about_licence_value">Libre et open source, licence MIT</string>
     <string name="about_privacy_title">Confidentialité</string>
     <string name="about_privacy">Aucune donnée collectée. Rien ne sort de votre réseau, sauf l’ouverture de pages du store sur votre box.</string>
+    <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="about_source">Code source</string>
     <string name="about_notices">Mentions des tiers</string>
     <string name="catalog_refused_title">Le catalogue a été refusé</string>

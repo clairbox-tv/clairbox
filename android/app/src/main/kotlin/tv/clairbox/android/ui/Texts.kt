@@ -19,7 +19,7 @@ import tv.clairbox.core.recipes.StepFailure
 import tv.clairbox.core.setup.PrivateDnsHostError
 import androidx.compose.ui.platform.LocalConfiguration
 
-/** The language of the app's own texts (`en` or `fr`), used to pick the catalog's texts so both always match. */
+/** The language tag of the app's own texts (`en`, `fr`, `zh-Hans`…), so app and catalog texts always match. */
 @Composable
 @ReadOnlyComposable
 fun catalogLanguage(): String = stringResource(R.string.catalog_language)

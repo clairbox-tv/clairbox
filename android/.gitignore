@@ -3,3 +3,9 @@ build/
 local.properties
 .idea/
 *.iml
+# Upload key of the Play edition: never in git (docs/ANDROID_RELEASE.md).
+keystore.properties
+*.jks
+*.keystore
+# Store screenshots recorded by Paparazzi (kept as a CI artifact, not in git).
+app/src/*/snapshots/

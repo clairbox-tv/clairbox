@@ -45,7 +45,17 @@ public object PlayEditionRules {
      * installing apps without the user going through a store's consent screen. Store installs only open the
      * store page, where the user confirms the install.
      */
-    public fun hidesApp(app: CatalogApp): Boolean = app.install.isApk
+    public fun hidesApp(app: CatalogApp): Boolean = app.install.isApk || app.id in HIDDEN_APPS
+
+    /**
+     * Store apps the Play edition does not offer: players built mainly for live-TV playlists. They are on Google Play
+     * themselves, but the Play edition stays a general set-up tool and its catalog keeps to general-purpose apps
+     * (VLC, file manager, home screen).
+     *
+     * Policy: Intellectual Property — Google judges an app together with what it promotes; a general tool should not
+     * steer users towards playlist players.
+     */
+    public val HIDDEN_APPS: Set<String> = setOf("tivimate", "ott-navigator", "kodi")
 
     /**
      * True for a recipe step the Play edition does not run: one that turns on an accessibility service

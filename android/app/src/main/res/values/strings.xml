@@ -269,6 +269,7 @@
     <string name="about_licence_value">Free and open source, MIT licence</string>
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy">No data collected. Nothing leaves your network except opening store pages on your box.</string>
+    <string name="about_privacy_policy">Privacy policy</string>
     <string name="about_source">Source code</string>
     <string name="about_notices">Third-party notices</string>
     <string name="catalog_refused_title">The catalog was refused</string>

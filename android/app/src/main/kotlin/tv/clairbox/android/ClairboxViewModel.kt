@@ -59,7 +59,7 @@ import java.time.Instant
  * the box is closed at the end, including when the user leaves mid-way ([onCleared]) or the app is killed (a
  * [PendingClose] marker is written as soon as a session opens, and offered at the next launch).
  */
-class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
+class ClairboxViewModel(private val deps: AppDependencies) : ViewModel(), ClairboxActions {
     private val _state = MutableStateFlow(UiState(edition = deps.edition))
     val state: StateFlow<UiState> = _state.asStateFlow()
 
@@ -110,13 +110,13 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Welcome and boxes left open
 
-    fun acceptWelcome() {
+    override fun acceptWelcome() {
         deps.settings.welcomeAccepted = true
         _state.update { it.copy(screen = if (it.pending != null) Screen.PENDING else Screen.PREPARE) }
     }
 
     /** Checks each box left open last time and closes the ones still open. */
-    fun closePendingBoxes() {
+    override fun closePendingBoxes() {
         val pending = _state.value.pending ?: return
         if (pending.working) return
         _state.update { it.copy(pending = pending.copy(working = true)) }
@@ -161,7 +161,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** Leaves the boxes left open for later (they are offered again at the next launch) or after checking them. */
-    fun leavePending() {
+    override fun leavePending() {
         workJob?.cancel()
         _state.update { it.copy(pending = null, screen = Screen.PREPARE) }
     }
@@ -170,17 +170,17 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Prepare and find
 
-    fun chooseKind(kind: DeviceKind) {
+    override fun chooseKind(kind: DeviceKind) {
         _state.update { it.copy(kind = kind) }
     }
 
     /** "My box is ready": go and look for it. */
-    fun boxIsReady() {
+    override fun boxIsReady() {
         _state.update { it.copy(screen = Screen.FIND, purpose = Purpose.Setup, manualError = null) }
         startScan()
     }
 
-    fun startScan() {
+    override fun startScan() {
         scanJob?.cancel()
         val local = deps.network.current()
         if (local == null) {
@@ -211,16 +211,16 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun cancelScan() {
+    override fun cancelScan() {
         scanJob?.cancel()
         _state.update { it.copy(scan = it.scan.copy(status = ScanStatus.DONE)) }
     }
 
-    fun updateManualAddress(text: String) {
+    override fun updateManualAddress(text: String) {
         _state.update { it.copy(manualAddress = text.take(MAX_ADDRESS_LENGTH), manualError = null) }
     }
 
-    fun connectManual() {
+    override fun connectManual() {
         when (val parsed = AddressParser.parse(_state.value.manualAddress)) {
             is AddressParseResult.Valid -> connectTo(parsed.address)
             is AddressParseResult.Invalid -> _state.update { it.copy(manualError = parsed.error) }
@@ -231,7 +231,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Connect
 
-    fun connectTo(address: BoxAddress) {
+    override fun connectTo(address: BoxAddress) {
         scanJob?.cancel()
         if (_state.value.scan.status == ScanStatus.SCANNING) {
             _state.update { it.copy(scan = it.scan.copy(status = ScanStatus.DONE)) }
@@ -304,7 +304,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun onConnectAction(action: ConnectAction) {
+    override fun onConnectAction(action: ConnectAction) {
         when (action) {
             ConnectAction.RETRY -> _state.value.target?.let(::connectTo)
             ConnectAction.OPEN_GUIDE -> {
@@ -322,7 +322,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun cancelConnect() {
+    override fun cancelConnect() {
         connectJob?.cancel()
         countdownJob?.cancel()
         _state.update { it.copy(screen = Screen.FIND, connect = ConnectState.Idle) }
@@ -336,7 +336,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
      * Shows "Pair with a code". After a box refused the phone over TLS, its address is kept: the host fills both
      * fields, and its port is the connection port (the pairing port is another one, shown in the pairing window).
      */
-    fun openPairing() {
+    override fun openPairing() {
         scanJob?.cancel()
         _state.update { state ->
             val target = state.target
@@ -356,11 +356,11 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun updatePairingAddress(text: String) = updatePair(PairField.PAIRING_ADDRESS) { it.copy(pairingAddress = text.take(MAX_ADDRESS_LENGTH)) }
+    override fun updatePairingAddress(text: String) = updatePair(PairField.PAIRING_ADDRESS) { it.copy(pairingAddress = text.take(MAX_ADDRESS_LENGTH)) }
 
-    fun updatePairingCode(text: String) = updatePair(PairField.CODE) { it.copy(code = text.take(MAX_CODE_LENGTH)) }
+    override fun updatePairingCode(text: String) = updatePair(PairField.CODE) { it.copy(code = text.take(MAX_CODE_LENGTH)) }
 
-    fun updateConnectionAddress(text: String) =
+    override fun updateConnectionAddress(text: String) =
         updatePair(PairField.CONNECTION_ADDRESS) { it.copy(connectionAddress = text.take(MAX_ADDRESS_LENGTH)) }
 
     private fun updatePair(field: PairField, change: (PairState) -> PairState) {
@@ -372,7 +372,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** Pairs with the code, then connects to the connection address (no prompt on the TV: the phone is paired). */
-    fun pairAndConnect() {
+    override fun pairAndConnect() {
         val pair = _state.value.pair
         if (pair.working) return
         val pairing = WirelessDebuggingHints.parseAddress(pair.pairingAddress)
@@ -404,7 +404,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** Leaves "Pair with a code" for the search screen; a pairing under way is abandoned. */
-    fun cancelPairing() {
+    override fun cancelPairing() {
         pairJob?.cancel()
         _state.update { it.copy(screen = Screen.FIND, pair = it.pair.copy(working = false, problem = null)) }
     }
@@ -427,15 +427,15 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun setLighten(on: Boolean) = updateChoices { it.copy(lighten = on) }
+    override fun setLighten(on: Boolean) = updateChoices { it.copy(lighten = on) }
 
-    fun chooseHome(recipeId: String?) = updateChoices { it.copy(homeRecipeId = recipeId) }
+    override fun chooseHome(recipeId: String?) = updateChoices { it.copy(homeRecipeId = recipeId) }
 
-    fun chooseDns(recipeId: String?) = updateChoices { it.copy(dnsRecipeId = recipeId) }
+    override fun chooseDns(recipeId: String?) = updateChoices { it.copy(dnsRecipeId = recipeId) }
 
-    fun updateCustomDns(text: String) = updateChoices { it.copy(customDnsHost = text.take(PrivateDnsHost.MAX_LENGTH + 8)) }
+    override fun updateCustomDns(text: String) = updateChoices { it.copy(customDnsHost = text.take(PrivateDnsHost.MAX_LENGTH + 8)) }
 
-    fun toggleApp(recipeId: String) = updateChoices { choices ->
+    override fun toggleApp(recipeId: String) = updateChoices { choices ->
         val ids = choices.appRecipeIds
         choices.copy(appRecipeIds = if (recipeId in ids) ids - recipeId else ids + recipeId)
     }
@@ -454,7 +454,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** Builds the plan and shows it. Nothing is sent to the box. */
-    fun review() {
+    override fun review() {
         val state = _state.value
         val catalog = state.catalog ?: return
         val box = state.box ?: return
@@ -478,7 +478,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Apply
 
-    fun startSetup() {
+    override fun startSetup() {
         val state = _state.value
         val plan = state.plan ?: return
         val box = state.box ?: return
@@ -542,7 +542,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     private fun lineOf(grouped: GroupedPlan, stepIndex: Int): Int = grouped.lineOfStep.getOrElse(stepIndex) { -1 }
 
-    fun confirmStoreInstall() {
+    override fun confirmStoreInstall() {
         val run = setupRun ?: return
         if (_state.value.apply?.phase != ApplyPhase.WAITING_FOR_STORE) return
         workJob = viewModelScope.launch {
@@ -563,7 +563,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         }
     }
 
-    fun skipStoreInstall() {
+    override fun skipStoreInstall() {
         val run = setupRun ?: return
         if (_state.value.apply?.phase != ApplyPhase.WAITING_FOR_STORE) return
         run.skipStoreInstall()
@@ -573,7 +573,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** After a stop: put back everything Clairbox changed on this box. */
-    fun undoAfterStop() {
+    override fun undoAfterStop() {
         val engine = engine ?: return
         val box = _state.value.box ?: return
         updateApply { it.copy(phase = ApplyPhase.UNDOING) }
@@ -620,7 +620,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Undo from History
 
-    fun undoEverything() {
+    override fun undoEverything() {
         val engine = engine ?: return
         val box = _state.value.box ?: return
         val undo = _state.value.undo ?: return
@@ -642,16 +642,16 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Close access
 
-    fun goToClose() {
+    override fun goToClose() {
         _state.update { it.copy(screen = Screen.CLOSE, leaveDialog = false) }
     }
 
-    fun setTurnOffDebugging(on: Boolean) {
+    override fun setTurnOffDebugging(on: Boolean) {
         _state.update { it.copy(close = it.close.copy(turnOffDebugging = on)) }
     }
 
     /** Closes network access to the box, then checks from the phone that it is really closed. */
-    fun closeAccess() {
+    override fun closeAccess() {
         val state = _state.value
         if (state.close.phase == ClosePhase.CLOSING) return
         val address = state.box?.address ?: state.target ?: return
@@ -679,10 +679,10 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** After "still open": the user switched debugging off on the TV; check again. */
-    fun checkAgain() = closeAccess()
+    override fun checkAgain() = closeAccess()
 
     /** The session is over: back to the start, ready for another box. */
-    fun finishSession() {
+    override fun finishSession() {
         workJob?.cancel()
         _state.update { state ->
             UiState(
@@ -704,7 +704,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region History and About
 
-    fun openHistory() {
+    override fun openHistory() {
         _state.update { it.copy(screen = Screen.HISTORY, history = HistoryState(loading = true)) }
         viewModelScope.launch {
             val known = deps.settings.knownBoxes()
@@ -717,7 +717,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     }
 
     /** "Undo everything" for a box of History: connect to it first. */
-    fun undoBox(entry: HistoryEntry) {
+    override fun undoBox(entry: HistoryEntry) {
         val box = entry.box
         _state.update {
             it.copy(
@@ -730,7 +730,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
         startScan()
     }
 
-    fun openAbout() {
+    override fun openAbout() {
         _state.update { it.copy(aboutReturn = if (it.screen == Screen.ABOUT) it.aboutReturn else it.screen, screen = Screen.ABOUT) }
     }
 
@@ -738,11 +738,11 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
 
     // region Back
 
-    fun requestLeave() {
+    override fun requestLeave() {
         _state.update { it.copy(leaveDialog = true) }
     }
 
-    fun dismissLeave() {
+    override fun dismissLeave() {
         _state.update { it.copy(leaveDialog = false) }
     }
 
@@ -750,7 +750,7 @@ class ClairboxViewModel(private val deps: AppDependencies) : ViewModel() {
     fun handlesBack(state: UiState): Boolean = backTarget(state) != BackTarget.EXIT
 
     /** Back, from the system gesture or the arrow at the top. */
-    fun back() {
+    override fun back() {
         val state = _state.value
         when (backTarget(state)) {
             BackTarget.EXIT, BackTarget.STAY -> Unit

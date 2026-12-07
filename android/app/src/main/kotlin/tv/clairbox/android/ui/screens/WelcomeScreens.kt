@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import tv.clairbox.android.ClairboxViewModel
+import tv.clairbox.android.ClairboxActions
 import tv.clairbox.android.PendingStatus
 import tv.clairbox.android.R
 import tv.clairbox.android.RowStatus
@@ -126,7 +126,7 @@ private fun WelcomePoint(text: String) {
 
 /** At launch, when access to a box was left open last time (the app was closed mid-way). */
 @Composable
-fun PendingScreen(state: UiState, model: ClairboxViewModel) {
+fun PendingScreen(state: UiState, model: ClairboxActions) {
     val pending = state.pending ?: return
     ClairboxPage(
         onBack = null,
