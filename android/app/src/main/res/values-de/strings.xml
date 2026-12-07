@@ -268,6 +268,7 @@
     <string name="about_licence_value">Freie Open-Source-Software, MIT-Lizenz</string>
     <string name="about_privacy_title">Datenschutz</string>
     <string name="about_privacy">Keine Datenerfassung. Nichts verlässt Ihr Netzwerk, außer dem Öffnen von Store-Seiten auf Ihrer Box.</string>
+    <string name="about_privacy_policy">Datenschutzerklärung</string>
     <string name="about_source">Quellcode</string>
     <string name="about_notices">Hinweise zu Drittanbietern</string>
     <string name="catalog_refused_title">Der Katalog wurde abgelehnt</string>

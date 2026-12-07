@@ -268,6 +268,7 @@
     <string name="about_licence_value">Свободная программа с открытым исходным кодом, лицензия MIT</string>
     <string name="about_privacy_title">Конфиденциальность</string>
     <string name="about_privacy">Никакие данные не собираются. Ничего не покидает вашу сеть, кроме открытия страниц магазина на вашей приставке.</string>
+    <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_source">Исходный код</string>
     <string name="about_notices">Сторонние лицензии</string>
     <string name="catalog_refused_title">Каталог отклонён</string>

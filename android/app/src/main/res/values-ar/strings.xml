@@ -268,6 +268,7 @@
     <string name="about_licence_value">برنامج حر ومفتوح المصدر، رخصة MIT</string>
     <string name="about_privacy_title">الخصوصية</string>
     <string name="about_privacy">لا يتم جمع أي بيانات. لا يخرج أي شيء من شبكتك، باستثناء فتح صفحات المتجر على جهازك.</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_source">الرمز المصدر</string>
     <string name="about_notices">إشعارات الجهات الخارجية</string>
     <string name="catalog_refused_title">تم رفض الكتالوج</string>
