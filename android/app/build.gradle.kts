@@ -1,3 +1,6 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -25,7 +28,7 @@ fun versionCodeOf(versionName: String): Int {
 }
 
 /** The upload key of the Play edition (`docs/ANDROID_RELEASE.md`). Never in git. */
-class UploadKey(val storeFile: java.io.File, val storePassword: String, val keyAlias: String, val keyPassword: String)
+class UploadKey(val storeFile: File, val storePassword: String, val keyAlias: String, val keyPassword: String)
 
 /**
  * Reads the upload key from `android/keystore.properties` (gitignored) or, for each value missing there, from the
@@ -33,7 +36,7 @@ class UploadKey(val storeFile: java.io.File, val storePassword: String, val keyA
  * A partial setup fails the build instead of silently producing an unsigned bundle.
  */
 fun readUploadKey(): UploadKey? {
-    val properties = java.util.Properties()
+    val properties = Properties()
     val propertiesFile = rootProject.layout.projectDirectory.file("keystore.properties")
     providers.fileContents(propertiesFile).asText.orNull?.let { properties.load(it.reader()) }
 
