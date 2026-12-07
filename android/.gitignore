@@ -3,3 +3,7 @@ build/
 local.properties
 .idea/
 *.iml
+# Upload key of the Play edition: never in git (docs/ANDROID_RELEASE.md).
+keystore.properties
+*.jks
+*.keystore

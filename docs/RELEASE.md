@@ -1,5 +1,7 @@
 # Release
 
+This covers the desktop app. The Android phone app (Google Play edition) has its own process: [ANDROID_RELEASE.md](ANDROID_RELEASE.md).
+
 1. Set `<Version>` in `Directory.Build.props` through a pull request and merge it.
 2. If the catalog changed, it must be signed again before the release (`docs/CATALOG_SIGNING.md`); the tests fail
    otherwise.

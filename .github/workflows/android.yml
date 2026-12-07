@@ -37,7 +37,7 @@ jobs:
   app:
     name: android-app
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: android
@@ -63,5 +63,20 @@ jobs:
         with:
           name: clairbox-android-debug-apks
           path: android/app/build/outputs/apk/*/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
+      - name: Build and lint the Play release (R8, unsigned)
+        # No upload key in CI: the release bundle and APK stay unsigned. R8 errors (missing classes, keep rules) and
+        # release-only lint problems show here rather than on the maintainer's PC.
+        run: |
+          ./gradlew --no-daemon :app:bundlePlayRelease :app:assemblePlayRelease :app:lintPlayRelease
+          ls -l app/build/outputs/bundle/playRelease/ app/build/outputs/apk/play/release/
+      - name: Keep the unsigned Play bundle and the R8 mapping
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: clairbox-android-play-release-unsigned
+          path: |
+            android/app/build/outputs/bundle/playRelease/*.aab
+            android/app/build/outputs/mapping/playRelease/
           retention-days: 14
           if-no-files-found: error
