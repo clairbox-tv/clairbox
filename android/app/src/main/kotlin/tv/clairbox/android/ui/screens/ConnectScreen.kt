@@ -17,11 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -29,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import tv.clairbox.android.ClairboxViewModel
 import tv.clairbox.android.ConnectState
@@ -175,7 +178,9 @@ private fun Countdown(secondsLeft: Int, totalSeconds: Int) {
 private fun TvPromptDrawing(modifier: Modifier) {
     val accent = MaterialTheme.colorScheme.primary
     val frame = if (ClairboxTheme.colors.isDark) MaterialTheme.colorScheme.surfaceContainerHigh else ClairboxPalette.screen
-    Canvas(modifier = modifier) {
+    // Mirrored in right-to-left languages, like the real dialog on the TV.
+    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    Canvas(modifier = modifier.scale(scaleX = mirror, scaleY = 1f)) {
         val w = size.width
         val h = size.height
         drawRoundRect(frame, cornerRadius = CornerRadius(h * 0.08f))

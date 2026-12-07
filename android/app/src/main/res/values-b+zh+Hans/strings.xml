@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_language">zh-Hans</string>
+    <string name="step_of">第 %1$d 步，共 %2$d 步</string>
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_change_box">选择其他盒子</string>
+    <string name="action_connect">连接</string>
+    <string name="action_continue">继续</string>
+    <string name="action_open_guide">查看如何开启调试</string>
+    <string name="action_stop">停止</string>
+    <string name="action_try_again">重试</string>
+    <string name="welcome_promise">让电视盒子更清爽，随时可以还原。</string>
+    <string name="welcome_point_reversible">每项更改都可以随时在“历史记录”中撤销。</string>
+    <string name="welcome_point_nothing_removed">不会卸载任何应用：预装应用只是被停用。</string>
+    <string name="welcome_point_private">无需账号，不收集任何数据。一切都只留在您的手机和家庭网络中。</string>
+    <string name="welcome_disclaimer_title">开始之前</string>
+    <string name="welcome_disclaimer">Clairbox 会通过电视盒子的开发者选项更改其设置，并需要您在电视上允许。它只会停用应用和更改少量设置，并会记下如何逐项还原。Clairbox 是自由软件，按“原样”提供，不附带任何形式的保证（MIT 许可）：您在自己的盒子上使用它，风险由您自行承担。</string>
+    <string name="welcome_accept">我已阅读并同意</string>
+    <string name="pending_title">请先关闭访问</string>
+    <string name="pending_box_detail">%1$s · 开启于 %2$s</string>
+    <string name="pending_close">检查并关闭</string>
+    <string name="pending_later">稍后</string>
+    <string name="pending_status_waiting">待检查</string>
+    <string name="pending_status_checking">正在检查…</string>
+    <string name="pending_status_accept">请在电视上接受：勾选“一律允许使用这台计算机进行调试”，然后选择“确定”。</string>
+    <string name="pending_status_closed">访问已关闭 ✓</string>
+    <string name="pending_status_still_open">仍处于开启状态：请在电视上关闭调试。</string>
+    <string name="prepare_title">准备您的盒子</string>
+    <string name="prepare_subtitle">只需一次。用遥控器操作，大约两分钟。</string>
+    <string name="prepare_same_wifi">手机和盒子连接到同一个 Wi-Fi</string>
+    <string name="prepare_which_device">您使用的是哪种设备？</string>
+    <string name="prepare_steps_title">在您的 %1$s 上，用遥控器操作</string>
+    <string name="prepare_ready">我的盒子已准备好</string>
+    <string name="prepare_hint">请选择您的设备以查看步骤。</string>
+    <string name="family_google_tv">Google TV</string>
+    <string name="family_android_tv">Android TV</string>
+    <string name="family_fire_tv">Fire TV</string>
+    <string name="family_other">Android</string>
+    <string name="guide_google_tv_examples">Chromecast with Google TV、Google TV Streamer、Google TV 智能电视</string>
+    <string name="guide_android_tv_examples">Xiaomi Mi Box，以及不带 Google TV 主屏幕的 Android TV 盒子和电视</string>
+    <string name="guide_fire_tv_examples">Fire TV Stick、Fire TV Cube、Fire TV 智能电视</string>
+    <string name="guide_google_tv_note">Android 11 或更高版本：也可以使用“无线调试”（在“开发者选项”中）。在下一步中，选择“使用配对码配对”，然后输入电视上显示的 6 位配对码。只需配对一次。</string>
+    <string name="guide_android_tv_note">如果您的盒子还提供“网络调试”，也请将其开启。Android 11 或更高版本：也可以使用“无线调试”。在下一步中，选择“使用配对码配对”，然后输入电视上显示的 6 位配对码。只需配对一次。</string>
+    <string name="guide_fire_tv_note">如果打开 My Fire TV（我的 Fire TV）时要求输入 PIN，请输入您的家长控制 PIN。</string>
+    <string name="find_title">查找您的盒子</string>
+    <string name="find_subtitle">Clairbox 会在您的 Wi-Fi 中查找已开启调试的盒子。只有这部手机与您的盒子通信，不经过互联网。</string>
+    <string name="find_undo_hint">连接到 %1$s，即可还原 Clairbox 所做的更改。</string>
+    <string name="find_scanning">正在搜索您的 Wi-Fi（%1$s）…</string>
+    <string name="find_no_wifi_title">您的手机未连接到 Wi-Fi</string>
+    <string name="find_no_wifi_body">请将这部手机连接到与盒子相同的 Wi-Fi，然后重新搜索。您也可以在下方输入盒子的地址。</string>
+    <string name="find_none_title">未找到盒子</string>
+    <string name="find_none_body">请确认盒子已开机、连接到同一个 Wi-Fi，并且已开启调试（第 1 步）。或者输入电视上显示的地址。</string>
+    <string name="find_found_title">您 Wi-Fi 中的盒子</string>
+    <string name="find_box_unknown">Android 设备</string>
+    <string name="find_search_again">重新搜索</string>
+    <string name="find_manual_title">或者输入地址</string>
+    <string name="find_manual_where">在电视上，Wi-Fi 的网络设置中会显示盒子的 IP 地址。</string>
+    <string name="find_manual_label">盒子地址</string>
+    <string name="find_manual_placeholder">192.168.1.20</string>
+    <string name="address_error_empty">请输入电视上显示的地址。</string>
+    <string name="address_error_invalid">此地址无效。地址类似于 192.168.1.20。</string>
+    <string name="address_error_port">“:”后面的端口必须是 1 到 65535 之间的数字。</string>
+    <string name="connect_title">允许这部手机</string>
+    <string name="connect_target">盒子：%1$s</string>
+    <string name="connect_connecting">正在连接盒子…</string>
+    <string name="connect_reading">已连接 ✓ 正在读取盒子信息…</string>
+    <string name="connect_accept_title">请在电视上接受</string>
+    <string name="connect_accept_step1">电视上会弹出“允许 USB 调试吗？”窗口。</string>
+    <string name="connect_accept_step2">勾选“一律允许使用这台计算机进行调试”，以后就不会再询问。</string>
+    <string name="connect_accept_step3">用遥控器选择“确定”（或“允许”）。</string>
+    <string name="connect_wrong_box_title">这是另一个盒子</string>
+    <string name="connect_wrong_box_body">这不是您在“历史记录”中选择的盒子，因此不会在它上面撤销任何更改。请关闭访问，然后选择正确的盒子。</string>
+    <string name="action_pair_with_code">使用配对码配对</string>
+    <string name="find_pair_title">Android 11 或更高版本，使用“无线调试”？</string>
+    <string name="find_pair_body">搜索无法找到使用“无线调试”的盒子。请使用电视上显示的配对码将手机与盒子配对。</string>
+    <string name="pair_title">使用配对码配对</string>
+    <string name="pair_subtitle">无线调试，适用于 Android 11 及更高版本。这部手机只需配对一次。</string>
+    <string name="pair_window_title">在配对窗口中</string>
+    <string name="pair_address_label">配对地址（IP 地址和端口）</string>
+    <string name="pair_address_placeholder">192.168.1.20:37123</string>
+    <string name="pair_code_label">6 位配对码</string>
+    <string name="pair_code_placeholder">123456</string>
+    <string name="pair_connection_title">在“无线调试”界面上</string>
+    <string name="pair_connection_where">“无线调试”界面本身也会显示一个“IP 地址和端口”，端口不同：配对后，手机会连接到这个地址。</string>
+    <string name="pair_connection_label">连接地址</string>
+    <string name="pair_connection_placeholder">192.168.1.20:41005</string>
+    <string name="pair_error_address">请按电视上的显示输入带端口的地址：192.168.1.20:37123。</string>
+    <string name="pair_error_code">配对码为 6 位数字。</string>
+    <string name="pair_action">配对并连接</string>
+    <string name="pair_working">正在与盒子配对…</string>
+    <string name="pair_problem_wrong_code_title">配对码不正确</string>
+    <string name="pair_problem_wrong_code_body">请核对电视上显示的 6 位数字。如果配对窗口已关闭，请重新打开“使用配对码配对设备”：电视会显示新的配对码和新的端口。</string>
+    <string name="pair_problem_window_closed_title">配对窗口已关闭</string>
+    <string name="pair_problem_window_closed_body">此地址没有响应。请在电视上重新打开“使用配对码配对设备”，然后输入现在显示的配对码和地址。手机配对期间，请保持该窗口打开。</string>
+    <string name="pair_problem_failed_title">配对未成功</string>
+    <string name="pair_problem_failed_body">请重试。如果仍然失败，请在电视上关闭“无线调试”后再重新开启。</string>
+    <string name="problem_debugging_off_title">盒子上的调试已关闭</string>
+    <string name="problem_debugging_off_body">已找到盒子，但它不接受连接。请在其“开发者选项”中开启“USB 调试”（或“网络调试”），然后重试。</string>
+    <string name="problem_unreachable_title">无法访问盒子</string>
+    <string name="problem_unreachable_body">请确认盒子已开机、地址正确，并且手机和盒子连接在同一个 Wi-Fi 上。</string>
+    <string name="problem_not_accepted_title">未及时接受</string>
+    <string name="problem_not_accepted_body">没有人在电视上接受请求。请重试，并在一分钟内在电视上选择“确定”。</string>
+    <string name="problem_refused_title">已在电视上拒绝</string>
+    <string name="problem_refused_body">请求已在电视上被拒绝。请重试，勾选“一律允许使用这台计算机进行调试”，然后选择“确定”（或“允许”）。</string>
+    <string name="problem_pairing_title">此盒子要求输入配对码</string>
+    <string name="problem_pairing_body">此盒子使用无线调试（Android 11 及更高版本），尚未识别这部手机。请使用电视上显示的 6 位配对码配对一次，之后连接就无需配对码了。</string>
+    <string name="problem_no_answer_title">盒子停止响应</string>
+    <string name="problem_no_answer_body">盒子未及时响应。请确认它没有处于待机状态，然后重试。</string>
+    <string name="problem_unexpected_title">意外的响应</string>
+    <string name="problem_unexpected_body">此地址上响应的是其他设备。请核对电视上显示的地址，然后重试。</string>
+    <string name="problem_lost_title">连接已断开</string>
+    <string name="problem_lost_body">与盒子的连接已断开（盒子重启了，或 Wi-Fi 变了）。请重试。</string>
+    <string name="problem_unknown_title">连接失败</string>
+    <string name="problem_unknown_body">连接时出了问题。请重试；如果仍然失败，请重启盒子。</string>
+    <string name="box_title">您的盒子</string>
+    <string name="box_subtitle">选择 Clairbox 要做的事。在您检查列表并点按“开始”之前，不会做任何更改。</string>
+    <string name="box_android">Android %1$s</string>
+    <string name="box_fire_os">Fire OS %1$s</string>
+    <string name="box_free_space">可用 %1$s GB</string>
+    <string name="box_review">检查更改</string>
+    <string name="suspicion_title">值得留意：有迹象表明，此盒子可能不是经过认证的设备。</string>
+    <string name="suspicion_test_keys">其系统使用公开的测试密钥签名。</string>
+    <string name="suspicion_adb_secure">它无需授权即可接受调试。</string>
+    <string name="suspicion_no_play_store">它没有 Google Play 商店。</string>
+    <string name="suspicion_adb_open">在使用 Clairbox 之前，网络调试就已处于开启状态。</string>
+    <string name="lighten_title">为盒子减负</string>
+    <string name="lighten_supporting">停用您不需要的预装应用和服务。不会卸载任何应用：每一项都可以重新启用。</string>
+    <string name="lighten_source">此型号的已测试列表，来自 CleanYourTV 社区（MIT）。用于打开主屏幕、电视输入源和设置的组件始终保留。</string>
+    <string name="lighten_no_list">此型号暂无经过测试的列表：不会停用任何内容。</string>
+    <string name="list_show">显示列表</string>
+    <string name="list_hide">隐藏列表</string>
+    <string name="home_title">主屏幕</string>
+    <string name="home_supporting">保留原来的主屏幕，或添加一个更简洁的主屏幕。原来的主屏幕始终保留作备用。</string>
+    <string name="home_keep">保留原来的主屏幕</string>
+    <string name="home_keep_description">主屏幕不会有任何变化。</string>
+    <string name="home_option_description">发布者：%1$s。从盒子的应用商店安装，然后在电视上打开：按其提示操作，将它设为主屏幕。</string>
+    <string name="option_desktop_only">可在 Clairbox 电脑版中使用。</string>
+    <string name="option_not_in_store">此盒子的应用商店中没有。</string>
+    <string name="option_no_store">此盒子没有 Google Play 商店。</string>
+    <string name="dns_title">私人 DNS</string>
+    <string name="dns_supporting">加密 DNS，提升隐私保护，并防范已知的恶意网站。默认关闭。</string>
+    <string name="dns_off">不更改</string>
+    <string name="dns_off_description">盒子将保留当前的 DNS。</string>
+    <string name="dns_catalog_description">加密 DNS，可防范已知的恶意网站，提升隐私保护。</string>
+    <string name="dns_custom">自定义 DNS</string>
+    <string name="dns_custom_description">输入您信任的服务商的 DNS-over-TLS 主机名。</string>
+    <string name="dns_custom_label">私人 DNS 提供商主机名</string>
+    <string name="dns_custom_placeholder">dns.quad9.net</string>
+    <string name="dns_custom_trust">请选择可信赖的服务商：它能看到盒子访问的网站名称。</string>
+    <string name="dns_custom_hint">请输入有效的自定义 DNS 主机名，或选择其他选项，以继续。</string>
+    <string name="dns_custom_error_empty">请输入您的服务商的主机名。</string>
+    <string name="dns_custom_error_ip">请输入服务商的 DNS-over-TLS 主机名，而不是 IP 地址。</string>
+    <string name="dns_custom_error_not_name">只输入主机名：不要有空格、https://、路径或端口。</string>
+    <string name="dns_custom_error_characters">主机名只能包含字母、数字、连字符和点。</string>
+    <string name="dns_custom_error_shape">主机名无效：至少要有一个点，每一段须为 1 至 63 个字符，且不能以连字符开头或结尾。</string>
+    <string name="dns_not_on_box">此盒子不提供（Fire TV 型号尚未测试，或 Android 版本低于 9）。</string>
+    <string name="dns_fire_tv_note">此 Fire TV 已通过我们的测试，可使用该功能。Amazon 的更新可能会将其关闭，更新后请再检查一次。</string>
+    <string name="apps_title">实用应用</string>
+    <string name="apps_supporting">Clairbox 会在盒子的应用商店中打开它们的页面：由您用遥控器安装。</string>
+    <string name="review_title">开始前请检查</string>
+    <string name="review_subtitle">目前还没有做任何更改。之后可以在“历史记录”中撤销每项更改。</string>
+    <string name="review_start">开始</string>
+    <string name="review_change">修改我的选择</string>
+    <string name="review_empty_title">无需任何操作</string>
+    <string name="review_empty_body">请返回选择要做的事，或关闭对盒子的访问。</string>
+    <string name="plan_store_install">在盒子的应用商店中打开 %1$s（用遥控器安装）</string>
+    <string name="plan_open_app">在电视上打开 %1$s：按其提示操作，将它设为主屏幕（主页键）。原来的主屏幕会保留作备用。</string>
+    <string name="plan_dns">启用私人 DNS %1$s</string>
+    <string name="plan_check_internet">检查盒子是否仍能访问互联网</string>
+    <string name="plan_setting">将 %1$s 设为 %2$s</string>
+    <string name="warning_low_storage">盒子可用空间不足 500 MB：安装可能会失败。请先腾出一些空间。</string>
+    <string name="warning_left_out">部分项目不适用于此盒子，已被略去。</string>
+    <string name="warning_no_model_list">此型号暂无经过测试的列表：不会停用任何内容。</string>
+    <string name="apply_title_running">正在设置您的盒子</string>
+    <string name="apply_title_done">已完成</string>
+    <string name="apply_title_stopped">已停止</string>
+    <string name="apply_subtitle_running">请让手机靠近盒子，并保持此界面打开。</string>
+    <string name="apply_subtitle_store">该您操作了：请在电视上完成安装。</string>
+    <string name="apply_done">您选择的所有内容均已设置完毕。</string>
+    <string name="apply_done_partly">已完成。部分内容在此盒子上不可用。</string>
+    <string name="apply_stopped">已在遇到第一个问题时停止。您可以保留已完成的更改，也可以全部撤销。</string>
+    <string name="apply_stopped_title">发生了什么</string>
+    <string name="apply_working">正在处理盒子…</string>
+    <string name="apply_keep">保留并继续</string>
+    <string name="store_title">%1$s 已在您电视的应用商店中打开</string>
+    <string name="store_body">请用遥控器安装，然后回到这里点按“我已安装”。也可以跳过。</string>
+    <string name="store_installed">我已安装</string>
+    <string name="store_skip">跳过</string>
+    <string name="store_not_installed_yet">尚未安装。请先在电视上完成安装，然后重试。</string>
+    <string name="row_waiting">待完成</string>
+    <string name="row_running">进行中…</string>
+    <string name="row_progress">%1$d / %2$d</string>
+    <string name="row_turned_off">已停用：%1$d · 保留：%2$d（此盒子需要、已停用或不存在）</string>
+    <string name="row_installed">已安装 ✓</string>
+    <string name="row_opened">已在电视上打开：请按其提示操作。</string>
+    <string name="row_internet_ok">盒子可以访问互联网 ✓</string>
+    <string name="row_done">已完成 ✓</string>
+    <string name="row_passed">已跳过</string>
+    <string name="row_already">已设置，无需更改</string>
+    <string name="row_needs_you">等待您在电视上操作</string>
+    <string name="row_dns_undone">使用此 DNS 后，盒子无法上网：已恢复为之前的设置。</string>
+    <string name="status_waiting">待完成</string>
+    <string name="status_running">进行中</string>
+    <string name="status_done">已完成</string>
+    <string name="status_skipped">无需操作</string>
+    <string name="status_failed">失败</string>
+    <string name="status_needs_you">等待您操作</string>
+    <string name="status_undone">已还原</string>
+    <string name="failure_generic">盒子拒绝了此更改。</string>
+    <string name="failure_protected">此应用受到保护或为此盒子所需：绝不会被停用。</string>
+    <string name="failure_not_allowed">不允许此更改。</string>
+    <string name="failure_not_supported">此盒子上不可用。</string>
+    <string name="failure_not_in_store">此盒子的应用商店中没有。</string>
+    <string name="failure_no_store">此盒子没有可以打开该应用页面的应用商店。</string>
+    <string name="failure_file_not_verified">下载的文件与预期不符：未安装任何内容。</string>
+    <string name="failure_download">下载失败。请检查互联网连接，然后重试。</string>
+    <string name="failure_refused">盒子拒绝了请求，或连接已断开。</string>
+    <string name="failure_cannot_check">盒子无法告知它需要哪些应用：为安全起见，未停用任何内容。</string>
+    <string name="failure_no_internet">盒子无法上网：已恢复为之前的设置。</string>
+    <string name="undo_title">全部撤销</string>
+    <string name="undo_nothing">%1$s 上没有需要撤销的内容：一切已是原样。</string>
+    <string name="undo_everything">全部撤销</string>
+    <string name="undo_running">正在还原…</string>
+    <string name="undo_running_subtitle">请让手机靠近盒子，并保持此界面打开。</string>
+    <string name="undo_title_done">已还原</string>
+    <string name="undo_done_subtitle">Clairbox 已完成还原。</string>
+    <string name="undo_done">所有更改都已恢复原状。</string>
+    <string name="undo_failed_title">部分更改无法撤销</string>
+    <string name="undo_failed_body">它们会保留在“历史记录”中：请稍后重新连接盒子，然后选择“全部撤销”。</string>
+    <string name="close_title">关闭访问</string>
+    <string name="close_subtitle">用完后，请关闭访问：这样就没有人能通过网络控制您的盒子。</string>
+    <string name="close_turn_off">同时关闭电视上的调试功能</string>
+    <string name="close_turn_off_description">推荐。下次使用 Clairbox 时再重新开启即可。</string>
+    <string name="close_action">关闭访问</string>
+    <string name="close_closing">正在关闭对盒子的访问…</string>
+    <string name="close_done">完成</string>
+    <string name="close_check_again">再次检查</string>
+    <string name="close_closed_title">访问已关闭</string>
+    <string name="close_closed_body">现在任何人都无法再通过网络控制您的盒子。</string>
+    <string name="close_still_open_title">访问仍处于开启状态</string>
+    <string name="close_still_open_ports">盒子仍在端口 %1$s 上响应。</string>
+    <string name="close_still_open_body">请用遥控器在电视上关闭调试：</string>
+    <string name="close_manual_step1">打开“开发者选项”（在“系统”、“设备偏好设置”或 My Fire TV 中）。</string>
+    <string name="close_manual_step2">关闭“USB 调试”（或“ADB 调试”、“网络调试”）。</string>
+    <string name="close_manual_step3">回到这里，点按“再次检查”。</string>
+    <string name="close_manual_then">您的更改会保留：只会关闭远程访问。</string>
+    <string name="leave_title">要退出并关闭访问吗？</string>
+    <string name="leave_body">在您离开之前，Clairbox 会关闭对盒子的网络访问。其他一切都不会改变。</string>
+    <string name="leave_confirm">关闭访问</string>
+    <string name="leave_stay">留下</string>
+    <string name="history_title">历史记录</string>
+    <string name="history_subtitle">用这部手机设置过的盒子。每项更改都可以撤销。</string>
+    <string name="history_empty_title">暂无记录</string>
+    <string name="history_empty_body">您用 Clairbox 设置的盒子会显示在这里，并可全部撤销。</string>
+    <string name="history_unknown_box">您的盒子</string>
+    <string name="history_nothing_active">没有需要撤销的内容：一切都是原样。</string>
+    <string name="history_last_change">上次更改：%1$s</string>
+    <string name="about_title">关于</string>
+    <string name="about_edition">版本类型</string>
+    <string name="about_edition_play">Google Play 版</string>
+    <string name="about_edition_full">完整版</string>
+    <string name="about_version">版本</string>
+    <string name="about_catalog">目录</string>
+    <string name="about_catalog_signed">版本 %1$d，已由维护者签名</string>
+    <string name="about_catalog_refused">已拒绝（%1$s）</string>
+    <string name="about_licence">许可</string>
+    <string name="about_licence_value">免费开源，MIT 许可</string>
+    <string name="about_privacy_title">隐私</string>
+    <string name="about_privacy">不收集任何数据。除了在您的盒子上打开应用商店页面，没有任何内容会离开您的网络。</string>
+    <string name="about_source">源代码</string>
+    <string name="about_notices">第三方声明</string>
+    <string name="catalog_refused_title">目录被拒绝</string>
+    <string name="catalog_refused_body">%1$s 不会对任何盒子做更改。请更新 Clairbox。</string>
+    <string name="catalog_error_signature">其签名无效。</string>
+    <string name="catalog_error_expired">它已过期。</string>
+    <string name="catalog_error_rollback">它比这部手机上已用过的目录更旧。</string>
+    <string name="catalog_error_damaged">它已损坏。</string>
+    <plurals name="pending_body">
+        <item quantity="other">上次，Clairbox 无法确认对这 %1$d 个盒子的网络访问已关闭。请立即关闭，以免他人控制。</item>
+    </plurals>
+    <plurals name="find_found_count">
+        <item quantity="other">找到 %1$d 个盒子。请选择您的盒子。</item>
+    </plurals>
+    <plurals name="connect_seconds_left">
+        <item quantity="other">还剩 %1$d 秒可在电视上接受</item>
+    </plurals>
+    <plurals name="lighten_switch">
+        <item quantity="other">最多停用 %1$d 个应用和服务</item>
+    </plurals>
+    <plurals name="plan_turn_off">
+        <item quantity="other">最多停用 %1$d 个预装应用和服务（均可重新启用）</item>
+    </plurals>
+    <plurals name="undo_subtitle">
+        <item quantity="other">Clairbox 将撤销它在 %2$s 上所做的 %1$d 项更改，从最新的开始。</item>
+    </plurals>
+    <plurals name="undo_button">
+        <item quantity="other">撤销 %1$d 项更改</item>
+    </plurals>
+    <plurals name="undo_count">
+        <item quantity="other">已撤销 %1$d 项更改。</item>
+    </plurals>
+    <plurals name="history_active">
+        <item quantity="other">%1$d 项更改生效中</item>
+    </plurals>
+    <string-array name="guide_google_tv">
+        <item>在主屏幕上，选择右上角的齿轮图标，然后选择“系统”。</item>
+        <item>打开“关于”，选择“Android TV 操作系统版本”，按 7 次 OK 键，直到电视提示您已处于开发者模式。</item>
+        <item>按返回键：在“系统”中打开“开发者选项”。</item>
+        <item>开启“USB 调试”。它同时允许通过 Wi-Fi 连接。</item>
+    </string-array>
+    <string-array name="guide_android_tv">
+        <item>打开“设置”，然后选择“设备偏好设置”。</item>
+        <item>打开“关于”，选择“Android TV 操作系统版本”（或“内部版本号”），按 7 次 OK 键，直到电视提示您已处于开发者模式。</item>
+        <item>按返回键：在“设备偏好设置”中打开“开发者选项”（靠近底部）。</item>
+        <item>开启“USB 调试”。在某些盒子上，它叫作“网络调试”或“ADB 调试”。</item>
+    </string-array>
+    <string-array name="guide_fire_tv">
+        <item>按住主页键，然后选择 Settings（设置）。</item>
+        <item>打开 My Fire TV（我的 Fire TV），然后打开 About（关于）。</item>
+        <item>选中第一行（Fire TV 或您的设备名称），按 7 次 OK 键，直到电视提示您已成为开发者。</item>
+        <item>按返回键：My Fire TV 中会出现 Developer options（开发者选项）。打开它。</item>
+        <item>选择 ADB debugging（ADB 调试），使其显示为 ON（开启），然后确认。</item>
+    </string-array>
+    <string-array name="pair_steps">
+        <item>在电视上打开“开发者选项”，然后打开“无线调试”并将其开启。</item>
+        <item>选择“使用配对码配对设备”。在手机完成配对之前，请保持此窗口打开。</item>
+        <item>在下方输入该窗口中显示的配对码和“IP 地址和端口”。</item>
+    </string-array>
+</resources>
